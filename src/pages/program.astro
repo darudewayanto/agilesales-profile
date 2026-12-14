@@ -8,7 +8,7 @@ import { u } from "../lib/url";
 import { photo } from "../lib/assets";
 import { cpdPath, faqs, journey, portal, wa, webinarThemes } from "../data/site";
 
-const stagePhoto = [photo.dsc09869, photo.dsc01427, photo.dsc05715, photo.dsc06602];
+const stagePhoto = [photo["stage-talk"], photo["workshop-sticky"], photo["daru-phone"], photo["grads-qatar"]];
 ---
 <Base title="Program" description="Alur program Agile Sales Academy: webinar gratis, Agile Sales Workshop 2 hari, Induction Workshop untuk affiliator, dan Continuous Professional Development sampai sertifikasi ACHC (ICAgile).">
   <PageHero
@@ -16,8 +16,8 @@ const stagePhoto = [photo.dsc09869, photo.dsc01427, photo.dsc05715, photo.dsc066
     title='Empat langkah menjadi <em class="brush">agile</em> sales professional.'
     lead="Mulai dari webinar gratis, lanjut workshop 2 hari, lalu pilih jalan Anda: bergabung sebagai affiliator Hijrah Coach Group atau tumbuh bersama komunitas Agile Sales Academy."
     word="PLAN"
-    photo={photo.dsc05802}
-    photoPos="50% 25%"
+    photo={photo["daru-standing"]}
+    photoPos="55% 12%"
     caption="Webinar → Workshop → Induction → CPD"
   >
     <div class="btn-row">
@@ -163,7 +163,7 @@ const stagePhoto = [photo.dsc09869, photo.dsc01427, photo.dsc05715, photo.dsc066
   }
   .stage-art { position: relative; }
   .stage-photo { aspect-ratio: 4 / 3.4; border-radius: var(--radius-lg); overflow: hidden; background: var(--ink-800); }
-  .stage-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .stage-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
   .stage-no {
     position: absolute; right: -0.1em; bottom: -0.32em; font-size: clamp(5rem, 3.5rem + 6vw, 9.5rem);
     font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--amber);

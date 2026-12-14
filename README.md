@@ -23,5 +23,5 @@ npm run build
 - [ ] Konfirmasi angka benefit boleh tampil publik (tunjangan, bonus, tier closing)
 - [ ] Logo vektor Agile Sales Academy (sekarang wordmark teks)
 - [ ] Jadwal & tema webinar nyata (sekarang "contoh tema")
-- [ ] Foto kegiatan sales/workshop (sekarang foto kegiatan AHC, monokrom)
+- [x] Foto: Coach Daru (kiriman 14 Des 2026) + `Dropbox/Logo & Design/*Certification & Corp`
 - [ ] Domain/subdomain final + Search Console

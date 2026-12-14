@@ -1,25 +1,38 @@
 ---
+// Closing call to action. Without `photo`: centred text on an orbit. With `photo`: poster
+// split, monochrome photo on the left fading into black, text on the right.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import Orbit from "./Orbit.astro";
 import { wa, type WaTopic } from "../data/site";
 
-interface Props { title?: string; text?: string; topic?: WaTopic; label?: string }
+interface Props { title?: string; text?: string; topic?: WaTopic; label?: string; photo?: ImageMetadata }
 const {
   title = 'Disiplin hari ini, <em class="brush">hasil</em> esok hari.',
   text = "Mulai dari webinar gratis. Kenali cara kerja agile sales, lalu putuskan langkah Anda berikutnya.",
   topic = "webinar",
   label = "Ikut webinar gratis",
+  photo,
 } = Astro.props;
 ---
-<section class="band dark">
-  <Orbit class="orb" variant="b" />
-  <div class="wrap inner" data-reveal>
-    <p class="micro amber">Agile Sales Academy</p>
-    <h2 class="h2" set:html={title} />
-    <p class="lead">{text}</p>
-    <div class="btn-row">
-      <a class="btn btn-amber" href={wa(topic)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {label}</a>
-      <slot />
+<section class:list={["band dark", { split: photo }]}>
+  {photo ? (
+    <div class="ph mono" aria-hidden="true">
+      <Image src={photo} alt="" widths={[480, 760, 1100]} sizes="(min-width: 900px) 50vw, 100vw" />
+    </div>
+  ) : (
+    <Orbit class="orb" variant="b" />
+  )}
+  <div class="wrap inner-wrap">
+    <div class="inner" data-reveal>
+      <p class="micro amber">Agile Sales Academy</p>
+      <h2 class="h2" set:html={title} />
+      <p class="lead">{text}</p>
+      <div class="btn-row">
+        <a class="btn btn-amber" href={wa(topic)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {label}</a>
+        <slot />
+      </div>
     </div>
   </div>
 </section>
@@ -27,8 +40,23 @@ const {
 <style>
   .band { position: relative; overflow: hidden; padding-block: var(--section); text-align: center; }
   .band :global(.orb) { position: absolute; left: 50%; top: 50%; width: min(760px, 130vw); height: auto; transform: translate(-50%, -50%); opacity: 0.9; }
-  .inner { position: relative; display: grid; gap: 1.4rem; justify-items: center; max-width: 760px; }
+  .inner-wrap { position: relative; }
+  .inner { display: grid; gap: 1.4rem; justify-items: center; max-width: 760px; margin-inline: auto; }
   .inner .lead { max-width: 560px; }
   .btn-row { justify-content: center; margin-top: 0.5rem; }
   .h2 :global(.brush) { font-size: 1.1em; padding-inline: 0.1em; }
+
+  /* Photo split */
+  .split { text-align: left; padding-block: 0; }
+  .ph { position: relative; height: 62vh; min-height: 380px; }
+  .ph :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
+  .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, var(--ink-950)); }
+  .split .inner { justify-items: start; margin: 0; padding-block: 2rem var(--section); }
+  .split .btn-row { justify-content: flex-start; }
+  @media (min-width: 900px) {
+    .split { min-height: 760px; display: grid; align-items: center; }
+    .ph { position: absolute; inset: 0 auto 0 0; width: 52%; height: auto; }
+    .ph::after { background: linear-gradient(90deg, transparent 45%, var(--ink-950)); }
+    .split .inner { margin-left: auto; width: 48%; padding-block: var(--section); }
+  }
 </style>
