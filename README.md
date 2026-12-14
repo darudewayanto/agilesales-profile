@@ -4,7 +4,7 @@ Website program **Agile Sales Academy / HCG Agile Sales Professional** (Hijrah C
 Astro statis, Bahasa Indonesia. Konten bersumber dari brief `Agile Sales Professional Program 301126.pptx`.
 
 - Semua copy & angka: `src/data/site.ts`
-- Look & feel: poster noir (hitam, foto monokrom, aksen amber `#f2b234`, satu kata brush per komposisi); font & spacing mengikuti website HADE (Hanken Grotesk)
+- Look & feel: "studio" (latar krem `#f3f0eb`, huruf hitam tebal, foto kelas monokrom, aksen oranye `#ff5a1f` + garis cahaya `Trails.astro`); font Hanken Grotesk. Jangan pakai foto pribadi Coach, pakai foto kelas/peserta.
 - Halaman: Beranda, Program, Benefit, Produk HCG, Daftar
 - Konversi: WhatsApp +62 811 1881 877 dengan pesan terisi per topik (webinar, workshop, affiliate, komunitas)
 

@@ -8,7 +8,7 @@ import { u } from "../lib/url";
 import { photo } from "../lib/assets";
 import { cpdPath, faqs, journey, portal, wa, webinarThemes } from "../data/site";
 
-const stagePhoto = [photo["stage-talk"], photo["workshop-sticky"], photo["daru-phone"], photo["grads-qatar"]];
+const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-hk"], photo["grads-qatar"]];
 ---
 <Base title="Program" description="Alur program Agile Sales Academy: webinar gratis, Agile Sales Workshop 2 hari, Induction Workshop untuk affiliator, dan Continuous Professional Development sampai sertifikasi ACHC (ICAgile).">
   <PageHero
@@ -16,13 +16,13 @@ const stagePhoto = [photo["stage-talk"], photo["workshop-sticky"], photo["daru-p
     title='Empat langkah menjadi <em class="brush">agile</em> sales professional.'
     lead="Mulai dari webinar gratis, lanjut workshop 2 hari, lalu pilih jalan Anda: bergabung sebagai affiliator Hijrah Coach Group atau tumbuh bersama komunitas Agile Sales Academy."
     word="PLAN"
-    photo={photo["daru-standing"]}
-    photoPos="55% 12%"
+    photo={photo["class-hall"]}
+    photoPos="45% 60%"
     caption="Webinar → Workshop → Induction → CPD"
   >
     <div class="btn-row">
       <a class="btn btn-amber" href={wa("webinar")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ikut webinar gratis</a>
-      <a class="btn btn-light" href="#tahap-02">Tentang workshop</a>
+      <a class="btn" href="#tahap-02">Tentang workshop</a>
     </div>
   </PageHero>
 
@@ -74,7 +74,7 @@ const stagePhoto = [photo["stage-talk"], photo["workshop-sticky"], photo["daru-p
   </section>
 
   <!-- ================= FORK ================= -->
-  <section class="section dark fork">
+  <section class="section fork">
     <div class="wrap">
       <div class="head-row" data-reveal>
         <div class="stack">
@@ -162,12 +162,13 @@ const stagePhoto = [photo["stage-talk"], photo["workshop-sticky"], photo["daru-p
     .stage.flip .stage-art { order: 2; }
   }
   .stage-art { position: relative; }
-  .stage-photo { aspect-ratio: 4 / 3.4; border-radius: var(--radius-lg); overflow: hidden; background: var(--ink-800); }
+  .stage-photo { position: relative; aspect-ratio: 4 / 3.4; border-radius: 22px; overflow: hidden; background: var(--ink-800); box-shadow: 0 30px 50px -34px rgba(0, 0, 0, 0.45); }
+  .stage-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 50%, rgba(255, 90, 31, 0.5)); }
   .stage-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
   .stage-no {
     position: absolute; right: -0.1em; bottom: -0.32em; font-size: clamp(5rem, 3.5rem + 6vw, 9.5rem);
     font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--amber);
-    text-shadow: 0 10px 40px rgba(0,0,0,.25);
+    text-shadow: 0 10px 30px rgba(255, 90, 31, 0.25);
   }
   .flip .stage-no { right: auto; left: -0.05em; }
   .stage-body { display: grid; gap: 1.25rem; justify-items: start; }
@@ -194,11 +195,13 @@ const stagePhoto = [photo["stage-talk"], photo["workshop-sticky"], photo["daru-p
   .mini-tools :global(svg) { color: var(--amber); }
 
   /* ---------- Fork ---------- */
-  .fork { padding-bottom: calc(var(--section) + var(--radius-lg)); }
+  .fork { background: var(--fog); }
   .fork-grid { display: grid; gap: 1rem; }
   @media (min-width: 860px) { .fork-grid { grid-template-columns: 1fr 1fr; } }
-  .fork-card { display: grid; gap: 1.1rem; align-content: start; justify-items: start; padding: clamp(1.6rem, 1rem + 2vw, 2.75rem); border-radius: var(--radius-lg); border: 1px solid var(--line-dark); background: var(--ink-900); }
-  .fork-card.main { border-color: rgba(242, 178, 52, 0.5); background: radial-gradient(120% 90% at 100% 0%, rgba(242,178,52,.12), transparent 60%), var(--ink-900); }
+  .fork-card { position: relative; display: grid; gap: 1.1rem; align-content: start; justify-items: start; padding: clamp(1.6rem, 1rem + 2vw, 2.75rem); border-radius: 22px; background: #fff; box-shadow: 0 24px 40px -30px rgba(0, 0, 0, 0.35); }
+  .fork-card.main { background: #111; color: #fff; }
+  .fork-card.main :is(h3, li) { color: #fff; }
+  .fork-card.main .link-arrow:hover { color: var(--amber-light); }
 
   /* ---------- CPD ladder ---------- */
   .ladder { list-style: none; padding: 0; display: grid; gap: 1rem; }

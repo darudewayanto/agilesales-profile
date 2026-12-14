@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Img from "../components/Img.astro";
+import Trails from "../components/Trails.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
 import { benefits, journey, portal, products, why, wa } from "../data/site";
@@ -18,7 +19,7 @@ const benefitCards = [
   { img: photo["grads-qatar"], pos: "50% 45%", k: "CPD", v: "s.d. ACHC", s: "accredited by ICAgile" },
 ];
 ---
-<Base theme="studio">
+<Base>
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="wrap hero-grid">
@@ -36,25 +37,7 @@ const benefitCards = [
         <svg class="arc" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" fill="none" stroke="rgba(17,17,17,.12)" /></svg>
         <div class="ph ph-blur"><Image src={photo["grads-hk"]} alt="" widths={[700, 1100]} sizes="(min-width: 1000px) 640px, 100vw" loading="eager" /></div>
         <div class="ph ph-main"><Image src={photo["grads-hk"]} alt="" widths={[700, 1100, 1400]} sizes="(min-width: 1000px) 640px, 100vw" loading="eager" fetchpriority="high" /></div>
-        <svg class="trails" viewBox="0 0 700 600" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="tg" x1="0" x2="1">
-              <stop offset="0" stop-color="#ff5a1f" stop-opacity="0" />
-              <stop offset=".15" stop-color="#ff5a1f" />
-              <stop offset=".6" stop-color="#ffb15c" />
-              <stop offset="1" stop-color="#ff5a1f" stop-opacity=".3" />
-            </linearGradient>
-            <filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="10" /></filter>
-          </defs>
-          <g filter="url(#glow)" opacity=".9">
-            <path d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke="url(#tg)" stroke-width="46" fill="none" />
-            <path d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke="url(#tg)" stroke-width="20" fill="none" />
-          </g>
-          <path class="tr t1" d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke="url(#tg)" stroke-width="12" fill="none" />
-          <path class="tr t2" d="M40 470 C 220 360, 380 560, 560 380 S 740 220, 720 200" stroke="url(#tg)" stroke-width="5" fill="none" />
-          <path class="tr t3" d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke="url(#tg)" stroke-width="6" fill="none" />
-          <path class="tr t4" d="M-10 330 C 140 260, 300 420, 470 290" stroke="url(#tg)" stroke-width="2.5" fill="none" />
-        </svg>
+        <Trails class="h-trails" id="home" />
         <span class="spark s1">✦</span><span class="spark s2">✦</span>
         <div class="pager"><b>01</b><span>04</span><i></i></div>
       </div>
@@ -307,11 +290,7 @@ const benefitCards = [
   .ph :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15); }
   .ph-main { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
   .ph-blur { inset: 4% -4% 2% 14%; filter: blur(14px); opacity: 0.55; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); }
-  .trails { position: absolute; inset: 24% -8% 0 -12%; width: 120%; height: 92%; overflow: visible; }
-  .tr { stroke-linecap: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
-  .t2 { animation-delay: 0.2s; } .t3 { animation-delay: 0.35s; } .t4 { animation-delay: 0.5s; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @media (prefers-reduced-motion: reduce) { .tr { animation: none; stroke-dashoffset: 0; } }
+  .h-art :global(.h-trails) { position: absolute; inset: 24% -8% 0 -12%; width: 120%; height: 92%; }
   .s1 { top: 4%; left: 58%; } .s2 { top: 40%; right: -2%; font-size: 10px; }
   .pager { position: absolute; right: -0.5rem; top: 32%; display: grid; justify-items: center; gap: 0.2rem; font-size: 0.72rem; color: var(--st-soft); }
   .pager b { color: var(--st-ink); font-weight: 700; }

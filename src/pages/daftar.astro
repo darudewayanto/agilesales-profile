@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import Orbit from "../components/Orbit.astro";
+import Trails from "../components/Trails.astro";
 import { site, wa, type WaTopic } from "../data/site";
 
 const options: { no: string; topic: WaTopic; title: string; text: string; label: string; icon: string; main?: boolean }[] = [
@@ -12,8 +12,8 @@ const options: { no: string; topic: WaTopic; title: string; text: string; label:
 ];
 ---
 <Base title="Daftar" description="Daftar program Agile Sales Academy: webinar gratis, Agile Sales Workshop 2 hari, bergabung sebagai HCG Agile Sales Professional, atau komunitas. Hubungi kami via WhatsApp.">
-  <section class="reg dark">
-    <Orbit class="reg-orb" variant="b" />
+  <section class="reg">
+    <Trails class="reg-trails" id="reg" />
     <div class="wrap">
       <div class="reg-head">
         <span class="eyebrow">Daftar · Agile Sales Academy</span>
@@ -44,32 +44,34 @@ const options: { no: string; topic: WaTopic; title: string; text: string; label:
 
 <style>
   .reg { position: relative; overflow: hidden; padding-block: clamp(8rem, 6rem + 6vw, 11rem) var(--section); }
-  .reg :global(.reg-orb) { position: absolute; right: -12%; top: -10%; width: min(820px, 120vw); height: auto; opacity: 0.8; }
+  .reg :global(.reg-trails) { position: absolute; right: -12%; top: 4%; width: min(760px, 110vw); height: 420px; opacity: 0.85; }
   .reg .wrap { position: relative; }
   .reg-head { display: grid; gap: 1.4rem; max-width: 760px; margin-bottom: clamp(3rem, 2rem + 3vw, 4.5rem); }
-  .reg-head :global(.brush) { font-size: 1.04em; }
+  .reg-head .eyebrow { color: var(--ink); font-weight: 700; }
+  .reg-head .eyebrow::before { width: 28px; height: 2px; }
+  .reg-head .h1 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
   .opts { list-style: none; padding: 0; display: grid; gap: 1rem; }
   @media (min-width: 700px) { .opts { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .opts { grid-template-columns: repeat(4, 1fr); } }
   .opt {
     height: 100%; display: grid; gap: 1rem; align-content: start; grid-template-rows: auto auto 1fr auto;
-    padding: 1.6rem; border-radius: var(--radius-lg); border: 1px solid var(--line-dark); background: rgba(23, 23, 26, 0.85);
-    backdrop-filter: blur(6px); transition: border-color 0.25s, transform 0.25s var(--ease), background 0.25s;
+    padding: 1.6rem; border-radius: 22px; background: #fff; border: 1px solid transparent;
+    box-shadow: 0 24px 40px -30px rgba(0, 0, 0, 0.35); transition: border-color 0.25s, transform 0.25s var(--ease);
   }
-  .opt:hover { border-color: var(--amber); transform: translateY(-3px); }
-  .opt p { color: #b4b4bb; }
+  .opt:hover { border-color: rgba(255, 90, 31, 0.5); transform: translateY(-3px); }
+  .opt p { color: var(--muted); }
   .opt-top { display: flex; justify-content: space-between; align-items: center; color: var(--amber); }
-  .opt-top .micro { color: #8a8a92; }
-  .opt-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; color: #fff; padding-top: 1rem; border-top: 1px solid var(--line-dark); }
-  .opt.main { background: var(--amber); border-color: var(--amber); color: var(--ink-950); }
-  .opt.main h2 { color: var(--ink-950); }
-  .opt.main p, .opt.main .opt-top, .opt.main .micro, .opt.main .opt-cta { color: var(--ink-950); }
-  .opt.main .opt-cta { border-top-color: rgba(10, 10, 11, 0.2); }
-  .opt.main:hover { background: var(--amber-light); }
-  .contact { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line-dark); }
-  .contact a { display: inline-flex; align-items: center; gap: 0.9rem; font-size: 1.15rem; font-weight: 500; color: #fff; word-break: break-all; }
+  .opt-top .micro { color: var(--muted); }
+  .opt-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; color: var(--ink); padding-top: 1rem; border-top: 1px solid var(--line); }
+  .opt.main { background: #111; color: #fff; }
+  .opt.main h2, .opt.main .opt-cta { color: #fff; }
+  .opt.main p, .opt.main .micro { color: #bdb7b2; }
+  .opt.main .opt-cta { border-top-color: rgba(255, 255, 255, 0.15); }
+  .opt.main .opt-top :global(svg) { color: var(--amber-light); }
+  .contact { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .contact a { display: inline-flex; align-items: center; gap: 0.9rem; font-size: 1.15rem; font-weight: 500; color: var(--ink); word-break: break-all; }
   .contact a > :global(svg) { color: var(--amber); flex: none; }
   .contact a > span { display: grid; gap: 0.1rem; }
-  .contact .micro { color: #8a8a92; }
-  .contact a:hover { color: var(--amber); }
+  .contact .micro { color: var(--muted); }
+  .contact a:hover { color: var(--amber-deep); }
 </style>
