@@ -300,3 +300,25 @@ p { text-wrap: pretty; }
   background: var(--amber); color: var(--ink-950); padding: 0.6rem 1rem; border-radius: 8px; font-weight: 600;
 }
 .skip-link:focus { top: 1rem; }
+
+/* ==========================================================================
+   Theme "desire" (home page): monochrome charcoal poster, white blocks & rings,
+   sharp rectangles, italic definitions. Amber survives only as a tiny accent.
+   ========================================================================== */
+body.t-desire { --char: #1a1b1e; --char-2: #222327; --char-3: #2b2c31; --grey: #a9aab0; background: var(--char); }
+body.t-desire .site-header .bar { background: rgba(26, 27, 30, 0.72); }
+body.t-desire .site-header .links a.active { background: #fff; color: var(--ink-950); }
+body.t-desire .site-header .toggle { background: #fff; }
+body.t-desire .site-header .mobile { background: var(--char-2); }
+body.t-desire .site-header .mobile nav a.active { color: #fff; }
+body.t-desire .site-header .mobile .btn-amber { --bg: #fff; --bd: #fff; border-radius: 2px; }
+body.t-desire .wm-mark path:nth-of-type(2) { stroke: #fff; }
+body.t-desire .wm-mark circle:nth-of-type(1) { fill: #fff; }
+body.t-desire .fab { background: #fff; color: var(--ink-950); }
+body.t-desire .fab:hover { background: #e9e9ea; }
+body.t-desire .footer { background: var(--char); }
+body.t-desire .footer .label { color: #fff; }
+body.t-desire .footer .btn-amber { --bg: #fff; --bd: #fff; border-radius: 2px; }
+body.t-desire main .btn { border-radius: 2px; }
+.btn-white { --bg: #fff; --fg: var(--ink-950); --bd: #fff; }
+.btn-white:hover { --bg: #e6e6e8; --bd: #e6e6e8; }
