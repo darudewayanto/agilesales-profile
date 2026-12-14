@@ -43,7 +43,7 @@ const ticker = ["Webinar gratis", "Agile Sales Workshop", "Induction Workshop", 
         <span class="gridlines"></span>
         <Orbit class="hero-orbit" />
         <div class="planet mono">
-          <Image src={photo["daru-portrait"]} alt="" widths={[420, 640, 880]} sizes="(min-width: 960px) 460px, 78vw" loading="eager" fetchpriority="high" />
+          <Image src={photo["class-hall"]} alt="" widths={[420, 640, 880]} sizes="(min-width: 960px) 460px, 78vw" loading="eager" fetchpriority="high" />
         </div>
         <span class="sun"></span>
         <span class="letters">{"SALES".split("").map((c) => <span>{c}</span>)}</span>
@@ -318,7 +318,7 @@ const ticker = ["Webinar gratis", "Agile Sales Workshop", "Induction Workshop", 
     position: absolute; left: 12.5%; top: 16%; width: 68%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
     background: var(--ink-800); box-shadow: 0 40px 90px -30px #000;
   }
-  .planet :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 52% 18%; }
+  .planet :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
   /* Left half tinted amber, split on the axis: half-moon from the poster references */
   .planet::before {
     content: ""; position: absolute; inset: 0 50% 0 0; z-index: 1;
