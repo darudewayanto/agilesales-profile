@@ -1,0 +1,11 @@
+import type { ImageMetadata } from "astro";
+
+type Glob = Record<string, { default: ImageMetadata }>;
+
+const toMap = (glob: Glob) =>
+  Object.fromEntries(
+    Object.entries(glob).map(([path, mod]) => [path.split("/").pop()!.replace(/\.\w+$/, ""), mod.default]),
+  ) as Record<string, ImageMetadata>;
+
+export const brandImg = toMap(import.meta.glob<{ default: ImageMetadata }>("../assets/brand/*.png", { eager: true }));
+export const photo = toMap(import.meta.glob<{ default: ImageMetadata }>("../assets/photos/*.jpg", { eager: true }));

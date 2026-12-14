@@ -1,0 +1,34 @@
+---
+import Icon from "./Icon.astro";
+import Orbit from "./Orbit.astro";
+import { wa, type WaTopic } from "../data/site";
+
+interface Props { title?: string; text?: string; topic?: WaTopic; label?: string }
+const {
+  title = 'Disiplin hari ini, <em class="brush">hasil</em> esok hari.',
+  text = "Mulai dari webinar gratis. Kenali cara kerja agile sales, lalu putuskan langkah Anda berikutnya.",
+  topic = "webinar",
+  label = "Ikut webinar gratis",
+} = Astro.props;
+---
+<section class="band dark">
+  <Orbit class="orb" variant="b" />
+  <div class="wrap inner" data-reveal>
+    <p class="micro amber">Agile Sales Academy</p>
+    <h2 class="h2" set:html={title} />
+    <p class="lead">{text}</p>
+    <div class="btn-row">
+      <a class="btn btn-amber" href={wa(topic)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {label}</a>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .band { position: relative; overflow: hidden; padding-block: var(--section); text-align: center; }
+  .band :global(.orb) { position: absolute; left: 50%; top: 50%; width: min(760px, 130vw); height: auto; transform: translate(-50%, -50%); opacity: 0.9; }
+  .inner { position: relative; display: grid; gap: 1.4rem; justify-items: center; max-width: 760px; }
+  .inner .lead { max-width: 560px; }
+  .btn-row { justify-content: center; margin-top: 0.5rem; }
+  .h2 :global(.brush) { font-size: 1.1em; padding-inline: 0.1em; }
+</style>

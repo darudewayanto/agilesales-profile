@@ -1,0 +1,98 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { brandImg, photo } from "../lib/assets";
+import { products, site, wa } from "../data/site";
+
+const proof = [
+  { value: "1.800+", label: "Lulusan program Hijrah Coach Group" },
+  { value: "5", label: "Negara" },
+  { value: "ICF · ICAgile · MyBrain", label: "Akreditasi internasional" },
+];
+---
+<Base title="Produk HCG" description="Produk Hijrah Coach Group yang ditawarkan HCG Agile Sales Professional: sertifikasi coaching, Associate Business Coach, HADE, MyBrain Indonesia, COA movement, dan AHC movement.">
+  <PageHero
+    eyebrow="Portofolio Hijrah Coach Group"
+    title='Enam produk. Satu <em class="brush">misi.</em>'
+    lead="Sebagai affiliate sales, Anda mewakili ekosistem Hijrah Coach Group: dari sertifikasi coaching internasional, solusi korporat, sampai gerakan untuk kampus dan lembaga."
+    word="HCG"
+    photo={photo.dsc05269}
+    photoPos="45% 35%"
+    caption="Individu · Korporat · Kampus · Lembaga"
+  >
+    <a class="btn btn-light" href={site.hijrahUrl} target="_blank" rel="noopener">Tentang Hijrah Coach <Icon name="arrow-up-right" /></a>
+  </PageHero>
+
+  <section class="section sheet fog">
+    <div class="wrap">
+      <dl class="proof" data-reveal>
+        {proof.map((p) => <div><dt>{p.value}</dt><dd>{p.label}</dd></div>)}
+      </dl>
+
+      <ul class="list" role="list">
+        {products.map((p, i) => (
+          <li class="row" data-reveal>
+            <span class="row-no">{String(i + 1).padStart(2, "0")}</span>
+            <span class:list={["row-logo", { dark: p.dark }]}>
+              <Img src={brandImg[p.logo]} alt={p.name} height={p.logo === "ahc" ? 44 : 76} />
+            </span>
+            <div class="row-body">
+              <h2 class="h3">{p.name}</h2>
+              <p class="muted">{p.role}</p>
+            </div>
+            <div class="row-meta">
+              <p class="micro muted">Pasar</p>
+              <p class="aud">{p.audience}</p>
+            </div>
+            <a class="row-link" href={p.href} target="_blank" rel="noopener" aria-label={`Kunjungi ${p.name}`}>
+              <Icon name="arrow-up-right" size={20} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title='Satu kemitraan, <em class="brush">banyak</em> peluang.'
+    text="Pelajari setiap produk lebih dalam di Induction Workshop. Mulai perjalanan Anda dari webinar gratis."
+  />
+</Base>
+
+<style>
+  .proof { display: grid; gap: 0; border-block: 1px solid var(--line-strong); margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  @media (min-width: 760px) { .proof { grid-template-columns: 0.7fr 0.5fr 1.3fr; } }
+  .proof div { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { .proof div { padding: 1.75rem 2rem; border-bottom: 0; border-left: 1px solid var(--line); } .proof div:first-child { border-left: 0; padding-left: 0; } }
+  .proof dt { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  .proof dd { margin: 0.3rem 0 0; color: var(--muted); font-size: var(--fs-small); }
+
+  .list { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .row {
+    position: relative; display: grid; gap: 1.25rem; align-items: center;
+    grid-template-columns: auto 1fr; padding: 1.25rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .row:hover { border-color: var(--ink); box-shadow: var(--shadow); }
+  .row-no { display: none; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); }
+  .row-logo { width: 96px; height: 96px; border-radius: 16px; background: var(--fog); display: grid; place-items: center; padding: 0.6rem; }
+  .row-logo.dark { background: var(--ink-950); }
+  .row-logo :global(img) { max-width: 100%; max-height: 76px; width: auto; height: auto; object-fit: contain; }
+  .row-body { display: grid; gap: 0.35rem; }
+  .row-meta { grid-column: 1 / -1; display: flex; gap: 0.75rem; align-items: baseline; }
+  .aud { font-weight: 500; font-size: var(--fs-small); }
+  .row-link { position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .row-link::after { content: ""; position: absolute; inset: -1000px; }
+  .row { overflow: hidden; }
+  .row:hover .row-link { background: var(--amber); border-color: var(--amber); }
+  @media (min-width: 900px) {
+    .row { grid-template-columns: 56px 110px 1fr 220px 52px; padding: 1.25rem 1.5rem; gap: 2rem; }
+    .row-no { display: block; }
+    .row-meta { grid-column: auto; display: grid; gap: 0.2rem; }
+    .row-link { position: relative; top: auto; right: auto; }
+    .row-body .muted { max-width: 46ch; }
+  }
+</style>

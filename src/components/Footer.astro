@@ -1,0 +1,80 @@
+---
+import { u } from "../lib/url";
+import Image from "./Img.astro";
+import hijrahWhite from "../assets/brand/hijrah-hor-white.png";
+import Icon from "./Icon.astro";
+import Wordmark from "./Wordmark.astro";
+import { nav, products, site, wa } from "../data/site";
+const year = new Date().getFullYear();
+---
+<footer class="footer dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="brandcol">
+        <Wordmark size="lg" />
+        <p class="muted">Agile Sales Academy: pelatihan, pembinaan, dan komunitas agile sales professional dari Hijrah Coach Group.</p>
+        <a class="group" href={site.hijrahUrl} target="_blank" rel="noopener">
+          <span class="micro muted">A program by</span>
+          <Image src={hijrahWhite} alt="Hijrah Coach" width={170} />
+        </a>
+      </div>
+
+      <div class="col">
+        <h2 class="label">Jelajahi</h2>
+        <ul role="list">
+          {nav.slice(1).map((n) => <li><a href={u(n.href)}>{n.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="col">
+        <h2 class="label">Produk HCG</h2>
+        <ul role="list">
+          {products.map((p) => <li><a href={p.href} target="_blank" rel="noopener">{p.name}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="col">
+        <h2 class="label">Hubungi kami</h2>
+        <ul role="list" class="contact">
+          <li><a href={wa("general")} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> {site.phoneDisplay}</a></li>
+          <li><a href={`mailto:${site.email}`}><Icon name="mail" size={16} /> {site.email}</a></li>
+        </ul>
+        <a class="btn btn-amber" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar gratis <Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>© {year} Hijrah Coach Group. All rights reserved.</p>
+      <p class="micro">Discipline today · Results tomorrow</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: clamp(4rem, 3rem + 4vw, 6.5rem) 2rem; border-top: 1px solid var(--line-dark); }
+  .top { display: grid; gap: 3rem 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .top { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .top { grid-template-columns: 1.5fr 0.7fr 1fr 1.2fr; } }
+
+  .brandcol { display: grid; gap: 1.4rem; align-content: start; max-width: 360px; }
+  .group { display: grid; gap: 0.6rem; justify-items: start; opacity: 0.85; transition: opacity 0.2s; }
+  .group:hover { opacity: 1; }
+  .group :global(img) { width: 150px; }
+  .label {
+    font-size: var(--fs-micro); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1.1rem;
+  }
+  .col ul { display: grid; gap: 0.6rem; }
+  .col a { color: #cfcfd5; transition: color 0.2s; }
+  .col a:hover { color: #fff; }
+  .contact a { display: inline-flex; align-items: center; gap: 0.55rem; word-break: break-all; }
+  .col .btn { margin-top: 1.5rem; color: var(--ink-950); }
+  .col .btn:hover { color: var(--ink-950); }
+  .bottom {
+    margin-top: clamp(3rem, 2rem + 4vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem;
+    font-size: var(--fs-small); color: #85858d;
+  }
+</style>

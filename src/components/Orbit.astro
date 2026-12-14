@@ -1,0 +1,30 @@
+---
+// Poster ornament: thin vertical axis with a ring at the top, an amber arc and loose dots.
+// Pure decoration (aria-hidden); size it from the parent.
+interface Props { class?: string; variant?: "a" | "b" }
+const { class: cls, variant = "a" } = Astro.props;
+---
+<svg class:list={["orbit", cls]} viewBox="0 0 400 600" fill="none" aria-hidden="true">
+  {variant === "a" ? (
+    <>
+      <circle cx="200" cy="8" r="3.5" fill="currentColor" />
+      <path d="M200 24v2M200 34v2M200 44v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <circle cx="200" cy="66" r="6" stroke="var(--amber)" stroke-width="1.6" />
+      <path d="M200 72v520" stroke="var(--amber)" stroke-width="1.2" />
+      <path d="M200 77A215 215 0 0 0 14 400" stroke="var(--amber)" stroke-width="1.4" />
+      <circle cx="14" cy="400" r="4.5" fill="currentColor" />
+      <path d="M232 470v70M246 500v40" stroke="currentColor" stroke-opacity=".5" stroke-width="1" />
+    </>
+  ) : (
+    <>
+      <circle cx="200" cy="300" r="190" stroke="currentColor" stroke-opacity=".18" stroke-width="1" />
+      <path d="M200 110a190 190 0 0 1 182 136" stroke="var(--amber)" stroke-width="1.6" />
+      <circle cx="382" cy="246" r="4" fill="var(--amber)" />
+      <path d="M200 0v600" stroke="currentColor" stroke-opacity=".2" stroke-width="1" />
+    </>
+  )}
+</svg>
+
+<style>
+  .orbit { color: #fff; pointer-events: none; }
+</style>

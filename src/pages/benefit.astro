@@ -1,0 +1,187 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { u } from "../lib/url";
+import { brandImg, photo } from "../lib/assets";
+import { benefits, closingTiers, cpdPath, prospectLevels, wa } from "../data/site";
+---
+<Base title="Benefit" description="Benefit HCG Agile Sales Professional: tunjangan hingga Rp250 ribu/minggu, performance bonus Rp250 ribu–Rp1 juta/minggu, closing bonus 1%–10%, dan jalur sertifikasi ACHC (ICAgile).">
+  <PageHero
+    eyebrow="What · Benefit affiliator"
+    title='Setiap presentasi punya <em class="brush">nilai.</em>'
+    lead="Sebagai HCG Agile Sales Professional, Anda dihargai dari minggu ke minggu: tunjangan, bonus performa, bonus closing, dan pengembangan profesional sampai sertifikasi internasional."
+    word="GROW"
+    photo={photo.dsc05627}
+    photoPos="50% 30%"
+    caption="Tunjangan · Performance · Closing · CPD"
+  >
+    <a class="btn btn-amber" href={wa("affiliate")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Gabung jadi affiliator</a>
+  </PageHero>
+
+  <!-- ================= SUMMARY ================= -->
+  <section class="section sheet fog">
+    <div class="wrap">
+      <div class="sum" data-reveal>
+        {[benefits.allowance, benefits.performance, benefits.closing, benefits.cpd].map((b, i) => (
+          <div class="sum-item">
+            <span class="micro muted">0{i + 1} · {b.label}</span>
+            <b>{b.range}</b>
+            <span class="small muted">{b.unit}</span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Allowance + performance -->
+      <div class="pair">
+        <article class="blk" data-reveal>
+          <span class="blk-ic"><Icon name="wallet" size={26} /></span>
+          <p class="micro muted">01 · Tunjangan</p>
+          <h2 class="h3">Tunjangan mingguan</h2>
+          <p class="big">Rp0 – Rp250 rb <span>/ minggu</span></p>
+          <p class="muted">Besaran tunjangan ditentukan dari tiga hal:</p>
+          <ul class="factors" role="list">
+            <li><Icon name="leader" size={18} /> Pengalaman</li>
+            <li><Icon name="crm" size={18} /> Database</li>
+            <li><Icon name="chat" size={18} /> Hasil interview</li>
+          </ul>
+        </article>
+
+        <article class="blk" data-reveal style="--d:.08s">
+          <span class="blk-ic"><Icon name="trend" size={26} /></span>
+          <p class="micro muted">02 · Performance bonus</p>
+          <h2 class="h3">Bonus saat target tercapai</h2>
+          <p class="big">Rp250 rb – Rp1 jt <span>/ minggu</span></p>
+          <p class="muted">Target: <b class="ink">5–10 sales presentation per minggu.</b></p>
+          <div class="meter" aria-label="Target 5 sampai 10 presentasi per minggu">
+            {Array.from({ length: 10 }, (_, i) => <span class:list={[{ on: i < 5, stretch: i >= 5 }]}>{i + 1}</span>)}
+          </div>
+          <p class="micro muted meter-cap"><span>Target minimum: 5</span><span>Target penuh: 10</span></p>
+          <p class="muted">Kategori prospek:</p>
+          <ul class="levels" role="list">{prospectLevels.map((l) => <li class={l.tone}>{l.name}</li>)}</ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="section dark closing">
+    <div class="wrap closing-grid">
+      <div class="stack" data-reveal>
+        <span class="eyebrow">03 · Closing bonus</span>
+        <h2 class="h2">Hingga <span class="amber">10%</span> dari setiap closing.</h2>
+        <p class="lead">Tiga tier closing bonus. Di periode promo, persentasenya naik dua kali lipat atau lebih.</p>
+        <p class="small muted">Rincian tier untuk setiap produk dijelaskan saat Induction Workshop.</p>
+      </div>
+      <div class="tier-cards" data-reveal style="--d:.08s">
+        {closingTiers.map((t, i) => (
+          <div class="tier" style={`--h:${40 + i * 30}%`}>
+            <p class="micro">{t.tier}</p>
+            <div class="tier-bars">
+              <span class="bar base" style={`height:${[10, 25, 50][i]}%`}><em>{t.base}</em></span>
+              <span class="bar promo" style={`height:${[25, 50, 100][i]}%`}><em>{t.promo}</em></span>
+            </div>
+          </div>
+        ))}
+        <p class="legend micro"><span><i class="lg-base"></i> Reguler</span><span><i class="lg-promo"></i> Promo</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CPD ================= -->
+  <section class="section sheet paper">
+    <div class="wrap cpd-grid">
+      <div class="stack" data-reveal>
+        <span class="eyebrow">04 · Continuous Professional Development</span>
+        <h2 class="h2">Benefit yang tidak habis dibelanjakan.</h2>
+        <p class="lead">Ilmu dan kredensial. Affiliator mendapat jalur belajar berkelanjutan hingga Agile Certified Hijrah Coach (ACHC), accredited by ICAgile.</p>
+        <div class="badges">
+          <Img src={brandImg.achc} alt="ACHC badge" height={110} />
+          <Img src={brandImg.icagile} alt="ICAgile" width={130} />
+        </div>
+      </div>
+      <ol class="path" role="list">
+        {cpdPath.map((c, i) => (
+          <li data-reveal style={`--d:${i * 0.06}s`}>
+            <span class="p-no">{c.step}</span>
+            <div><h3>{c.title}</h3><p class="small muted">{c.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand
+    title='Siap jadi <em class="brush">HCG</em> Agile Sales Professional?'
+    text="Mulai dari webinar gratis atau langsung tanyakan jadwal Agile Sales Workshop berikutnya."
+    topic="affiliate"
+    label="Gabung jadi affiliator"
+  >
+    <a class="btn btn-light" href={u("/program")}>Lihat alur program</a>
+  </CtaBand>
+</Base>
+
+<style>
+  .ink { color: var(--ink); font-weight: 600; }
+  /* ---------- Summary strip ---------- */
+  .sum { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: var(--paper); margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  @media (min-width: 960px) { .sum { grid-template-columns: repeat(4, 1fr); } }
+  .sum-item { display: grid; gap: 0.35rem; padding: 1.4rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sum-item b { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; }
+  @media (min-width: 960px) { .sum-item { border-bottom: 0; } .sum-item:last-child { border-right: 0; } }
+
+  .pair { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .blk { display: grid; gap: 1rem; align-content: start; padding: clamp(1.6rem, 1rem + 2vw, 2.75rem); border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
+  .blk-ic { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-950); color: var(--amber); }
+  .big { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; }
+  .big span { font-size: 0.45em; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .factors { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .factors li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.95rem; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 500; font-size: var(--fs-small); }
+  .factors :global(svg) { color: var(--amber-deep); }
+
+  .meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .meter span { display: grid; place-items: center; height: 40px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: var(--mist); color: var(--muted); }
+  .meter .on { background: var(--ink-950); color: #fff; }
+  .meter .stretch { background: var(--amber); color: var(--ink-950); }
+  .meter-cap { display: flex; justify-content: space-between; margin-top: -0.5rem; }
+  .levels { display: flex; gap: 0.4rem; }
+  .levels li { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4em 0.9em; border-radius: 999px; }
+  .levels .bronze { background: #e9d3bd; color: #6d4423; }
+  .levels .silver { background: #dedfe3; color: #46474d; }
+  .levels .gold { background: #f6dc95; color: #6b4b00; }
+
+  /* ---------- Closing ---------- */
+  .closing { padding-bottom: calc(var(--section) + var(--radius-lg)); }
+  .closing-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .closing-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; } }
+  .tier-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--line-dark); background: var(--ink-900); }
+  .tier { display: grid; gap: 1rem; }
+  .tier .micro { color: #a4a4ac; text-align: center; }
+  .tier-bars { padding-top: 2rem; height: clamp(240px, 18vw + 140px, 340px); display: flex; align-items: flex-end; justify-content: center; gap: 8px; border-bottom: 1px solid var(--line-dark-strong); }
+  .bar { position: relative; width: clamp(28px, 4vw, 48px); border-radius: 10px 10px 0 0; }
+  .bar em { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
+  .bar.base { background: #3a3a40; }
+  .bar.base em { color: #d6d6db; }
+  .bar.promo { background: linear-gradient(180deg, var(--amber), var(--amber-deep)); }
+  .bar.promo em { color: var(--amber); }
+  .legend { grid-column: 1 / -1; display: flex; gap: 1.5rem; justify-content: center; color: #a4a4ac; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; }
+  .lg-base { background: #3a3a40; }
+  .lg-promo { background: var(--amber); }
+
+  /* ---------- CPD ---------- */
+  .cpd-grid { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .cpd-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; } }
+  .badges { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem !important; }
+  .badges :global(img) { width: auto; }
+  .path { list-style: none; padding: 0; display: grid; gap: 0; position: relative; }
+  .path li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 1.25rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+  .path li:first-child { border-top: 1px solid var(--line); }
+  .p-no { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); font-weight: 700; }
+  .path li:last-child .p-no { background: var(--amber); border-color: var(--amber); }
+  .path h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.2rem; }
+</style>

@@ -1,0 +1,71 @@
+---
+// Inner-page hero: poster composition. Text left; monochrome photo in a circle with an
+// amber orbit on the right; one giant spaced word stacked down the edge.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Orbit from "./Orbit.astro";
+
+interface Props {
+  eyebrow: string;
+  title: string;      // may contain <em class="brush">…</em>
+  lead: string;
+  word: string;       // giant vertical letters, e.g. "PLAN"
+  photo: ImageMetadata;
+  photoPos?: string;
+  caption?: string;
+}
+const { eyebrow, title, lead, word, photo, photoPos = "50% 30%", caption } = Astro.props;
+---
+<section class="phero dark">
+  <div class="dots dots-a"></div>
+  <div class="wrap grid">
+    <div class="copy">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 class="h1" set:html={title} />
+      <p class="lead">{lead}</p>
+      <div class="actions"><slot /></div>
+    </div>
+
+    <div class="art" aria-hidden="true">
+      <Orbit class="orb" />
+      <div class="disc mono">
+        <Image src={photo} alt="" widths={[360, 560, 760]} sizes="(min-width: 900px) 380px, 70vw" style={`object-position:${photoPos}`} loading="eager" />
+      </div>
+      <span class="sun"></span>
+      <span class="word">{word.split("").map((c) => <span>{c}</span>)}</span>
+      {caption && <p class="cap micro">{caption}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .phero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(8rem, 6rem + 6vw, 11rem) calc(var(--section) * 0.75 + var(--radius-lg));
+  }
+  .dots-a { position: absolute; right: var(--gutter); bottom: calc(var(--radius-lg) + 2rem); width: 132px; height: 66px; opacity: 0.35; }
+  .grid { position: relative; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1.15fr 0.85fr; } }
+  .copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 640px; }
+  .copy :global(.brush) { font-size: 1.04em; margin-left: 0.05em; }
+  .actions:empty { display: none; }
+
+  .art { position: relative; width: min(100%, 440px); aspect-ratio: 4 / 5; justify-self: center; }
+  .art :global(.orb) { position: absolute; inset: -6% auto auto 6%; height: 108%; width: auto; }
+  .disc {
+    position: absolute; left: 16%; top: 18%; width: 70%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    background: var(--ink-800);
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  }
+  .disc :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .disc::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, transparent 40%, rgba(10, 10, 11, 0.55)); }
+  .sun { position: absolute; left: 8%; top: 22%; width: 28px; height: 28px; border-radius: 50%; background: var(--amber); }
+  .word {
+    position: absolute; right: 0; top: 4%; display: grid; gap: 0.1em;
+    font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); font-weight: 800; line-height: 0.9; color: #fff;
+    text-align: center;
+  }
+  .word span:nth-child(2n) { color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55); }
+  .cap { position: absolute; left: 14%; bottom: 0; max-width: 60%; color: #a4a4ac; }
+</style>

@@ -1,0 +1,27 @@
+# Agile Sales Professional — website
+
+Website program **Agile Sales Academy / HCG Agile Sales Professional** (Hijrah Coach Group).
+Astro statis, Bahasa Indonesia. Konten bersumber dari brief `Agile Sales Professional Program 301126.pptx`.
+
+- Semua copy & angka: `src/data/site.ts`
+- Look & feel: poster noir (hitam, foto monokrom, aksen amber `#f2b234`, satu kata brush per komposisi); font & spacing mengikuti website HADE (Hanken Grotesk)
+- Halaman: Beranda, Program, Benefit, Produk HCG, Daftar
+- Konversi: WhatsApp +62 811 1881 877 dengan pesan terisi per topik (webinar, workshop, affiliate, komunitas)
+
+## Jalankan
+```
+npm install
+npm run dev        # http://localhost:4321 (preview Claude: port 4326)
+npm run build
+```
+
+## Deploy (rencana, sama seperti situs grup lain)
+- GitHub Pages sementara: repo `darudewayanto/agilesales-profile`, workflow `.github/workflows/deploy.yml` (noindex)
+- Firebase: `npm run deploy:firebase` → situs `agilesales-belajaragile` di project `hade-community` → `agilesales.belajaragile.com` (perlu dibuat situs Firebase + CNAME dulu)
+
+## Checklist sebelum go-live
+- [ ] Konfirmasi angka benefit boleh tampil publik (tunjangan, bonus, tier closing)
+- [ ] Logo vektor Agile Sales Academy (sekarang wordmark teks)
+- [ ] Jadwal & tema webinar nyata (sekarang "contoh tema")
+- [ ] Foto kegiatan sales/workshop (sekarang foto kegiatan AHC, monokrom)
+- [ ] Domain/subdomain final + Search Console

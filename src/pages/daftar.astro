@@ -1,0 +1,75 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import Orbit from "../components/Orbit.astro";
+import { site, wa, type WaTopic } from "../data/site";
+
+const options: { no: string; topic: WaTopic; title: string; text: string; label: string; icon: string; main?: boolean }[] = [
+  { no: "01", topic: "webinar", icon: "mic", title: "Webinar gratis", text: "Langkah pertama. Tanyakan jadwal dan tema webinar Agile Sales Academy berikutnya.", label: "Ikut webinar", main: true },
+  { no: "02", topic: "workshop", icon: "calendar", title: "Agile Sales Workshop", text: "2 hari active learning. Tanyakan jadwal batch, investasi, dan syarat diskon 50% / beasiswa.", label: "Tanya workshop" },
+  { no: "03", topic: "affiliate", icon: "handshake", title: "Jadi affiliator", text: "Sudah ikut workshop dan siap bergabung sebagai HCG Agile Sales Professional?", label: "Gabung affiliator" },
+  { no: "04", topic: "community", icon: "users", title: "Komunitas", text: "Ingin terhubung dengan sesama sales profesional di komunitas Agile Sales Academy.", label: "Gabung komunitas" },
+];
+---
+<Base title="Daftar" description="Daftar program Agile Sales Academy: webinar gratis, Agile Sales Workshop 2 hari, bergabung sebagai HCG Agile Sales Professional, atau komunitas. Hubungi kami via WhatsApp.">
+  <section class="reg dark">
+    <Orbit class="reg-orb" variant="b" />
+    <div class="wrap">
+      <div class="reg-head">
+        <span class="eyebrow">Daftar · Agile Sales Academy</span>
+        <h1 class="h1">Mulai langkah Anda <em class="brush">hari ini.</em></h1>
+        <p class="lead">Pilih langkah Anda. Tombol di bawah membuka WhatsApp dengan pesan yang sudah terisi, tinggal kirim.</p>
+      </div>
+
+      <ul class="opts" role="list">
+        {options.map((o) => (
+          <li>
+            <a class:list={["opt", { main: o.main }]} href={wa(o.topic)} target="_blank" rel="noopener">
+              <span class="opt-top"><span class="micro">{o.no}</span><Icon name={o.icon} size={24} /></span>
+              <h2 class="h3">{o.title}</h2>
+              <p class="small">{o.text}</p>
+              <span class="opt-cta"><Icon name="whatsapp" size={18} /> {o.label} <Icon name="arrow-up-right" size={16} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="contact">
+        <a href={wa("general")} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /><span><span class="micro">WhatsApp</span>{site.phoneDisplay}</span></a>
+        <a href={`mailto:${site.email}`}><Icon name="mail" size={20} /><span><span class="micro">Email</span>{site.email}</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .reg { position: relative; overflow: hidden; padding-block: clamp(8rem, 6rem + 6vw, 11rem) var(--section); }
+  .reg :global(.reg-orb) { position: absolute; right: -12%; top: -10%; width: min(820px, 120vw); height: auto; opacity: 0.8; }
+  .reg .wrap { position: relative; }
+  .reg-head { display: grid; gap: 1.4rem; max-width: 760px; margin-bottom: clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .reg-head :global(.brush) { font-size: 1.04em; }
+  .opts { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 700px) { .opts { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .opts { grid-template-columns: repeat(4, 1fr); } }
+  .opt {
+    height: 100%; display: grid; gap: 1rem; align-content: start; grid-template-rows: auto auto 1fr auto;
+    padding: 1.6rem; border-radius: var(--radius-lg); border: 1px solid var(--line-dark); background: rgba(23, 23, 26, 0.85);
+    backdrop-filter: blur(6px); transition: border-color 0.25s, transform 0.25s var(--ease), background 0.25s;
+  }
+  .opt:hover { border-color: var(--amber); transform: translateY(-3px); }
+  .opt p { color: #b4b4bb; }
+  .opt-top { display: flex; justify-content: space-between; align-items: center; color: var(--amber); }
+  .opt-top .micro { color: #8a8a92; }
+  .opt-cta { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; color: #fff; padding-top: 1rem; border-top: 1px solid var(--line-dark); }
+  .opt.main { background: var(--amber); border-color: var(--amber); color: var(--ink-950); }
+  .opt.main h2 { color: var(--ink-950); }
+  .opt.main p, .opt.main .opt-top, .opt.main .micro, .opt.main .opt-cta { color: var(--ink-950); }
+  .opt.main .opt-cta { border-top-color: rgba(10, 10, 11, 0.2); }
+  .opt.main:hover { background: var(--amber-light); }
+  .contact { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line-dark); }
+  .contact a { display: inline-flex; align-items: center; gap: 0.9rem; font-size: 1.15rem; font-weight: 500; color: #fff; word-break: break-all; }
+  .contact a > :global(svg) { color: var(--amber); flex: none; }
+  .contact a > span { display: grid; gap: 0.1rem; }
+  .contact .micro { color: #8a8a92; }
+  .contact a:hover { color: var(--amber); }
+</style>

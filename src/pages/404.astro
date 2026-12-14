@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import { u } from "../lib/url";
+---
+<Base title="Halaman tidak ditemukan">
+  <section class="dark nf">
+    <div class="wrap stack center">
+      <p class="micro amber">404</p>
+      <h1 class="h1">Halaman ini <em class="brush">hilang.</em></h1>
+      <p class="lead">Mungkin tautannya berubah. Kembali ke beranda untuk melanjutkan.</p>
+      <a class="btn btn-amber" href={u("/")}>Kembali ke beranda</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80vh; display: grid; place-items: center; padding-block: 9rem 5rem; }
+  .nf .stack { display: grid; justify-items: center; }
+</style>
