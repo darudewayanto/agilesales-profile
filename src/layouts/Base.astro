@@ -6,8 +6,8 @@ import Footer from "../components/Footer.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
 import { site } from "../data/site";
 
-// `theme="ember"` switches header, footer and floating button to the dark orange look (home only for now).
-interface Props { title?: string; description?: string; theme?: "ember" }
+// `theme="studio"` switches header, footer and floating button to the light paper + orange look (home only for now).
+interface Props { title?: string; description?: string; theme?: "studio" }
 const { title, description = site.description, theme } = Astro.props;
 const fullTitle = title ? `${title} · Agile Sales Professional` : `Agile Sales Professional · ${site.tagline}`;
 const siteUrl = Astro.site ?? new URL(site.url);
@@ -43,7 +43,7 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Permanent+Marker&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,500&family=Permanent+Marker&display=swap"
       rel="stylesheet"
     />
     <script is:inline>document.documentElement.classList.add("js");</script>
@@ -60,7 +60,7 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
       parentOrganization: { "@type": "Organization", name: site.group, url: site.hijrahUrl },
     })} />
   </head>
-  <body class:list={[{ "t-ember": theme === "ember" }]}>
+  <body class:list={[{ "t-studio": theme === "studio" }]}>
     <a class="skip-link" href="#main">Lewati ke konten</a>
     <Header />
     <main id="main">

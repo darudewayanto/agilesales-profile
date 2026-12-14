@@ -1,182 +1,170 @@
 ---
-// Home in the "ember" look: near-black brown, orange-graded photo hero card, tight uppercase
-// display type with one light-italic word, cream/glass tiles and pill buttons with round arrow chips.
+// Home in the "studio" look: warm paper background, heavy black display type with orange
+// accent words, a monochrome class photo wrapped in glowing orange light trails, white cards.
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Img from "../components/Img.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
-import { site, benefits, closingTiers, journey, portal, products, prospectLevels, why, wa } from "../data/site";
+import { benefits, journey, portal, products, why, wa } from "../data/site";
 
-const ecosystem = ["Hijrah Coach", "ABC", "HADE", "MyBrain", "COA", "AHC"];
-const waDisplay = "+62 811 1881 877";
+const stagePhotos = [photo["class-hall"], photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
+const stageIcons = ["mic", "users", "handshake", "award"] as const;
+const benefitCards = [
+  { img: photo["class-room"], pos: "40% 50%", k: benefits.allowance.label, v: benefits.allowance.range, s: benefits.allowance.unit },
+  { img: photo["grads-hk"], pos: "50% 40%", k: benefits.performance.label, v: benefits.performance.range, s: benefits.performance.unit },
+  { img: photo["class-hall"], pos: "45% 60%", k: benefits.closing.label, v: "s.d. 10%", s: "dari nilai penjualan" },
+  { img: photo["grads-qatar"], pos: "50% 45%", k: "CPD", v: "s.d. ACHC", s: "accredited by ICAgile" },
+];
 ---
-<Base theme="ember">
-  <!-- ================= HERO CARD ================= -->
+<Base theme="studio">
+  <!-- ================= HERO ================= -->
   <section class="hero">
-    <div class="wrap">
-      <div class="hcard">
-        <div class="hbg" aria-hidden="true">
-          <Image src={photo["grads-hk"]} alt="" widths={[900, 1500, 2000]} sizes="(min-width: 1300px) 1260px, 100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap hero-grid">
+      <div class="h-copy">
+        <p class="kick">Hijrah Coach Group</p>
+        <h1 class="h-title">Join<br />Agile Sales<br /><span class="o">Academy</span><span class="dotk">.</span></h1>
+        <p class="h-lead">Program pelatihan dan pembinaan untuk menjadi agile sales professional, dari webinar gratis sampai bersertifikat.</p>
+        <div class="h-actions">
+          <a class="btn-o" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar gratis <Icon name="arrow-right" size={16} /></a>
+          <a class="play" href={u("/program")}><span class="play-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span> Lihat alur</a>
         </div>
+      </div>
 
-        <div class="h-top">
-          <p class="chip"><span class="dot"></span> Hijrah Coach Group · Agile Sales Program</p>
-          <h1 class="h-title">
-            <span>Join</span>
-            <span>Agile Sales</span>
-            <em>Academy</em>
-          </h1>
-          <div class="glass note">
-            <b>Disiplin hari ini</b>
-            <span>hasil esok hari. Belajar, praktik, dan bertumbuh bersama komunitas.</span>
-          </div>
-        </div>
-
-        <aside class="side glass-o">
-          <p class="avail"><span class="dot"></span> Webinar gratis dibuka</p>
-          <div class="side-img"><Image src={photo["grads-qatar"]} alt="Peserta program Hijrah Coach Group" widths={[360, 600]} sizes="240px" /></div>
-          <p class="side-mail">{site.email}</p>
-          <p class="side-ph">{waDisplay}</p>
-          <a class="pill pill-o" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar <span class="arr"><Icon name="arrow-up-right" size={14} /></span></a>
-        </aside>
-
-        <div class="h-bottom">
-          <div class="stats">
-            <div class="stat cream"><b>1.800+</b><span>Alumni program<br />Hijrah Coach Group</span></div>
-            <div class="stat glass"><b>5</b><span>Negara penyelenggaraan<br />kelas &amp; sertifikasi</span></div>
-          </div>
-          <div class="h-cta">
-            <p>Webinar gratis, workshop 2 hari, lalu bergabung sebagai affiliate sales Hijrah Coach Group dengan tunjangan, bonus, dan jalur sertifikasi.</p>
-            <div class="pills">
-              <a class="pill pill-w" href={wa("webinar")} target="_blank" rel="noopener">Daftar webinar <span class="arr o"><Icon name="arrow-up-right" size={14} /></span></a>
-              <a class="pill pill-g" href={u("/program")}>Alur program <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
-            </div>
-          </div>
-          <ul class="steps-mini" role="list" aria-label="Tahap program">
-            {["WB", "WS", "IN", "CP"].map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
+      <div class="h-art" aria-hidden="true">
+        <svg class="arc" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" fill="none" stroke="rgba(17,17,17,.12)" /></svg>
+        <div class="ph ph-blur"><Image src={photo["grads-hk"]} alt="" widths={[700, 1100]} sizes="(min-width: 1000px) 640px, 100vw" loading="eager" /></div>
+        <div class="ph ph-main"><Image src={photo["grads-hk"]} alt="" widths={[700, 1100, 1400]} sizes="(min-width: 1000px) 640px, 100vw" loading="eager" fetchpriority="high" /></div>
+        <svg class="trails" viewBox="0 0 700 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="tg" x1="0" x2="1">
+              <stop offset="0" stop-color="#ff5a1f" stop-opacity="0" />
+              <stop offset=".15" stop-color="#ff5a1f" />
+              <stop offset=".6" stop-color="#ffb15c" />
+              <stop offset="1" stop-color="#ff5a1f" stop-opacity=".3" />
+            </linearGradient>
+            <filter id="glow" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="10" /></filter>
+          </defs>
+          <g filter="url(#glow)" opacity=".9">
+            <path d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke="url(#tg)" stroke-width="46" fill="none" />
+            <path d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke="url(#tg)" stroke-width="20" fill="none" />
+          </g>
+          <path class="tr t1" d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke="url(#tg)" stroke-width="12" fill="none" />
+          <path class="tr t2" d="M40 470 C 220 360, 380 560, 560 380 S 740 220, 720 200" stroke="url(#tg)" stroke-width="5" fill="none" />
+          <path class="tr t3" d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke="url(#tg)" stroke-width="6" fill="none" />
+          <path class="tr t4" d="M-10 330 C 140 260, 300 420, 470 290" stroke="url(#tg)" stroke-width="2.5" fill="none" />
+        </svg>
+        <span class="spark s1">✦</span><span class="spark s2">✦</span>
+        <div class="pager"><b>01</b><span>04</span><i></i></div>
       </div>
     </div>
   </section>
 
-  <!-- ================= ECOSYSTEM STRIP ================= -->
-  <div class="wrap eco">
-    <p class="eco-lead">Bagian dari ekosistem<br />Hijrah Coach Group</p>
-    <ul role="list">{ecosystem.map((n) => <li>{n}</li>)}</ul>
-  </div>
-
-  <!-- ================= ABOUT / WHY ================= -->
+  <!-- ================= ABOUT ================= -->
   <section class="section about">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="chip"><span class="dot"></span> Tentang program</p>
-        <h2 class="disp">Kami mencetak sales yang <span class="o">tumbuh dan dipercaya</span></h2>
+    <div class="wrap about-grid">
+      <div class="sun-card" data-reveal>
+        <span class="tag"><span class="dot"></span> Tentang program</span>
+        <span class="sun" aria-hidden="true"></span>
+        <Image src={photo["class-hall"]} alt="Suasana kelas Hijrah Coach Group dengan banyak peserta" widths={[600, 1000]} sizes="(min-width: 960px) 520px, 100vw" style="object-position:42% 60%" />
       </div>
-
-      <div class="about-grid">
-        <div class="ph-card" data-reveal>
-          <Image src={photo["class-hall"]} alt="Suasana kelas Hijrah Coach Group dengan banyak peserta" widths={[500, 900]} sizes="(min-width: 960px) 380px, 100vw" style="object-position:42% 60%" />
-          <p class="badge"><b>4</b> tahap dari webinar sampai certified</p>
-        </div>
-
-        <div class="about-body">
-          <p class="lead-l" data-reveal>
-            Agile Sales Academy membekali Anda untuk menjadi sales yang lincah: membaca kebutuhan klien, belajar cepat dari setiap
-            percakapan, dan konsisten membangun pipeline.
-          </p>
-          <div class="about-row" data-reveal>
-            <p class="small muted-w">Bukan sekadar menjual, tapi menjadi mitra yang dipercaya dan tumbuh bersama komunitas.</p>
-            <a class="pill pill-line" href={u("/program")}>Lebih lanjut <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
-          </div>
-
-          <div class="tiles">
-            <article class="tile cream" data-reveal>
-              <ol class="why-mini" role="list">
-                {why.map((w) => <li><span>{w.no}</span>{w.title}</li>)}
-              </ol>
-              <div class="tile-foot">
-                <span class="small">Mengapa program ini ada</span>
-                <a class="pill pill-o sm" href={wa("general")} target="_blank" rel="noopener">Tanya <span class="arr"><Icon name="arrow-up-right" size={12} /></span></a>
-              </div>
-            </article>
-            <article class="tile ph-tile" data-reveal style="--d:.08s">
-              <Image src={photo["class-room"]} alt="" widths={[420, 700]} sizes="(min-width: 960px) 300px, 100vw" style="object-position:40% 50%" />
-              <div class="ph-tile-txt"><b>1.800+</b><span>alumni dari kelas, workshop, dan sertifikasi</span></div>
-            </article>
-          </div>
-        </div>
+      <div class="about-copy" data-reveal style="--d:.08s">
+        <p class="kick">Agile Sales Academy</p>
+        <h2 class="h-sec">Program sales yang percaya pada kekuatan <span class="o">disiplin</span>.</h2>
+        <p class="soft">Kami membekali Anda menjadi sales yang lincah: membaca kebutuhan klien, belajar cepat dari setiap percakapan, dan konsisten membangun pipeline. Bukan sekadar menjual, tapi menjadi mitra yang dipercaya.</p>
+        <dl class="stats">
+          <div><dt>1.800+</dt><dd>Alumni program</dd></div>
+          <div><dt>5</dt><dd>Negara penyelenggaraan</dd></div>
+          <div><dt>4</dt><dd>Tahap sampai certified</dd></div>
+        </dl>
       </div>
+      <span class="aster" aria-hidden="true">✳</span>
     </div>
   </section>
 
   <!-- ================= JOURNEY ================= -->
   <section class="section journey">
-    <div class="wrap">
-      <div class="sec-head right" data-reveal>
-        <p class="chip"><span class="dot"></span> Alur program</p>
-        <h2 class="disp"><span class="o">Dari webinar gratis</span> sampai certified</h2>
+    <div class="wrap j-grid">
+      <div class="j-head" data-reveal>
+        <p class="kick">Alur program</p>
+        <h2 class="h-sec lg">Dari webinar sampai certified, <span class="o">kami dampingi.</span></h2>
+        <a class="btn-line" href={u("/program")}>Detail setiap tahap <Icon name="arrow-right" size={16} /></a>
       </div>
-      <ol class="jgrid" role="list">
+      <ol class="j-cards" role="list">
         {journey.map((s, i) => (
-          <li class:list={["jcard", i === 1 ? "orange" : i === 2 ? "plain" : "cream"]} data-reveal style={`--d:${i * 0.06}s`}>
-            <div class="jc-top">
-              <h3>{s.title}</h3>
-              <span class="arr-k"><Icon name="arrow-up-right" size={14} /></span>
-            </div>
-            <div class="jc-bottom">
-              <p class="jc-no">{s.no}</p>
-              <p class="jc-k">{s.kicker}</p>
-              <p class="small">{s.short}</p>
+          <li class="jc" data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="jc-ic"><Icon name={stageIcons[i]} size={16} /></span>
+            <p class="jc-no">{s.no} · {s.kicker}</p>
+            <h3>{s.title}</h3>
+            <p class="jc-t">{s.short}</p>
+            <div class="jc-ph">
+              <Image src={stagePhotos[i]} alt="" widths={[320, 560]} sizes="260px" />
+              <span class="jc-go"><Icon name="arrow-right" size={14} /></span>
             </div>
           </li>
         ))}
       </ol>
-      <div class="center" data-reveal>
-        <a class="pill pill-line" href={u("/program")}>Detail setiap tahap <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
-      </div>
     </div>
   </section>
 
   <!-- ================= BENEFIT ================= -->
   <section class="section benefit">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="chip"><span class="dot"></span> Benefit affiliator</p>
-        <h2 class="disp">Kerja keras Anda <span class="o">dihargai setiap minggu</span></h2>
+    <div class="wrap b-grid">
+      <div class="b-head" data-reveal>
+        <p class="kick">Benefit affiliator</p>
+        <h2 class="h-sec lg">Kerja keras Anda <span class="o">dihargai.</span></h2>
+        <a class="btn-line" href={u("/benefit")}>Skema lengkap <Icon name="arrow-right" size={16} /></a>
       </div>
-      <div class="ben-grid">
-        <article class="ben glass" data-reveal>
-          <p class="ben-k">{benefits.allowance.label}</p>
-          <p class="ben-val">{benefits.allowance.range}</p>
-          <p class="small muted-w">{benefits.allowance.unit} · {benefits.allowance.note}</p>
-        </article>
-        <article class="ben glass" data-reveal style="--d:.06s">
-          <p class="ben-k">{benefits.performance.label}</p>
-          <p class="ben-val">{benefits.performance.range}</p>
-          <p class="small muted-w">{benefits.performance.unit} · {benefits.performance.note}</p>
-          <ul class="levels" role="list">{prospectLevels.map((l) => <li class={l.tone}>{l.name}</li>)}</ul>
-        </article>
-        <article class="ben orange" data-reveal style="--d:.12s">
-          <p class="ben-k">{benefits.closing.label}</p>
-          <p class="ben-val">s.d. 10%</p>
-          <table class="tiers">
-            <thead><tr><th scope="col">Tier</th><th scope="col">Reguler</th><th scope="col">Promo</th></tr></thead>
-            <tbody>{closingTiers.map((t) => <tr><th scope="row">{t.tier}</th><td>{t.base}</td><td>{t.promo}</td></tr>)}</tbody>
-          </table>
-        </article>
-        <article class="ben cream" data-reveal style="--d:.18s">
-          <p class="ben-k">CPD</p>
-          <p class="ben-val">s.d. ACHC</p>
-          <p class="small">Bootcamp lanjutan sampai sertifikasi Agile Certified Hijrah Coach, accredited by ICAgile.</p>
-          <Img src={brandImg.icagile} alt="ICAgile" width={84} class="ben-logo" />
-        </article>
+      <ul class="b-cards" role="list">
+        {benefitCards.map((b, i) => (
+          <li class="bc" data-reveal style={`--d:${i * 0.07}s`}>
+            <Image src={b.img} alt="" widths={[320, 560]} sizes="280px" style={`object-position:${b.pos}`} />
+            <div class="bc-txt">
+              <p class="bc-k">{b.k}</p>
+              <p class="bc-v">{b.v}</p>
+              <p class="bc-s">{b.s}</p>
+            </div>
+            <span class="bc-go"><Icon name="arrow-up-right" size={14} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS (WHY) ================= -->
+  <section class="section process">
+    <div class="wrap p-grid">
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 400 300">
+          <defs>
+            <linearGradient id="rg" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#3a3a3a" /><stop offset=".45" stop-color="#0d0d0d" /><stop offset="1" stop-color="#2a2a2a" />
+            </linearGradient>
+            <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0" /><stop offset=".18" stop-color="#ff5a1f" /><stop offset=".6" stop-color="#ffb15c" /><stop offset="1" stop-color="#ff5a1f" stop-opacity=".2" /></linearGradient>
+            <filter id="g2"><feGaussianBlur stdDeviation="5" /></filter>
+          </defs>
+          <ellipse cx="200" cy="150" rx="140" ry="82" transform="rotate(-18 200 150)" fill="none" stroke="url(#rg)" stroke-width="44" />
+          <ellipse cx="200" cy="150" rx="140" ry="82" transform="rotate(-18 200 150)" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="120 500" />
+          <path d="M20 210 C 120 300, 330 250, 390 120" stroke="url(#og)" stroke-width="28" fill="none" filter="url(#g2)" opacity=".85" />
+          <path d="M20 210 C 120 300, 330 250, 390 120" stroke="url(#og)" stroke-width="7" fill="none" stroke-linecap="round" />
+          <path d="M10 120 C 90 20, 300 30, 380 90" stroke="url(#og)" stroke-width="12" fill="none" filter="url(#g2)" opacity=".7" />
+          <path d="M10 120 C 90 20, 300 30, 380 90" stroke="url(#og)" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+        <span class="spark s3">✦</span>
       </div>
-      <div class="center" data-reveal>
-        <a class="pill pill-o" href={u("/benefit")}>Skema benefit lengkap <span class="arr"><Icon name="arrow-up-right" size={14} /></span></a>
+      <div class="p-copy" data-reveal>
+        <p class="kick">Mengapa program ini ada</p>
+        <h2 class="h-sec">Langkah sederhana.<br />Dampak <span class="o">besar.</span></h2>
       </div>
+      <ol class="p-steps" role="list">
+        {why.map((w, i) => (
+          <li data-reveal style={`--d:${i * 0.07}s`}>
+            <span class="p-no">{w.no}</span>
+            <div><h3>{w.title}</h3><p>{w.text}</p></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
@@ -184,25 +172,21 @@ const waDisplay = "+62 811 1881 877";
   <section class="section portal">
     <div class="wrap portal-grid">
       <div>
-        <div class="sec-head" data-reveal>
-          <p class="chip"><span class="dot"></span> Web portal</p>
-          <h2 class="disp sm">Fokus presentasi, <span class="o">AI bantu sisanya</span></h2>
+        <div data-reveal>
+          <p class="kick">Web portal</p>
+          <h2 class="h-sec">Fokus presentasi, <span class="o">AI bantu sisanya.</span></h2>
         </div>
         <ul class="tools" role="list">
           {portal.map((t, i) => (
             <li data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="tool-ic"><Icon name={t.icon} size={20} /></span>
-              <div><h3>{t.title}</h3><p class="small muted-w">{t.text}</p></div>
+              <span class="tool-ic"><Icon name={t.icon} size={18} /></span>
+              <div><h3>{t.title}</h3><p>{t.text}</p></div>
             </li>
           ))}
         </ul>
       </div>
-
       <figure class="crm" data-reveal style="--d:.1s" aria-label="Ilustrasi pipeline CRM: prospek Bronze, Silver, Gold">
-        <div class="crm-top">
-          <span class="crm-t">Pipeline minggu ini</span>
-          <span class="crm-kpi"><b>7</b>/10 presentasi</span>
-        </div>
+        <div class="crm-top"><span class="crm-t">Pipeline minggu ini</span><span class="crm-kpi"><b>7</b>/10 presentasi</span></div>
         <div class="crm-meter"><span style="width:70%"></span></div>
         <div class="crm-cols">
           {[
@@ -224,35 +208,33 @@ const waDisplay = "+62 811 1881 877";
   <!-- ================= PRODUCTS ================= -->
   <section class="section products">
     <div class="wrap">
-      <div class="sec-head right" data-reveal>
-        <p class="chip"><span class="dot"></span> Yang Anda tawarkan</p>
-        <h2 class="disp">Enam produk, <span class="o">satu kemitraan</span></h2>
+      <div class="row-head" data-reveal>
+        <div>
+          <p class="kick">Yang Anda tawarkan</p>
+          <h2 class="h-sec">Enam produk, <span class="o">satu kemitraan.</span></h2>
+        </div>
+        <a class="btn-line" href={u("/produk")}>Kenali setiap produk <Icon name="arrow-right" size={16} /></a>
       </div>
       <ul class="prod-grid" role="list">
         {products.map((p, i) => (
           <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
             <a class="prod" href={p.href} target="_blank" rel="noopener">
-              <span class:list={["prod-logo", { dark: p.dark }]}>
-                <Img src={brandImg[p.logo]} alt={p.name} height={p.logo === "ahc" ? 40 : 64} />
-              </span>
-              <span class="prod-body"><b>{p.name}</b><span class="small muted-w">{p.role}</span></span>
-              <span class="arr-k"><Icon name="arrow-up-right" size={14} /></span>
+              <span class:list={["prod-logo", { dark: p.dark }]}><Img src={brandImg[p.logo]} alt={p.name} height={p.logo === "ahc" ? 40 : 64} /></span>
+              <span class="prod-body"><b>{p.name}</b><span>{p.role}</span></span>
+              <span class="prod-go"><Icon name="arrow-up-right" size={14} /></span>
             </a>
           </li>
         ))}
       </ul>
-      <div class="center" data-reveal>
-        <a class="pill pill-line" href={u("/produk")}>Kenali setiap produk <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
-      </div>
     </div>
   </section>
 
-  <!-- ================= TWO PATHS ================= -->
+  <!-- ================= PATHS ================= -->
   <section class="section paths">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <p class="chip"><span class="dot"></span> Setelah workshop</p>
-        <h2 class="disp">Dua jalan, <span class="o">keduanya bertumbuh</span></h2>
+      <div data-reveal>
+        <p class="kick">Setelah workshop</p>
+        <h2 class="h-sec">Dua jalan, <span class="o">keduanya bertumbuh.</span></h2>
       </div>
       <div class="paths-grid">
         {[
@@ -260,11 +242,11 @@ const waDisplay = "+62 811 1881 877";
           { img: photo["workshop-sticky"], pos: "50% 40%", title: "Komunitas Agile Sales Academy", text: "Belum ingin menjadi affiliator? Tetap tergabung di komunitas untuk terus belajar, berbagi praktik, dan berjejaring.", topic: "community" as const, label: "Gabung komunitas", main: false },
         ].map((p, i) => (
           <article class="path" data-reveal style={`--d:${i * 0.08}s`}>
-            <Image src={p.img} alt="" widths={[600, 1000]} sizes="(min-width: 900px) 600px, 100vw" style={`object-position:${p.pos}`} />
+            <div class="path-ph"><Image src={p.img} alt="" widths={[560, 900]} sizes="(min-width: 900px) 560px, 100vw" style={`object-position:${p.pos}`} /></div>
             <div class="path-txt">
               <h3>{p.title}</h3>
-              <p class="small">{p.text}</p>
-              <a class:list={["pill", p.main ? "pill-o" : "pill-w"]} href={wa(p.topic)} target="_blank" rel="noopener">{p.label} <span class:list={["arr", { o: !p.main }]}><Icon name="arrow-up-right" size={14} /></span></a>
+              <p>{p.text}</p>
+              <a class={p.main ? "btn-o" : "btn-line"} href={wa(p.topic)} target="_blank" rel="noopener">{p.label} <Icon name="arrow-right" size={16} /></a>
             </div>
           </article>
         ))}
@@ -272,22 +254,16 @@ const waDisplay = "+62 811 1881 877";
     </div>
   </section>
 
-  <!-- ================= CLOSING ================= -->
-  <section class="closing">
+  <!-- ================= CTA BAND ================= -->
+  <section class="cta-wrap">
     <div class="wrap">
-      <div class="ccard" data-reveal>
-        <div class="cbg" aria-hidden="true">
-          <Image src={photo["class-hall"]} alt="" widths={[900, 1500]} sizes="100vw" style="object-position:50% 55%" />
+      <div class="band" data-reveal>
+        <div>
+          <h2>Mari tumbuh bersama <span class="o">Agile Sales Academy.</span></h2>
+          <p>Mulai dari webinar gratis, lalu putuskan langkah Anda berikutnya.</p>
         </div>
-        <div class="c-in">
-          <p class="chip"><span class="dot"></span> Agile Sales Academy</p>
-          <h2 class="disp">Mulai dari <em>webinar gratis</em></h2>
-          <p>Kenali cara kerja agile sales, lalu putuskan langkah Anda berikutnya.</p>
-          <div class="pills">
-            <a class="pill pill-w" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar gratis <span class="arr o"><Icon name="arrow-up-right" size={14} /></span></a>
-            <a class="pill pill-g" href={u("/daftar")}>Pilihan pendaftaran <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
-          </div>
-        </div>
+        <span class="flare" aria-hidden="true"></span>
+        <a class="btn-o" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar gratis <Icon name="arrow-right" size={16} /></a>
       </div>
     </div>
   </section>
@@ -295,229 +271,178 @@ const waDisplay = "+62 811 1881 877";
 
 <style>
   /* ---------- shared ---------- */
-  section, .eco { color: #fff; }
-  .muted-w { color: var(--em-grey); }
-  .o { color: var(--em-orange); }
-  .center { display: flex; justify-content: center; margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
-  .chip {
-    display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; height: fit-content;
-    padding: 0.4rem 0.8rem; border: 1px solid var(--em-line); border-radius: 999px;
-    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #e9e1d8;
-    background: rgba(0, 0, 0, 0.18);
+  .o { color: var(--st-orange); }
+  .kick { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); margin-bottom: 1rem; }
+  .kick::before { content: ""; width: 28px; height: 2px; background: var(--st-orange); }
+  .h-sec { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; color: var(--st-ink); }
+  .h-sec.lg { font-size: clamp(2.1rem, 1.5rem + 2.3vw, 3.3rem); }
+  .soft { color: var(--st-soft); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--st-orange); }
+  .btn-o, .btn-line {
+    display: inline-flex; align-items: center; gap: 0.6rem; width: fit-content; padding: 0.85rem 1.4rem;
+    border-radius: 999px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; transition: background 0.2s, color 0.2s, transform 0.2s;
   }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--em-orange); flex: none; }
-  .disp {
-    font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.4rem); font-weight: 500; text-transform: uppercase;
-    letter-spacing: -0.065em; line-height: 0.92; max-width: 15ch;
-  }
-  .disp.sm { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); }
-  .sec-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
-  @media (min-width: 960px) {
-    .sec-head { grid-template-columns: 200px 1fr; align-items: start; }
-    .sec-head .disp { max-width: 18ch; }
-    .sec-head.right .disp { justify-self: end; text-align: right; }
-  }
+  .btn-o { background: var(--st-orange); color: #fff; box-shadow: 0 12px 26px -12px rgba(255, 90, 31, 0.7); }
+  .btn-o:hover { background: #ff6f36; transform: translateY(-1px); }
+  .btn-line { border: 1px solid var(--st-ink); color: var(--st-ink); }
+  .btn-line:hover { background: var(--st-ink); color: #fff; }
+  .spark { position: absolute; color: var(--st-ink); font-size: 14px; line-height: 1; }
 
-  .glass { background: var(--em-glass); border: 1px solid var(--em-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .glass-o { background: rgba(242, 106, 31, 0.28); border: 1px solid rgba(255, 180, 130, 0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
-  .cream { background: var(--em-cream); color: #1d140e; }
-  .orange { background: linear-gradient(160deg, var(--em-orange-2), var(--em-orange) 55%, #c94c0c); color: #fff; }
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 7rem 0 3rem; }
+  .hero-grid { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 1000px) { .hero-grid { grid-template-columns: 0.9fr 1.1fr; min-height: 620px; } }
+  .h-copy { position: relative; z-index: 2; }
+  .h-title { font-size: clamp(3.2rem, 1.8rem + 5.6vw, 6.4rem); font-weight: 900; text-transform: uppercase; letter-spacing: -0.045em; line-height: 0.9; color: var(--st-ink); }
+  .dotk { color: var(--st-ink); }
+  .h-lead { margin-top: 1.5rem; max-width: 430px; font-size: 1.05rem; color: var(--st-soft); line-height: 1.55; }
+  .h-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 2rem; }
+  .play { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 0.88rem; font-weight: 600; color: var(--st-ink); }
+  .play-ic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--st-ink); display: grid; place-items: center; transition: background 0.2s, color 0.2s; }
+  .play:hover .play-ic { background: var(--st-ink); color: #fff; }
 
-  /* pill buttons with a round arrow chip */
-  .pill {
-    display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.35rem 0.35rem 1.15rem;
-    border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    white-space: nowrap; transition: transform 0.2s, background 0.2s, border-color 0.2s;
-  }
-  .pill:hover { transform: translateY(-1px); }
-  .pill.sm { font-size: 0.66rem; padding-left: 0.9rem; }
-  .arr { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--em-orange); flex: none; }
-  .pill.sm .arr { width: 28px; height: 28px; }
-  .arr.o { background: var(--em-orange); color: #fff; }
-  .arr.w { background: #fff; color: #1d140e; }
-  .pill-o { background: var(--em-orange); color: #fff; }
-  .pill-o:hover { background: var(--em-orange-2); }
-  .pill-w { background: #fff; color: #1d140e; }
-  .pill-g { background: rgba(0, 0, 0, 0.25); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
-  .pill-line { color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
-  .pill-line:hover { border-color: #fff; }
-  .arr-k { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #1d140e; color: #fff; flex: none; }
-
-  /* ---------- hero card ---------- */
-  .hero { padding-top: 5.6rem; }
-  .hcard {
-    position: relative; overflow: hidden; border-radius: 28px; isolation: isolate;
-    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); display: grid; gap: 2rem; background: #1a0f08;
-  }
-  .hbg { position: absolute; inset: 0; z-index: -1; }
-  .hbg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; filter: grayscale(1) contrast(1.15) brightness(0.95); }
-  /* orange duotone: multiply a warm gradient over the grey photo, then darken left & bottom for text */
-  .hbg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(120deg, #3a1a08, #f26a1f 70%, #ffa15c); mix-blend-mode: multiply; opacity: 0.92; }
-  .hbg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(18, 9, 4, 0.85) 0%, rgba(18, 9, 4, 0.35) 45%, rgba(18, 9, 4, 0) 70%), linear-gradient(0deg, rgba(18, 9, 4, 0.75) 0%, rgba(18, 9, 4, 0) 40%); }
-
-  .h-top { position: relative; display: grid; gap: 1.5rem; }
-  .h-title { display: grid; font-weight: 500; text-transform: uppercase; letter-spacing: -0.07em; line-height: 0.86; font-size: clamp(3rem, 1.6rem + 6.4vw, 7.4rem); }
-  .h-title span:first-child { font-size: 0.42em; letter-spacing: 0.02em; font-weight: 400; margin-bottom: 0.25em; }
-  .h-title em { font-style: italic; font-weight: 300; }
-  .note { display: grid; gap: 0.3rem; max-width: 230px; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.72rem; color: #e9dfd6; }
-  .note b { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
-
-  .side { position: relative; display: grid; gap: 0.5rem; padding: 0.75rem; border-radius: 20px; max-width: 300px; }
-  .avail { display: flex; align-items: center; gap: 0.45rem; font-size: 0.68rem; color: #ffe2cf; }
-  .avail .dot { background: #7be38b; }
-  .side-img { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
-  .side-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .side-mail { font-weight: 600; font-size: 0.95rem; margin-top: 0.3rem; }
-  .side-ph { font-size: 0.72rem; color: #ffd9bf; margin-bottom: 0.4rem; }
-  .side .pill { justify-content: space-between; width: 100%; }
-
-  .h-bottom { position: relative; display: grid; gap: 1.75rem; }
-  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .stat { display: grid; align-content: space-between; gap: 1.5rem; padding: 1rem 1.1rem; border-radius: 16px; min-height: 130px; }
-  .stat b { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
-  .stat span { font-size: 0.68rem; line-height: 1.35; opacity: 0.8; }
-  .h-cta { display: grid; gap: 1.1rem; }
-  .h-cta p { font-size: 0.88rem; color: #f1e6dd; max-width: 380px; line-height: 1.5; }
-  .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .steps-mini { display: none; }
-
-  @media (min-width: 1000px) {
-    .hcard { min-height: 720px; padding: 3rem; display: block; }
-    .h-top { max-width: 760px; }
-    .h-top .note { position: absolute; left: 41rem; top: 15.5rem; width: 240px; max-width: none; }
-    .side { position: absolute; right: 2.5rem; top: 5rem; width: 260px; }
-    .h-bottom { position: absolute; left: 3rem; right: 3rem; bottom: 2.5rem; grid-template-columns: auto 1fr auto; align-items: end; gap: 3rem; }
-    .stats { grid-template-columns: 200px 200px; }
-    .h-cta { justify-self: center; }
-    .steps-mini { display: flex; gap: 0.5rem; list-style: none; padding: 0; }
-    .steps-mini li { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 0.62rem; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.15); }
-  }
-
-  /* ---------- ecosystem strip ---------- */
-  .eco { display: grid; gap: 1.25rem; padding-block: 2.5rem; }
-  .eco-lead { font-size: 0.74rem; color: var(--em-grey); line-height: 1.4; }
-  .eco ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
-  .eco li { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: #8b7d72; }
-  @media (min-width: 960px) { .eco { grid-template-columns: 220px 1fr; align-items: center; } .eco ul { justify-content: space-between; } }
+  .h-art { position: relative; aspect-ratio: 1.05; width: 100%; }
+  .arc { position: absolute; inset: -4% -6% auto auto; width: 105%; }
+  .ph { position: absolute; inset: 6% 0 4% 6%; border-radius: 50%; overflow: hidden; }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15); }
+  .ph-main { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
+  .ph-blur { inset: 4% -4% 2% 14%; filter: blur(14px); opacity: 0.55; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); }
+  .trails { position: absolute; inset: 24% -8% 0 -12%; width: 120%; height: 92%; overflow: visible; }
+  .tr { stroke-linecap: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  .t2 { animation-delay: 0.2s; } .t3 { animation-delay: 0.35s; } .t4 { animation-delay: 0.5s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tr { animation: none; stroke-dashoffset: 0; } }
+  .s1 { top: 4%; left: 58%; } .s2 { top: 40%; right: -2%; font-size: 10px; }
+  .pager { position: absolute; right: -0.5rem; top: 32%; display: grid; justify-items: center; gap: 0.2rem; font-size: 0.72rem; color: var(--st-soft); }
+  .pager b { color: var(--st-ink); font-weight: 700; }
+  .pager i { width: 1px; height: 70px; background: var(--st-ink); margin-top: 0.4rem; position: relative; }
+  .pager i::after { content: ""; position: absolute; bottom: -2px; left: -3px; border: 3.5px solid transparent; border-top: 6px solid var(--st-ink); }
+  @media (max-width: 999px) { .pager { display: none; } }
 
   /* ---------- about ---------- */
-  .about { background: radial-gradient(60% 50% at 100% 0%, rgba(242, 106, 31, 0.14), transparent 70%); }
-  .about-grid { display: grid; gap: 1.25rem; }
-  @media (min-width: 960px) { .about-grid { grid-template-columns: 380px 1fr; } }
-  .ph-card { position: relative; border-radius: 20px; overflow: hidden; min-height: 360px; }
-  .ph-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.35) saturate(1.3) brightness(0.85); }
-  .ph-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18, 9, 4, 0.7), transparent 50%); }
-  .badge { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border-radius: 999px; font-size: 0.68rem; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--em-line); backdrop-filter: blur(10px); }
-  .badge b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #1d140e; font-size: 0.75rem; }
-  .about-body { display: grid; gap: 1.5rem; align-content: start; }
-  .lead-l { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); line-height: 1.4; letter-spacing: -0.01em; }
-  .about-row { display: grid; gap: 1rem; align-items: center; justify-items: start; }
-  @media (min-width: 720px) { .about-row { grid-template-columns: 1fr auto; gap: 3rem; } }
-  .tiles { display: grid; gap: 1.25rem; }
-  @media (min-width: 720px) { .tiles { grid-template-columns: 1fr 1fr; } }
-  .tile { border-radius: 20px; padding: 1.4rem; min-height: 260px; display: grid; align-content: space-between; gap: 1.5rem; }
-  .why-mini { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
-  .why-mini li { display: grid; grid-template-columns: 2.2rem 1fr; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
-  .why-mini span { color: var(--em-orange); font-weight: 700; font-size: 0.8rem; padding-top: 0.2rem; }
-  .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #6d5d51; }
-  .ph-tile { position: relative; overflow: hidden; padding: 0; }
-  .ph-tile :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.8); }
-  .ph-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, #ffb347, #f26a1f 60%, #7a2c06); mix-blend-mode: multiply; }
-  .ph-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(18, 9, 4, 0.75), transparent 60%); }
-  .ph-tile-txt { position: relative; z-index: 2; align-self: end; padding: 1.4rem; display: grid; gap: 0.3rem; }
-  .ph-tile-txt b { font-size: 2.6rem; font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
-  .ph-tile-txt span { font-size: 0.74rem; color: #ffe2cf; max-width: 220px; }
+  .about-grid { position: relative; display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 960px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .sun-card { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 1.45; background: linear-gradient(135deg, #d9d6d1, #9d9893); isolation: isolate; }
+  .sun-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; z-index: 1; }
+  .sun { position: absolute; z-index: 0; width: 58%; aspect-ratio: 1; right: 12%; top: 8%; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ff8a3d, #ff5a1f 60%, #e2430c); }
+  .sun-card::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(0,0,0,.25), transparent 40%); }
+  .tag { position: absolute; z-index: 3; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: #111; color: #fff; font-size: 0.74rem; font-weight: 600; }
+  .about-copy .h-sec { margin-bottom: 1.25rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2rem; border-top: 1px solid var(--st-line); }
+  .stats div { padding: 1.1rem 1rem 0 0; }
+  .stats div + div { padding-left: 1rem; border-left: 1px solid var(--st-line); }
+  .stats dt { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.04em; color: var(--st-ink); }
+  .stats dd { font-size: 0.74rem; color: var(--st-soft); }
+  .aster { position: absolute; right: 0; top: -1rem; font-size: 2.6rem; color: var(--st-orange); line-height: 1; }
+  @media (max-width: 959px) { .aster { display: none; } }
 
   /* ---------- journey ---------- */
-  .journey { background: radial-gradient(50% 60% at 0% 100%, rgba(242, 106, 31, 0.12), transparent 70%); }
-  .jgrid { list-style: none; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 720px) { .jgrid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .jgrid { grid-template-columns: repeat(4, 1fr); } }
-  .jcard { border-radius: 20px; padding: 1.3rem; min-height: 320px; display: grid; align-content: space-between; gap: 2rem; }
-  .jcard.plain { border: 1px solid var(--em-line); background: rgba(255, 255, 255, 0.02); }
-  .jcard.orange .arr-k { background: #fff; color: var(--em-orange); }
-  .jcard.plain .arr-k { background: #fff; color: #1d140e; }
-  .jc-top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
-  .jc-top h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -0.035em; line-height: 1.1; }
-  .jc-bottom { display: grid; gap: 0.4rem; }
-  .jc-no { font-size: 3.4rem; font-weight: 300; letter-spacing: -0.06em; line-height: 1; }
-  .jc-k { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-  .jcard.cream .small { color: #5b4b40; }
+  .j-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 1100px) { .j-grid { grid-template-columns: 0.8fr 2.2fr; align-items: center; } }
+  .j-head { display: grid; gap: 1.5rem; justify-items: start; }
+  .j-head .kick { margin-bottom: -0.5rem; }
+  .j-cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .j-cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .j-cards { grid-template-columns: repeat(4, 1fr); } .jc:nth-child(odd) { margin-top: 3rem; } }
+  .jc { position: relative; display: grid; gap: 0.45rem; align-content: start; padding: 1.1rem 1.1rem 0; border-radius: 20px; background: var(--st-card); box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.35); overflow: hidden; }
+  .jc-ic { width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; margin-bottom: 0.4rem; }
+  .jc-no { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--st-orange); }
+  .jc h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--st-ink); }
+  .jc-t { font-size: 0.8rem; color: var(--st-soft); line-height: 1.45; }
+  .jc-ph { position: relative; margin: 0.8rem -1.1rem 0; height: 150px; }
+  .jc-ph :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+  .jc-ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 35%), linear-gradient(120deg, transparent 50%, rgba(255, 90, 31, 0.55)); }
+  .jc-go { position: absolute; z-index: 2; right: 0.9rem; top: -0.2rem; width: 30px; height: 30px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; }
 
   /* ---------- benefit ---------- */
-  .ben-grid { display: grid; gap: 1rem; }
-  @media (min-width: 720px) { .ben-grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .ben-grid { grid-template-columns: repeat(4, 1fr); } }
-  .ben { border-radius: 20px; padding: 1.5rem; display: grid; gap: 0.7rem; align-content: start; }
-  .ben-k { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
-  .ben-val { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 400; letter-spacing: -0.045em; line-height: 1.1; }
-  .ben.cream .small { color: #5b4b40; }
-  .ben :global(.ben-logo) { width: 84px; height: auto; margin-top: 0.4rem; }
-  .levels { display: flex; gap: 0.4rem; list-style: none; padding: 0; }
-  .levels li { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35em 0.75em; border-radius: 999px; }
-  .levels .bronze { background: #b08566; color: #fff; }
-  .levels .silver { background: #d4ccc4; color: #2b2017; }
-  .levels .gold { background: #f6c453; color: #2b2017; }
-  .tiers { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
-  .tiers th, .tiers td { text-align: left; padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; }
-  .tiers thead th { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.8; }
-  .tiers td { font-weight: 700; }
+  .b-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 1100px) { .b-grid { grid-template-columns: 0.8fr 2.2fr; align-items: center; } }
+  .b-head { display: grid; gap: 1.5rem; justify-items: start; }
+  .b-head .kick { margin-bottom: -0.5rem; }
+  .b-cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .b-cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .b-cards { grid-template-columns: repeat(4, 1fr); } }
+  .bc { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 0.82; color: #fff; isolation: isolate; display: grid; align-items: end; background: #111; }
+  .bc :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) brightness(0.75); }
+  .bc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 50% at 70% 20%, rgba(255, 90, 31, 0.65), transparent 70%), linear-gradient(0deg, rgba(0,0,0,.85) 15%, rgba(0,0,0,0) 65%); }
+  .bc-txt { padding: 1rem 1rem 1.1rem; display: grid; gap: 0.15rem; }
+  .bc-k { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffb48a; }
+  .bc-v { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+  .bc-s { font-size: 0.72rem; color: #d8d3cf; }
+  .bc-go { position: absolute; right: 0.8rem; bottom: 1rem; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); display: grid; place-items: center; }
+
+  /* ---------- process ---------- */
+  .p-grid { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 1000px) { .p-grid { grid-template-columns: 1fr 1fr 1.1fr; gap: 3rem; } }
+  .ring { position: relative; }
+  .ring svg { width: 100%; max-width: 420px; display: block; overflow: visible; }
+  .s3 { top: 10%; left: 4%; }
+  .p-steps { list-style: none; padding: 0; display: grid; gap: 1.25rem; border-left: 1px solid var(--st-line); padding-left: 1.25rem; }
+  .p-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 0.9rem; align-items: start; }
+  .p-no { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--st-ink); display: grid; place-items: center; font-size: 0.74rem; font-weight: 700; background: var(--st-bg); margin-left: -2.4rem; }
+  .p-steps li { padding-left: 0; }
+  .p-steps h3 { font-size: 0.98rem; font-weight: 700; color: var(--st-ink); letter-spacing: -0.01em; }
+  .p-steps p { font-size: 0.8rem; color: var(--st-soft); line-height: 1.5; margin-top: 0.2rem; }
+  @media (min-width: 1000px) { .p-steps li { grid-template-columns: 1fr; } .p-no { position: absolute; } .p-steps li { position: relative; padding-left: 1.6rem; } .p-no { left: 0; top: -0.3rem; margin-left: -2.4rem; } }
+  @media (max-width: 999px) { .p-steps { margin-left: 1.2rem; } .p-steps li { position: relative; padding-left: 1.6rem; grid-template-columns: 1fr; } .p-no { position: absolute; left: 0; top: -0.3rem; margin-left: -2.4rem; } .ring svg { max-width: 300px; margin-inline: auto; } }
 
   /* ---------- portal ---------- */
-  .portal { background: radial-gradient(50% 60% at 100% 50%, rgba(242, 106, 31, 0.14), transparent 70%); }
   .portal-grid { display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 960px) { .portal-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } .portal .sec-head { grid-template-columns: 1fr; } }
-  .tools { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
-  .tools li { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; padding: 1rem; border-radius: 16px; background: var(--em-glass); border: 1px solid var(--em-line); }
-  .tools h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.2rem; }
-  .tool-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--em-orange); color: #fff; }
-  .crm { background: var(--em-cream); color: #1d140e; padding: 1.25rem; border-radius: 22px; display: grid; gap: 1rem; box-shadow: 0 40px 80px -30px rgba(242, 106, 31, 0.35); }
+  @media (min-width: 960px) { .portal-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  .tools { list-style: none; padding: 0; display: grid; gap: 0.75rem; margin-top: 2rem; }
+  .tools li { display: grid; grid-template-columns: 40px 1fr; gap: 1rem; padding: 1rem; border-radius: 16px; background: var(--st-card); box-shadow: 0 16px 30px -24px rgba(0,0,0,.3); }
+  .tools h3 { font-size: 1rem; font-weight: 600; color: var(--st-ink); margin-bottom: 0.2rem; }
+  .tools p { font-size: 0.82rem; color: var(--st-soft); }
+  .tool-ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #111; color: #fff; }
+  .crm { background: #111; color: #fff; padding: 1.25rem; border-radius: 22px; display: grid; gap: 1rem; box-shadow: 0 40px 70px -30px rgba(255, 90, 31, 0.45); }
   .crm-top { display: flex; align-items: center; gap: 0.9rem; }
-  .crm-t { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7a6a5e; }
+  .crm-t { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #a8a29d; }
   .crm-kpi { margin-left: auto; font-size: var(--fs-small); white-space: nowrap; }
-  .crm-kpi b { font-size: 1.2rem; }
-  .crm-meter { height: 6px; border-radius: 99px; background: #e6dbcf; overflow: hidden; }
-  .crm-meter span { display: block; height: 100%; background: var(--em-orange); }
+  .crm-kpi b { font-size: 1.2rem; color: var(--st-orange-2); }
+  .crm-meter { height: 6px; border-radius: 99px; background: #2b2b2b; overflow: hidden; }
+  .crm-meter span { display: block; height: 100%; background: linear-gradient(90deg, var(--st-orange), var(--st-orange-2)); }
   .crm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .crm-col { display: grid; gap: 0.45rem; align-content: start; padding: 0.6rem; background: #ece2d6; border-radius: 12px; }
-  .crm-h { display: flex; justify-content: space-between; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
-  .crm-card { font-size: 0.74rem; line-height: 1.35; padding: 0.5rem 0.55rem; background: #fff; border-radius: 8px; }
-  .crm figcaption { text-align: right; font-size: 0.66rem; color: #7a6a5e; }
+  .crm-col { display: grid; gap: 0.45rem; align-content: start; padding: 0.6rem; background: #1d1d1d; border-radius: 12px; }
+  .crm-h { display: flex; justify-content: space-between; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #cfc9c4; }
+  .crm-card { font-size: 0.74rem; line-height: 1.35; padding: 0.5rem 0.55rem; background: #2a2a2a; border-radius: 8px; border-left: 2px solid var(--st-orange); }
+  .crm figcaption { text-align: right; font-size: 0.64rem; color: #8d8782; }
   @media (max-width: 520px) { .crm-t { display: none; } }
 
   /* ---------- products ---------- */
-  .prod-grid { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 2.5rem; }
+  .prod-grid { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
   @media (min-width: 720px) { .prod-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1080px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
-  .prod { position: relative; height: 100%; display: grid; grid-template-columns: 76px 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-radius: 18px; background: var(--em-glass); border: 1px solid var(--em-line); transition: background 0.25s, border-color 0.25s; }
-  .prod:hover { background: rgba(242, 106, 31, 0.14); border-color: rgba(242, 106, 31, 0.5); }
-  .prod .arr-k { align-self: start; background: #fff; color: #1d140e; }
-  .prod-logo { width: 76px; height: 76px; display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 0.5rem; }
-  .prod-logo.dark { background: #0d0907; border: 1px solid var(--em-line); }
-  .prod-logo :global(img) { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
-  .prod-body { display: grid; gap: 0.3rem; }
-  .prod-body b { font-size: 1rem; font-weight: 600; }
+  .prod { position: relative; height: 100%; display: grid; grid-template-columns: 72px 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-radius: 18px; background: var(--st-card); box-shadow: 0 16px 30px -24px rgba(0,0,0,.3); transition: transform 0.2s, box-shadow 0.2s; }
+  .prod:hover { transform: translateY(-2px); box-shadow: 0 22px 40px -24px rgba(255, 90, 31, 0.45); }
+  .prod-logo { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 14px; background: var(--st-bg); padding: 0.5rem; }
+  .prod-logo.dark { background: #111; }
+  .prod-logo :global(img) { max-width: 100%; max-height: 54px; width: auto; height: auto; object-fit: contain; }
+  .prod-body { display: grid; gap: 0.25rem; }
+  .prod-body b { font-size: 0.98rem; font-weight: 600; color: var(--st-ink); }
+  .prod-body span { font-size: 0.78rem; color: var(--st-soft); line-height: 1.4; }
+  .prod-go { align-self: start; width: 28px; height: 28px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; }
 
   /* ---------- paths ---------- */
-  .paths-grid { display: grid; gap: 1.25rem; }
+  .paths-grid { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
   @media (min-width: 900px) { .paths-grid { grid-template-columns: 1fr 1fr; } }
-  .path { position: relative; overflow: hidden; border-radius: 22px; min-height: 440px; display: grid; align-items: end; isolation: isolate; }
-  .path > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) brightness(0.85); }
-  .path::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(18, 9, 4, 0.95) 10%, rgba(18, 9, 4, 0.2) 65%), linear-gradient(135deg, rgba(242, 106, 31, 0.55), transparent 60%); }
-  .path-txt { display: grid; gap: 0.75rem; justify-items: start; padding: 1.75rem; }
-  .path-txt h3 { font-size: 1.6rem; font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; }
-  .path-txt .small { color: #e7dbd1; max-width: 460px; }
-  .path-txt .pill { margin-top: 0.5rem; }
+  .path { display: grid; border-radius: 22px; overflow: hidden; background: var(--st-card); box-shadow: 0 24px 40px -30px rgba(0,0,0,.35); }
+  .path-ph { position: relative; height: 240px; }
+  .path-ph :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+  .path-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 45%, rgba(255, 90, 31, 0.5)); }
+  .path-txt { display: grid; gap: 0.75rem; justify-items: start; padding: 1.5rem; }
+  .path-txt h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; color: var(--st-ink); }
+  .path-txt p { font-size: 0.9rem; color: var(--st-soft); }
+  .path-txt a { margin-top: 0.4rem; }
 
-  /* ---------- closing ---------- */
-  .closing { padding-bottom: var(--section); }
-  .ccard { position: relative; overflow: hidden; border-radius: 28px; isolation: isolate; padding: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem); }
-  .cbg { position: absolute; inset: 0; z-index: -1; }
-  .cbg :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
-  .cbg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(120deg, #3a1a08, #f26a1f 60%, #ffa15c); mix-blend-mode: multiply; }
-  .cbg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(18, 9, 4, 0.8), rgba(18, 9, 4, 0.1) 75%); }
-  .c-in { display: grid; gap: 1.25rem; justify-items: start; max-width: 640px; }
-  .c-in .disp { max-width: 12ch; }
-  .c-in .disp em { font-style: italic; font-weight: 300; }
-  .c-in > p:not(.chip) { color: #f1e6dd; max-width: 420px; }
+  /* ---------- CTA band ---------- */
+  .cta-wrap { padding-bottom: var(--section); }
+  .band { position: relative; overflow: hidden; display: grid; gap: 1.5rem; align-items: center; padding: 2rem clamp(1.5rem, 1rem + 2vw, 2.75rem); border-radius: 18px; background: #111; color: #fff; }
+  @media (min-width: 900px) { .band { grid-template-columns: 1fr auto; } }
+  .band h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+  .band p { font-size: 0.88rem; color: #bdb7b2; margin-top: 0.35rem; }
+  .flare { position: absolute; left: 62%; top: 50%; width: 260px; height: 2px; transform: translate(-50%, -50%); background: linear-gradient(90deg, transparent, var(--st-orange-2), transparent); pointer-events: none; }
+  .flare::before { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 138, 61, 0.9), rgba(255, 90, 31, 0.25) 40%, transparent 70%); }
+  .band .btn-o { position: relative; }
+  @media (max-width: 899px) { .flare { display: none; } }
 </style>

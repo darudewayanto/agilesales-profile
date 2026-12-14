@@ -302,26 +302,33 @@ p { text-wrap: pretty; }
 .skip-link:focus { top: 1rem; }
 
 /* ==========================================================================
-   Theme "ember" (home page): near-black brown, warm orange glow, rounded cards,
-   cream tiles, pill buttons with a round arrow chip.
+   Theme "studio" (home page): warm off-white paper, heavy black display type,
+   orange accent words and light-trail swooshes, white cards, dark CTA band.
    ========================================================================== */
-body.t-ember {
-  --em-bg: #120c09; --em-bg-2: #1a120d; --em-orange: #f26a1f; --em-orange-2: #ff8a3d;
-  --em-cream: #f6efe6; --em-glass: rgba(255, 255, 255, 0.07); --em-line: rgba(255, 255, 255, 0.12);
-  --em-grey: #b4a89e;
-  background: var(--em-bg);
+body.t-studio {
+  --st-bg: #f3f0eb; --st-card: #ffffff; --st-ink: #111111; --st-soft: #5d5853;
+  --st-line: rgba(17, 17, 17, 0.1); --st-orange: #ff5a1f; --st-orange-2: #ff8a3d;
+  background: var(--st-bg); color: var(--st-ink);
 }
-body.t-ember .site-header .bar { background: rgba(26, 18, 13, 0.6); border-color: var(--em-line); }
-body.t-ember .site-header .links a.active { background: #fff; color: #120c09; }
-body.t-ember .site-header .cta { background: var(--em-orange); color: #fff; border-color: var(--em-orange); }
-body.t-ember .site-header .cta:hover { background: var(--em-orange-2); }
-body.t-ember .site-header .toggle { background: var(--em-orange); color: #fff; }
-body.t-ember .site-header .mobile { background: var(--em-bg-2); }
-body.t-ember .site-header .mobile nav a.active { color: var(--em-orange-2); }
-body.t-ember .site-header .mobile .btn-amber { --bg: var(--em-orange); --bd: var(--em-orange); --fg: #fff; }
-body.t-ember .wm-mark path:nth-of-type(2) { stroke: var(--em-orange); }
-body.t-ember .wm-mark circle:nth-of-type(1) { fill: var(--em-orange); }
-body.t-ember .fab { background: var(--em-orange); color: #fff; }
-body.t-ember .fab:hover { background: var(--em-orange-2); }
-body.t-ember .footer { background: var(--em-bg); }
-body.t-ember .footer .btn-amber { --bg: var(--em-orange); --bd: var(--em-orange); --fg: #fff; }
+body.t-studio .site-header .bar { background: rgba(243, 240, 235, 0.82); border-color: var(--st-line); box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.25); }
+body.t-studio .site-header.scrolled .bar, body.t-studio .scrolled .bar { background: rgba(243, 240, 235, 0.95); }
+body.t-studio .site-header .brand { color: var(--st-ink); }
+body.t-studio .site-header .links a { color: var(--st-soft); border-radius: 0; position: relative; }
+body.t-studio .site-header .links a:hover { color: var(--st-ink); background: none; }
+body.t-studio .site-header .links a.active { background: none; color: var(--st-ink); }
+body.t-studio .site-header .links a.active::after { content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 0.1rem; height: 2px; background: var(--st-orange); }
+body.t-studio .site-header .cta { background: transparent; color: var(--st-ink); border: 1px solid var(--st-ink); }
+body.t-studio .site-header .cta:hover { background: var(--st-ink); color: #fff; }
+body.t-studio .site-header .toggle { background: var(--st-orange); color: #fff; }
+body.t-studio .site-header .mobile { background: #fff; color: var(--st-ink); border-color: var(--st-line); }
+body.t-studio .site-header .mobile nav a { border-color: var(--st-line); }
+body.t-studio .site-header .mobile nav a.active { color: var(--st-orange); }
+body.t-studio .site-header .mobile .btn-amber { --bg: var(--st-orange); --bd: var(--st-orange); --fg: #fff; }
+body.t-studio .wm-mark path:nth-of-type(2) { stroke: var(--st-orange); }
+body.t-studio .wm-mark circle:nth-of-type(1) { fill: var(--st-orange); }
+body.t-studio .fab { background: var(--st-orange); color: #fff; }
+body.t-studio .fab:hover { background: var(--st-orange-2); }
+body.t-studio .footer { background: #111; }
+body.t-studio .footer .label { color: var(--st-orange-2); }
+body.t-studio .footer .btn-amber { --bg: var(--st-orange); --bd: var(--st-orange); --fg: #fff; }
+body.t-studio .site-header .wm { color: var(--st-ink); }
