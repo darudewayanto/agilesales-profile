@@ -1,129 +1,141 @@
 ---
-// Home in the "Desire" poster look: charcoal, blurred monochrome backdrop, white ring with
-// people breaking out of it, giant stacked letters, white rectangles, dot grids, italic definitions.
+// Home in the "ember" look: near-black brown, orange-graded photo hero card, tight uppercase
+// display type with one light-italic word, cream/glass tiles and pill buttons with round arrow chips.
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Img from "../components/Img.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
-import { benefits, closingTiers, journey, portal, products, prospectLevels, why, wa } from "../data/site";
+import { site, benefits, closingTiers, journey, portal, products, prospectLevels, why, wa } from "../data/site";
 
-const keywords = [
-  { w: "prospecting", x: "14%", y: "22%" },
-  { w: "empathy", x: "-4%", y: "52%" },
-  { w: "presentation", x: "86%", y: "18%" },
-  { w: "pipeline", x: "68%", y: "50%" },
-  { w: "trust", x: "92%", y: "66%" },
-  { w: "follow-up", x: "6%", y: "84%" },
-  { w: "closing", x: "70%", y: "94%" },
-];
-const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
+const ecosystem = ["Hijrah Coach", "ABC", "HADE", "MyBrain", "COA", "AHC"];
+const waDisplay = "+62 811 1881 877";
 ---
-<Base theme="desire">
-  <!-- ================= HERO ================= -->
-  <section class="dh">
-    <div class="dh-bg" aria-hidden="true">
-      <Image src={photo["class-hall"]} alt="" widths={[800, 1400]} sizes="100vw" loading="eager" />
-    </div>
-
-    <div class="wrap dh-frame">
-      <p class="vt vt-l micro" aria-hidden="true">Agile Sales Academy · Hijrah Coach Group</p>
-      <p class="vt vt-r micro" aria-hidden="true">Webinar · Workshop · Induction</p>
-
-      <div class="def def-l">
-        <p class="micro join">Join</p>
-        <h1 class="dh-title">Agile Sales<br />Academy</h1>
-        <p class="it">
-          program pelatihan &amp; pembinaan untuk menjadi agile sales professional bersama Hijrah Coach Group.
-        </p>
-      </div>
-
-      <span class="dotgrid dg-a" aria-hidden="true"></span>
-      <span class="blk blk-top" aria-hidden="true"></span>
-
-      <div class="stage" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="cut">
-          <Image src={photo["grads-hk"]} alt="" widths={[520, 820, 1100]} sizes="(min-width: 1000px) 520px, 80vw" loading="eager" fetchpriority="high" />
+<Base theme="ember">
+  <!-- ================= HERO CARD ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hcard">
+        <div class="hbg" aria-hidden="true">
+          <Image src={photo["grads-hk"]} alt="" widths={[900, 1500, 2000]} sizes="(min-width: 1300px) 1260px, 100vw" loading="eager" fetchpriority="high" />
         </div>
-        <span class="vword">{"SALES".split("").map((c) => <span>{c}</span>)}</span>
-        {keywords.map((k) => <span class="kw" style={`left:${k.x};top:${k.y}`}>{k.w}</span>)}
-        <span class="tick t1"></span><span class="tick t2"></span>
-      </div>
 
-      <div class="def def-r">
-        <p class="def-h">Agile Sales Professional</p>
-        <p class="it">webinar gratis, workshop 2 hari, lalu bergabung sebagai affiliate sales Hijrah Coach Group.</p>
-        <div class="btn-row">
-          <a class="btn btn-white" href={wa("webinar")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ikut webinar gratis</a>
-          <a class="btn btn-light" href={u("/program")}>Alur program</a>
+        <div class="h-top">
+          <p class="chip"><span class="dot"></span> Hijrah Coach Group · Agile Sales Program</p>
+          <h1 class="h-title">
+            <span>Join</span>
+            <span>Agile Sales</span>
+            <em>Academy</em>
+          </h1>
+          <div class="glass note">
+            <b>Disiplin hari ini</b>
+            <span>hasil esok hari. Belajar, praktik, dan bertumbuh bersama komunitas.</span>
+          </div>
         </div>
-      </div>
 
-      <span class="dotgrid dg-b" aria-hidden="true"></span>
-      <span class="hl hl-1" aria-hidden="true"></span><span class="hl hl-2" aria-hidden="true"></span>
-      <span class="blk blk-bottom" aria-hidden="true"></span>
+        <aside class="side glass-o">
+          <p class="avail"><span class="dot"></span> Webinar gratis dibuka</p>
+          <div class="side-img"><Image src={photo["grads-qatar"]} alt="Peserta program Hijrah Coach Group" widths={[360, 600]} sizes="240px" /></div>
+          <p class="side-mail">{site.email}</p>
+          <p class="side-ph">{waDisplay}</p>
+          <a class="pill pill-o" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar <span class="arr"><Icon name="arrow-up-right" size={14} /></span></a>
+        </aside>
 
-      <div class="dh-foot" aria-hidden="true">
-        <span class="pg">01</span>
-        <span class="sp">Academy</span>
-        <span class="mk">AS<br />AC</span>
+        <div class="h-bottom">
+          <div class="stats">
+            <div class="stat cream"><b>1.800+</b><span>Alumni program<br />Hijrah Coach Group</span></div>
+            <div class="stat glass"><b>5</b><span>Negara penyelenggaraan<br />kelas &amp; sertifikasi</span></div>
+          </div>
+          <div class="h-cta">
+            <p>Webinar gratis, workshop 2 hari, lalu bergabung sebagai affiliate sales Hijrah Coach Group dengan tunjangan, bonus, dan jalur sertifikasi.</p>
+            <div class="pills">
+              <a class="pill pill-w" href={wa("webinar")} target="_blank" rel="noopener">Daftar webinar <span class="arr o"><Icon name="arrow-up-right" size={14} /></span></a>
+              <a class="pill pill-g" href={u("/program")}>Alur program <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
+            </div>
+          </div>
+          <ul class="steps-mini" role="list" aria-label="Tahap program">
+            {["WB", "WS", "IN", "CP"].map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= STRIP ================= -->
-  <div class="strip">
-    <div class="wrap strip-in">
-      {strip.map((s, i) => <span><b>0{i + 1}</b> {s}</span>)}
-    </div>
+  <!-- ================= ECOSYSTEM STRIP ================= -->
+  <div class="wrap eco">
+    <p class="eco-lead">Bagian dari ekosistem<br />Hijrah Coach Group</p>
+    <ul role="list">{ecosystem.map((n) => <li>{n}</li>)}</ul>
   </div>
 
-  <!-- ================= WHY ================= -->
-  <section class="section why">
-    <span class="dotgrid dg-why" aria-hidden="true"></span>
-    <div class="wrap why-grid">
-      <div class="why-word" aria-hidden="true">{"WHY".split("").map((c) => <span>{c}</span>)}</div>
-      <div class="why-body">
-        <div class="def head" data-reveal>
-          <p class="def-h">Mengapa program ini ada</p>
-          <p class="it">sales yang lincah, tumbuh bersama komunitas.</p>
+  <!-- ================= ABOUT / WHY ================= -->
+  <section class="section about">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="chip"><span class="dot"></span> Tentang program</p>
+        <h2 class="disp">Kami mencetak sales yang <span class="o">tumbuh dan dipercaya</span></h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="ph-card" data-reveal>
+          <Image src={photo["class-hall"]} alt="Suasana kelas Hijrah Coach Group dengan banyak peserta" widths={[500, 900]} sizes="(min-width: 960px) 380px, 100vw" style="object-position:42% 60%" />
+          <p class="badge"><b>4</b> tahap dari webinar sampai certified</p>
         </div>
-        <ol class="why-list" role="list">
-          {why.map((w, i) => (
-            <li data-reveal style={`--d:${i * 0.08}s`}>
-              <span class="no">{w.no}</span>
-              <div>
-                <h2 class="h3">{w.title}</h2>
-                <p class="grey">{w.text}</p>
+
+        <div class="about-body">
+          <p class="lead-l" data-reveal>
+            Agile Sales Academy membekali Anda untuk menjadi sales yang lincah: membaca kebutuhan klien, belajar cepat dari setiap
+            percakapan, dan konsisten membangun pipeline.
+          </p>
+          <div class="about-row" data-reveal>
+            <p class="small muted-w">Bukan sekadar menjual, tapi menjadi mitra yang dipercaya dan tumbuh bersama komunitas.</p>
+            <a class="pill pill-line" href={u("/program")}>Lebih lanjut <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
+          </div>
+
+          <div class="tiles">
+            <article class="tile cream" data-reveal>
+              <ol class="why-mini" role="list">
+                {why.map((w) => <li><span>{w.no}</span>{w.title}</li>)}
+              </ol>
+              <div class="tile-foot">
+                <span class="small">Mengapa program ini ada</span>
+                <a class="pill pill-o sm" href={wa("general")} target="_blank" rel="noopener">Tanya <span class="arr"><Icon name="arrow-up-right" size={12} /></span></a>
               </div>
-            </li>
-          ))}
-        </ol>
+            </article>
+            <article class="tile ph-tile" data-reveal style="--d:.08s">
+              <Image src={photo["class-room"]} alt="" widths={[420, 700]} sizes="(min-width: 960px) 300px, 100vw" style="object-position:40% 50%" />
+              <div class="ph-tile-txt"><b>1.800+</b><span>alumni dari kelas, workshop, dan sertifikasi</span></div>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= JOURNEY (white block) ================= -->
-  <section class="journey">
+  <!-- ================= JOURNEY ================= -->
+  <section class="section journey">
     <div class="wrap">
-      <div class="white-block">
-        <div class="jb-head" data-reveal>
-          <p class="sp-dark">Alur Program</p>
-          <h2 class="h2">Dari webinar gratis sampai certified.</h2>
-        </div>
-        <ol class="steps" role="list">
-          {journey.map((s, i) => (
-            <li data-reveal style={`--d:${i * 0.06}s`}>
-              <span class="st-no">{s.no}</span>
-              <p class="micro st-k">{s.kicker}</p>
+      <div class="sec-head right" data-reveal>
+        <p class="chip"><span class="dot"></span> Alur program</p>
+        <h2 class="disp"><span class="o">Dari webinar gratis</span> sampai certified</h2>
+      </div>
+      <ol class="jgrid" role="list">
+        {journey.map((s, i) => (
+          <li class:list={["jcard", i === 1 ? "orange" : i === 2 ? "plain" : "cream"]} data-reveal style={`--d:${i * 0.06}s`}>
+            <div class="jc-top">
               <h3>{s.title}</h3>
-              <p class="small st-t">{s.short}</p>
-            </li>
-          ))}
-        </ol>
-        <a class="link-arrow jb-link" href={u("/program")}>Detail setiap tahap <Icon name="arrow-right" /></a>
+              <span class="arr-k"><Icon name="arrow-up-right" size={14} /></span>
+            </div>
+            <div class="jc-bottom">
+              <p class="jc-no">{s.no}</p>
+              <p class="jc-k">{s.kicker}</p>
+              <p class="small">{s.short}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="center" data-reveal>
+        <a class="pill pill-line" href={u("/program")}>Detail setiap tahap <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
       </div>
     </div>
   </section>
@@ -131,67 +143,56 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
   <!-- ================= BENEFIT ================= -->
   <section class="section benefit">
     <div class="wrap">
-      <div class="head-row" data-reveal>
-        <div class="def">
-          <p class="def-h">Benefit affiliator</p>
-          <p class="it">kerja keras Anda dihargai setiap minggu.</p>
-        </div>
-        <p class="grey">
-          Sebagai HCG Agile Sales Professional, Anda mendapat tunjangan, bonus performa, bonus closing, dan
-          pengembangan profesional berkelanjutan.
-        </p>
+      <div class="sec-head" data-reveal>
+        <p class="chip"><span class="dot"></span> Benefit affiliator</p>
+        <h2 class="disp">Kerja keras Anda <span class="o">dihargai setiap minggu</span></h2>
       </div>
-
       <div class="ben-grid">
-        <article class="ben" data-reveal>
-          <p class="micro">{benefits.allowance.label}</p>
+        <article class="ben glass" data-reveal>
+          <p class="ben-k">{benefits.allowance.label}</p>
           <p class="ben-val">{benefits.allowance.range}</p>
-          <p class="small grey">{benefits.allowance.unit} · {benefits.allowance.note}</p>
+          <p class="small muted-w">{benefits.allowance.unit} · {benefits.allowance.note}</p>
         </article>
-        <article class="ben" data-reveal style="--d:.06s">
-          <p class="micro">{benefits.performance.label}</p>
+        <article class="ben glass" data-reveal style="--d:.06s">
+          <p class="ben-k">{benefits.performance.label}</p>
           <p class="ben-val">{benefits.performance.range}</p>
-          <p class="small grey">{benefits.performance.unit} · {benefits.performance.note}</p>
+          <p class="small muted-w">{benefits.performance.unit} · {benefits.performance.note}</p>
           <ul class="levels" role="list">{prospectLevels.map((l) => <li class={l.tone}>{l.name}</li>)}</ul>
         </article>
-        <article class="ben ben-white" data-reveal style="--d:.12s">
-          <p class="micro">{benefits.closing.label}</p>
+        <article class="ben orange" data-reveal style="--d:.12s">
+          <p class="ben-k">{benefits.closing.label}</p>
           <p class="ben-val">s.d. 10%</p>
           <table class="tiers">
             <thead><tr><th scope="col">Tier</th><th scope="col">Reguler</th><th scope="col">Promo</th></tr></thead>
             <tbody>{closingTiers.map((t) => <tr><th scope="row">{t.tier}</th><td>{t.base}</td><td>{t.promo}</td></tr>)}</tbody>
           </table>
         </article>
-        <article class="ben" data-reveal style="--d:.18s">
-          <p class="micro">CPD</p>
+        <article class="ben cream" data-reveal style="--d:.18s">
+          <p class="ben-k">CPD</p>
           <p class="ben-val">s.d. ACHC</p>
-          <p class="small grey">Bootcamp lanjutan sampai sertifikasi Agile Certified Hijrah Coach, accredited by ICAgile.</p>
+          <p class="small">Bootcamp lanjutan sampai sertifikasi Agile Certified Hijrah Coach, accredited by ICAgile.</p>
           <Img src={brandImg.icagile} alt="ICAgile" width={84} class="ben-logo" />
         </article>
       </div>
-
-      <div class="more" data-reveal>
-        <a class="btn btn-white" href={u("/benefit")}>Skema benefit lengkap <Icon name="arrow-right" /></a>
+      <div class="center" data-reveal>
+        <a class="pill pill-o" href={u("/benefit")}>Skema benefit lengkap <span class="arr"><Icon name="arrow-up-right" size={14} /></span></a>
       </div>
     </div>
   </section>
 
   <!-- ================= PORTAL ================= -->
   <section class="section portal">
-    <div class="portal-bg" aria-hidden="true">
-      <Image src={photo["workshop-sticky"]} alt="" widths={[800, 1400]} sizes="100vw" />
-    </div>
     <div class="wrap portal-grid">
-      <div data-reveal>
-        <div class="def">
-          <p class="def-h">Dibekali web portal</p>
-          <p class="it">fokus presentasi, biarkan AI membantu sisanya.</p>
+      <div>
+        <div class="sec-head" data-reveal>
+          <p class="chip"><span class="dot"></span> Web portal</p>
+          <h2 class="disp sm">Fokus presentasi, <span class="o">AI bantu sisanya</span></h2>
         </div>
         <ul class="tools" role="list">
-          {portal.map((t) => (
-            <li>
+          {portal.map((t, i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}>
               <span class="tool-ic"><Icon name={t.icon} size={20} /></span>
-              <div><h3>{t.title}</h3><p class="small grey">{t.text}</p></div>
+              <div><h3>{t.title}</h3><p class="small muted-w">{t.text}</p></div>
             </li>
           ))}
         </ul>
@@ -199,7 +200,7 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
 
       <figure class="crm" data-reveal style="--d:.1s" aria-label="Ilustrasi pipeline CRM: prospek Bronze, Silver, Gold">
         <div class="crm-top">
-          <span class="micro">Pipeline minggu ini</span>
+          <span class="crm-t">Pipeline minggu ini</span>
           <span class="crm-kpi"><b>7</b>/10 presentasi</span>
         </div>
         <div class="crm-meter"><span style="width:70%"></span></div>
@@ -215,7 +216,7 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
             </div>
           ))}
         </div>
-        <figcaption class="micro">Ilustrasi tampilan</figcaption>
+        <figcaption>Ilustrasi tampilan</figcaption>
       </figure>
     </div>
   </section>
@@ -223,12 +224,9 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
   <!-- ================= PRODUCTS ================= -->
   <section class="section products">
     <div class="wrap">
-      <div class="head-row" data-reveal>
-        <div class="def">
-          <p class="def-h">Yang Anda tawarkan</p>
-          <p class="it">enam produk Hijrah Coach Group, satu kemitraan.</p>
-        </div>
-        <p class="grey">Dari sertifikasi coaching internasional sampai solusi korporat. Pasar luas: individu, lembaga, kampus, dan perusahaan.</p>
+      <div class="sec-head right" data-reveal>
+        <p class="chip"><span class="dot"></span> Yang Anda tawarkan</p>
+        <h2 class="disp">Enam produk, <span class="o">satu kemitraan</span></h2>
       </div>
       <ul class="prod-grid" role="list">
         {products.map((p, i) => (
@@ -237,14 +235,14 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
               <span class:list={["prod-logo", { dark: p.dark }]}>
                 <Img src={brandImg[p.logo]} alt={p.name} height={p.logo === "ahc" ? 40 : 64} />
               </span>
-              <span class="prod-body"><b>{p.name}</b><span class="small grey">{p.role}</span></span>
-              <Icon name="arrow-up-right" size={18} class="prod-arrow" />
+              <span class="prod-body"><b>{p.name}</b><span class="small muted-w">{p.role}</span></span>
+              <span class="arr-k"><Icon name="arrow-up-right" size={14} /></span>
             </a>
           </li>
         ))}
       </ul>
-      <div class="more" data-reveal>
-        <a class="link-arrow" href={u("/produk")}>Kenali setiap produk <Icon name="arrow-right" /></a>
+      <div class="center" data-reveal>
+        <a class="pill pill-line" href={u("/produk")}>Kenali setiap produk <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
       </div>
     </div>
   </section>
@@ -252,26 +250,22 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
   <!-- ================= TWO PATHS ================= -->
   <section class="section paths">
     <div class="wrap">
-      <div class="def paths-head" data-reveal>
-        <p class="def-h">Setelah workshop</p>
-        <p class="it">dua jalan, keduanya tetap bertumbuh.</p>
+      <div class="sec-head" data-reveal>
+        <p class="chip"><span class="dot"></span> Setelah workshop</p>
+        <h2 class="disp">Dua jalan, <span class="o">keduanya bertumbuh</span></h2>
       </div>
       <div class="paths-grid">
         {[
-          { no: "01", img: photo["grads-qatar"], pos: "50% 45%", title: "HCG Agile Sales Professional", text: "Bergabung sebagai affiliator: ikut Induction Workshop, dapat web portal, tunjangan, bonus, dan jalur CPD sampai ACHC.", topic: "affiliate" as const, label: "Gabung jadi affiliator", main: true },
-          { no: "02", img: photo["class-hall"], pos: "55% 60%", title: "Komunitas Agile Sales Academy", text: "Belum ingin menjadi affiliator? Tetap tergabung di komunitas untuk terus belajar, berbagi praktik, dan berjejaring.", topic: "community" as const, label: "Gabung komunitas", main: false },
+          { img: photo["grads-qatar"], pos: "50% 45%", title: "HCG Agile Sales Professional", text: "Bergabung sebagai affiliator: ikut Induction Workshop, dapat web portal, tunjangan, bonus, dan jalur CPD sampai ACHC.", topic: "affiliate" as const, label: "Gabung jadi affiliator", main: true },
+          { img: photo["workshop-sticky"], pos: "50% 40%", title: "Komunitas Agile Sales Academy", text: "Belum ingin menjadi affiliator? Tetap tergabung di komunitas untuk terus belajar, berbagi praktik, dan berjejaring.", topic: "community" as const, label: "Gabung komunitas", main: false },
         ].map((p, i) => (
           <article class="path" data-reveal style={`--d:${i * 0.08}s`}>
-            <div class="mini-stage" aria-hidden="true">
-              <span class="ring"></span>
-              <div class="cut"><Image src={p.img} alt="" widths={[360, 600]} sizes="300px" style={`object-position:${p.pos}`} /></div>
-              <span class="mini-no">{p.no}</span>
+            <Image src={p.img} alt="" widths={[600, 1000]} sizes="(min-width: 900px) 600px, 100vw" style={`object-position:${p.pos}`} />
+            <div class="path-txt">
+              <h3>{p.title}</h3>
+              <p class="small">{p.text}</p>
+              <a class:list={["pill", p.main ? "pill-o" : "pill-w"]} href={wa(p.topic)} target="_blank" rel="noopener">{p.label} <span class:list={["arr", { o: !p.main }]}><Icon name="arrow-up-right" size={14} /></span></a>
             </div>
-            <div class="def">
-              <p class="def-h">{p.title}</p>
-              <p class="grey">{p.text}</p>
-            </div>
-            <a class:list={["btn", p.main ? "btn-white" : "btn-light"]} href={wa(p.topic)} target="_blank" rel="noopener"><Icon name={p.main ? "whatsapp" : "users"} /> {p.label}</a>
           </article>
         ))}
       </div>
@@ -280,225 +274,250 @@ const strip = ["Webinar", "Workshop", "Induction", "Bootcamp", "ACHC"];
 
   <!-- ================= CLOSING ================= -->
   <section class="closing">
-    <div class="wrap closing-grid">
-      <div class="stage stage-sm" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="cut"><Image src={photo["class-room"]} alt="" widths={[420, 700]} sizes="(min-width: 900px) 420px, 80vw" style="object-position:40% 50%" /></div>
-        <span class="vword">{"JOIN".split("").map((c) => <span>{c}</span>)}</span>
-      </div>
-      <div class="closing-text" data-reveal>
-        <p class="sp-light">Agile Sales Academy</p>
-        <h2 class="h2">Disiplin hari ini, hasil esok hari.</h2>
-        <p class="it">Mulai dari webinar gratis. Kenali cara kerja agile sales, lalu putuskan langkah Anda berikutnya.</p>
-        <div class="btn-row">
-          <a class="btn btn-white" href={wa("webinar")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ikut webinar gratis</a>
-          <a class="btn btn-light" href={u("/daftar")}>Pilihan pendaftaran</a>
+    <div class="wrap">
+      <div class="ccard" data-reveal>
+        <div class="cbg" aria-hidden="true">
+          <Image src={photo["class-hall"]} alt="" widths={[900, 1500]} sizes="100vw" style="object-position:50% 55%" />
+        </div>
+        <div class="c-in">
+          <p class="chip"><span class="dot"></span> Agile Sales Academy</p>
+          <h2 class="disp">Mulai dari <em>webinar gratis</em></h2>
+          <p>Kenali cara kerja agile sales, lalu putuskan langkah Anda berikutnya.</p>
+          <div class="pills">
+            <a class="pill pill-w" href={wa("webinar")} target="_blank" rel="noopener">Ikut webinar gratis <span class="arr o"><Icon name="arrow-up-right" size={14} /></span></a>
+            <a class="pill pill-g" href={u("/daftar")}>Pilihan pendaftaran <span class="arr w"><Icon name="arrow-up-right" size={14} /></span></a>
+          </div>
         </div>
       </div>
-      <span class="blk blk-close" aria-hidden="true"></span>
     </div>
   </section>
 </Base>
 
 <style>
-  /* ---------- shared poster parts ---------- */
-  section, .strip { color: #fff; }
-  .grey { color: var(--grey); }
-  .it { font-style: italic; font-weight: 400; color: #dcdce0; line-height: 1.45; }
-  .def { border-left: 2px solid #fff; padding-left: 1rem; display: grid; gap: 0.35rem; }
-  .def-h { font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
-  .dotgrid {
-    --cols: 6; --rows: 3;
-    position: absolute; width: calc(var(--cols) * 44px); height: calc(var(--rows) * 44px);
-    background-image: radial-gradient(circle, #fff 3.5px, transparent 4.5px); background-size: 44px 44px;
-    pointer-events: none;
+  /* ---------- shared ---------- */
+  section, .eco { color: #fff; }
+  .muted-w { color: var(--em-grey); }
+  .o { color: var(--em-orange); }
+  .center { display: flex; justify-content: center; margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.5rem; width: fit-content; height: fit-content;
+    padding: 0.4rem 0.8rem; border: 1px solid var(--em-line); border-radius: 999px;
+    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #e9e1d8;
+    background: rgba(0, 0, 0, 0.18);
   }
-  .blk { position: absolute; background: #fff; pointer-events: none; }
-  .ring { position: absolute; inset: 0; border-radius: 50%; border: 6px solid #fff; }
-  .cut {
-    position: absolute; left: 6%; top: 5%; width: 88%; height: 118%;
-    border-radius: 999px 999px 0 0; overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, #000 62%, transparent 96%);
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--em-orange); flex: none; }
+  .disp {
+    font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.4rem); font-weight: 500; text-transform: uppercase;
+    letter-spacing: -0.065em; line-height: 0.92; max-width: 15ch;
   }
-  .cut :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(0.95); }
-  .vword {
-    position: absolute; left: 50%; top: 4%; transform: translateX(-50%); z-index: 3;
-    display: grid; justify-items: center; gap: 0.12em; font-weight: 600; line-height: 0.82; color: #fff;
-    font-size: clamp(3.2rem, 2rem + 4vw, 6.2rem); text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+  .disp.sm { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem); }
+  .sec-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  @media (min-width: 960px) {
+    .sec-head { grid-template-columns: 200px 1fr; align-items: start; }
+    .sec-head .disp { max-width: 18ch; }
+    .sec-head.right .disp { justify-self: end; text-align: right; }
   }
-  .sp-light, .sp-dark { font-size: 1.05rem; letter-spacing: 0.6em; font-weight: 400; }
-  .sp-dark { color: var(--ink-950); }
 
-  /* ---------- Hero ---------- */
-  .dh { position: relative; overflow: hidden; background: var(--char); }
-  .dh-bg { position: absolute; inset: 0; }
-  .dh-bg :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) blur(10px) brightness(0.32); transform: scale(1.1); }
-  .dh-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,27,30,.2), rgba(26,27,30,.55) 70%, var(--char)); }
-  .dh-frame { position: relative; display: grid; gap: 2.5rem; padding-block: 7.5rem 2rem; }
+  .glass { background: var(--em-glass); border: 1px solid var(--em-line); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .glass-o { background: rgba(242, 106, 31, 0.28); border: 1px solid rgba(255, 180, 130, 0.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .cream { background: var(--em-cream); color: #1d140e; }
+  .orange { background: linear-gradient(160deg, var(--em-orange-2), var(--em-orange) 55%, #c94c0c); color: #fff; }
 
-  .vt { display: none; }
-  .join { color: #fff; letter-spacing: 0.4em; }
-  .dh-title { font-size: clamp(2.6rem, 1.8rem + 3vw, 4.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 0.98; color: #fff; }
-  .def-l .it { max-width: 360px; font-size: 1.02rem; }
-  .def-r { border-left: 0; border-right: 2px solid #fff; padding: 0 1rem 0 0; text-align: right; justify-items: end; }
-  .def-r .it { max-width: 330px; }
-  .def-r .btn-row { justify-content: flex-end; margin-top: 0.9rem; }
+  /* pill buttons with a round arrow chip */
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0.35rem 0.35rem 1.15rem;
+    border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    white-space: nowrap; transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .pill:hover { transform: translateY(-1px); }
+  .pill.sm { font-size: 0.66rem; padding-left: 0.9rem; }
+  .arr { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--em-orange); flex: none; }
+  .pill.sm .arr { width: 28px; height: 28px; }
+  .arr.o { background: var(--em-orange); color: #fff; }
+  .arr.w { background: #fff; color: #1d140e; }
+  .pill-o { background: var(--em-orange); color: #fff; }
+  .pill-o:hover { background: var(--em-orange-2); }
+  .pill-w { background: #fff; color: #1d140e; }
+  .pill-g { background: rgba(0, 0, 0, 0.25); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+  .pill-line { color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); }
+  .pill-line:hover { border-color: #fff; }
+  .arr-k { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #1d140e; color: #fff; flex: none; }
 
-  .stage { position: relative; width: min(84vw, 540px); aspect-ratio: 1; justify-self: center; margin-bottom: 4rem; }
-  .kw { position: absolute; z-index: 3; font-size: 0.72rem; color: #e6e6e9; letter-spacing: 0.04em; white-space: nowrap; }
-  .tick { position: absolute; z-index: 3; width: 2px; background: #fff; }
-  .t1 { left: 22%; top: 26%; height: 18%; }
-  .t2 { left: 25%; top: 30%; height: 12%; }
+  /* ---------- hero card ---------- */
+  .hero { padding-top: 5.6rem; }
+  .hcard {
+    position: relative; overflow: hidden; border-radius: 28px; isolation: isolate;
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); display: grid; gap: 2rem; background: #1a0f08;
+  }
+  .hbg { position: absolute; inset: 0; z-index: -1; }
+  .hbg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 55% 30%; filter: grayscale(1) contrast(1.15) brightness(0.95); }
+  /* orange duotone: multiply a warm gradient over the grey photo, then darken left & bottom for text */
+  .hbg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(120deg, #3a1a08, #f26a1f 70%, #ffa15c); mix-blend-mode: multiply; opacity: 0.92; }
+  .hbg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(18, 9, 4, 0.85) 0%, rgba(18, 9, 4, 0.35) 45%, rgba(18, 9, 4, 0) 70%), linear-gradient(0deg, rgba(18, 9, 4, 0.75) 0%, rgba(18, 9, 4, 0) 40%); }
 
-  .dg-a { --cols: 6; --rows: 3; left: 0; top: 0; opacity: 0.9; display: none; }
-  .dg-b { --cols: 4; --rows: 6; right: 4%; bottom: 7rem; display: none; }
-  .blk-top { display: none; }
-  .blk-bottom { display: none; }
-  .hl { display: none; }
+  .h-top { position: relative; display: grid; gap: 1.5rem; }
+  .h-title { display: grid; font-weight: 500; text-transform: uppercase; letter-spacing: -0.07em; line-height: 0.86; font-size: clamp(3rem, 1.6rem + 6.4vw, 7.4rem); }
+  .h-title span:first-child { font-size: 0.42em; letter-spacing: 0.02em; font-weight: 400; margin-bottom: 0.25em; }
+  .h-title em { font-style: italic; font-weight: 300; }
+  .note { display: grid; gap: 0.3rem; max-width: 230px; padding: 0.8rem 1rem; border-radius: 12px; font-size: 0.72rem; color: #e9dfd6; }
+  .note b { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; }
 
-  .dh-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; }
-  .pg { font-weight: 600; font-size: 1.1rem; }
-  .sp { letter-spacing: 1.1em; margin-right: -1.1em; font-size: 1.2rem; }
-  .mk { display: grid; place-items: center; width: 44px; height: 44px; background: #fff; color: var(--ink-950); font-size: 0.62rem; font-weight: 700; line-height: 1.05; letter-spacing: 0.08em; text-align: center; }
+  .side { position: relative; display: grid; gap: 0.5rem; padding: 0.75rem; border-radius: 20px; max-width: 300px; }
+  .avail { display: flex; align-items: center; gap: 0.45rem; font-size: 0.68rem; color: #ffe2cf; }
+  .avail .dot { background: #7be38b; }
+  .side-img { border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .side-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .side-mail { font-weight: 600; font-size: 0.95rem; margin-top: 0.3rem; }
+  .side-ph { font-size: 0.72rem; color: #ffd9bf; margin-bottom: 0.4rem; }
+  .side .pill { justify-content: space-between; width: 100%; }
+
+  .h-bottom { position: relative; display: grid; gap: 1.75rem; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .stat { display: grid; align-content: space-between; gap: 1.5rem; padding: 1rem 1.1rem; border-radius: 16px; min-height: 130px; }
+  .stat b { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
+  .stat span { font-size: 0.68rem; line-height: 1.35; opacity: 0.8; }
+  .h-cta { display: grid; gap: 1.1rem; }
+  .h-cta p { font-size: 0.88rem; color: #f1e6dd; max-width: 380px; line-height: 1.5; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .steps-mini { display: none; }
 
   @media (min-width: 1000px) {
-    .dh { min-height: max(100svh, 900px); }
-    .dh-frame { display: block; height: max(100svh, 900px); padding: 0; }
-    .vt { display: block; position: absolute; top: 50%; color: #c6c6cb; letter-spacing: 0.3em; white-space: nowrap; }
-    .vt-l { left: -2.2rem; transform: translate(-50%, -50%) rotate(-90deg); }
-    .vt-r { right: -2.2rem; transform: translate(50%, -50%) rotate(90deg); }
-    .def-l { position: absolute; left: 0; top: 8.5rem; width: 380px; z-index: 4; }
-    .dg-a { display: block; left: 0; top: 23.5rem; }
-    .dh .stage { position: absolute; left: 50%; top: 11.5rem; width: 520px; margin: 0; transform: translateX(-46%); }
-    .blk-top { display: block; right: 15%; top: 0; width: 170px; height: 22rem; z-index: 2; }
-    .def-r { position: absolute; right: 0; top: 30.5rem; width: 360px; z-index: 4; }
-    .dg-b { --cols: 5; --rows: 2; display: block; right: 0; top: auto; bottom: 4.6rem; }
-    .hl { display: block; position: absolute; height: 2px; background: #fff; left: 0; }
-    .hl-1 { top: 41rem; width: 120px; }
-    .hl-2 { top: 42rem; left: 60px; width: 130px; }
-    .blk-bottom { display: block; left: 0; bottom: 6rem; width: 250px; height: 76px; }
-    .dh-foot { position: absolute; left: 0; right: 0; bottom: 1.5rem; }
-  }
-  @media (max-width: 999px) {
-    .kw, .tick { display: none; }
-    .def-r { justify-self: end; }
-    .sp { letter-spacing: 0.6em; margin-right: -0.6em; font-size: 1rem; }
-    .dg-why { display: none; }
+    .hcard { min-height: 720px; padding: 3rem; display: block; }
+    .h-top { max-width: 760px; }
+    .h-top .note { position: absolute; left: 41rem; top: 15.5rem; width: 240px; max-width: none; }
+    .side { position: absolute; right: 2.5rem; top: 5rem; width: 260px; }
+    .h-bottom { position: absolute; left: 3rem; right: 3rem; bottom: 2.5rem; grid-template-columns: auto 1fr auto; align-items: end; gap: 3rem; }
+    .stats { grid-template-columns: 200px 200px; }
+    .h-cta { justify-self: center; }
+    .steps-mini { display: flex; gap: 0.5rem; list-style: none; padding: 0; }
+    .steps-mini li { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 0.62rem; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.15); }
   }
 
-  /* ---------- Strip ---------- */
-  .strip { background: #fff; color: var(--ink-950); padding-block: 1.15rem; }
-  .strip-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; }
-  .strip-in span { font-size: 0.85rem; letter-spacing: 0.5em; white-space: nowrap; }
-  .strip-in b { font-weight: 700; margin-right: 0.4rem; letter-spacing: 0; }
+  /* ---------- ecosystem strip ---------- */
+  .eco { display: grid; gap: 1.25rem; padding-block: 2.5rem; }
+  .eco-lead { font-size: 0.74rem; color: var(--em-grey); line-height: 1.4; }
+  .eco ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+  .eco li { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.03em; color: #8b7d72; }
+  @media (min-width: 960px) { .eco { grid-template-columns: 220px 1fr; align-items: center; } .eco ul { justify-content: space-between; } }
 
-  /* ---------- Why ---------- */
-  .why { position: relative; overflow: hidden; background: var(--char); }
-  .dg-why { --cols: 4; --rows: 4; right: var(--gutter); top: 4rem; opacity: 0.6; }
-  .why-grid { position: relative; display: grid; gap: 3rem; }
-  @media (min-width: 960px) { .why-grid { grid-template-columns: 0.55fr 1.45fr; gap: 4rem; } }
-  .why-word { display: flex; gap: 0.5rem; font-size: clamp(4rem, 3rem + 5vw, 9rem); font-weight: 600; line-height: 0.82; }
-  @media (min-width: 960px) { .why-word { display: grid; justify-items: start; } }
-  .why-body { display: grid; gap: 2.5rem; }
-  .why-list { list-style: none; padding: 0; display: grid; gap: 0; }
-  .why-list li { display: grid; grid-template-columns: 70px 1fr; gap: 1.25rem; padding: 1.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-  .why-list .no { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; }
-  .why-list h2 { margin-bottom: 0.45rem; }
+  /* ---------- about ---------- */
+  .about { background: radial-gradient(60% 50% at 100% 0%, rgba(242, 106, 31, 0.14), transparent 70%); }
+  .about-grid { display: grid; gap: 1.25rem; }
+  @media (min-width: 960px) { .about-grid { grid-template-columns: 380px 1fr; } }
+  .ph-card { position: relative; border-radius: 20px; overflow: hidden; min-height: 360px; }
+  .ph-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.35) saturate(1.3) brightness(0.85); }
+  .ph-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(18, 9, 4, 0.7), transparent 50%); }
+  .badge { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.9rem 0.4rem 0.4rem; border-radius: 999px; font-size: 0.68rem; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--em-line); backdrop-filter: blur(10px); }
+  .badge b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #1d140e; font-size: 0.75rem; }
+  .about-body { display: grid; gap: 1.5rem; align-content: start; }
+  .lead-l { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); line-height: 1.4; letter-spacing: -0.01em; }
+  .about-row { display: grid; gap: 1rem; align-items: center; justify-items: start; }
+  @media (min-width: 720px) { .about-row { grid-template-columns: 1fr auto; gap: 3rem; } }
+  .tiles { display: grid; gap: 1.25rem; }
+  @media (min-width: 720px) { .tiles { grid-template-columns: 1fr 1fr; } }
+  .tile { border-radius: 20px; padding: 1.4rem; min-height: 260px; display: grid; align-content: space-between; gap: 1.5rem; }
+  .why-mini { list-style: none; padding: 0; display: grid; gap: 0.9rem; }
+  .why-mini li { display: grid; grid-template-columns: 2.2rem 1fr; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; }
+  .why-mini span { color: var(--em-orange); font-weight: 700; font-size: 0.8rem; padding-top: 0.2rem; }
+  .tile-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: #6d5d51; }
+  .ph-tile { position: relative; overflow: hidden; padding: 0; }
+  .ph-tile :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.8); }
+  .ph-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, #ffb347, #f26a1f 60%, #7a2c06); mix-blend-mode: multiply; }
+  .ph-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(18, 9, 4, 0.75), transparent 60%); }
+  .ph-tile-txt { position: relative; z-index: 2; align-self: end; padding: 1.4rem; display: grid; gap: 0.3rem; }
+  .ph-tile-txt b { font-size: 2.6rem; font-weight: 400; letter-spacing: -0.05em; line-height: 1; }
+  .ph-tile-txt span { font-size: 0.74rem; color: #ffe2cf; max-width: 220px; }
 
-  /* ---------- Journey (white block) ---------- */
-  .journey { background: var(--char); padding-bottom: var(--section); }
-  .white-block { position: relative; background: #fff; color: var(--ink-950); padding: clamp(2rem, 1rem + 4vw, 4.5rem); }
-  .white-block::after { content: ""; position: absolute; right: -14px; bottom: -14px; width: 40%; height: 60%; border-right: 2px solid #fff; border-bottom: 2px solid #fff; pointer-events: none; }
-  .jb-head { display: grid; gap: 1rem; margin-bottom: 3rem; max-width: 760px; }
-  .jb-head .h2 { color: var(--ink-950); }
-  .steps { list-style: none; padding: 0; display: grid; gap: 2rem; }
-  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 0; } .steps li { padding-right: 1.75rem; } .steps li + li { padding-left: 1.75rem; border-left: 1px solid var(--line-strong); } }
-  .steps li { display: grid; gap: 0.5rem; align-content: start; }
-  .st-no { font-size: 2.6rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-  .st-k { color: var(--muted); }
-  .steps h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-  .st-t { color: var(--ink-soft); }
-  .jb-link { margin-top: 2.5rem; color: var(--ink-950); }
+  /* ---------- journey ---------- */
+  .journey { background: radial-gradient(50% 60% at 0% 100%, rgba(242, 106, 31, 0.12), transparent 70%); }
+  .jgrid { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 720px) { .jgrid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .jgrid { grid-template-columns: repeat(4, 1fr); } }
+  .jcard { border-radius: 20px; padding: 1.3rem; min-height: 320px; display: grid; align-content: space-between; gap: 2rem; }
+  .jcard.plain { border: 1px solid var(--em-line); background: rgba(255, 255, 255, 0.02); }
+  .jcard.orange .arr-k { background: #fff; color: var(--em-orange); }
+  .jcard.plain .arr-k { background: #fff; color: #1d140e; }
+  .jc-top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+  .jc-top h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -0.035em; line-height: 1.1; }
+  .jc-bottom { display: grid; gap: 0.4rem; }
+  .jc-no { font-size: 3.4rem; font-weight: 300; letter-spacing: -0.06em; line-height: 1; }
+  .jc-k { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+  .jcard.cream .small { color: #5b4b40; }
 
-  /* ---------- Benefit ---------- */
-  .benefit { background: var(--char-2); }
+  /* ---------- benefit ---------- */
   .ben-grid { display: grid; gap: 1rem; }
   @media (min-width: 720px) { .ben-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1100px) { .ben-grid { grid-template-columns: repeat(4, 1fr); } }
-  .ben { display: grid; gap: 0.7rem; align-content: start; padding: 1.75rem; border: 1px solid rgba(255, 255, 255, 0.22); }
-  .ben .micro { color: #cfcfd4; }
-  .ben-val { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
-  .ben-white { background: #fff; color: var(--ink-950); border-color: #fff; }
-  .ben-white .micro { color: var(--muted); }
-  .ben :global(.ben-logo) { width: 84px; height: auto; margin-top: 0.4rem; background: #fff; padding: 4px; }
-  .levels { display: flex; gap: 0.4rem; }
-  .levels li { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35em 0.7em; }
+  .ben { border-radius: 20px; padding: 1.5rem; display: grid; gap: 0.7rem; align-content: start; }
+  .ben-k { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.75; }
+  .ben-val { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-weight: 400; letter-spacing: -0.045em; line-height: 1.1; }
+  .ben.cream .small { color: #5b4b40; }
+  .ben :global(.ben-logo) { width: 84px; height: auto; margin-top: 0.4rem; }
+  .levels { display: flex; gap: 0.4rem; list-style: none; padding: 0; }
+  .levels li { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35em 0.75em; border-radius: 999px; }
   .levels .bronze { background: #b08566; color: #fff; }
-  .levels .silver { background: #c9cad0; color: #2b2c31; }
-  .levels .gold { background: var(--amber); color: var(--ink-950); }
+  .levels .silver { background: #d4ccc4; color: #2b2017; }
+  .levels .gold { background: #f6c453; color: #2b2017; }
   .tiers { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
-  .tiers th, .tiers td { text-align: left; padding: 0.45rem 0; border-bottom: 1px solid var(--line); font-weight: 500; }
-  .tiers thead th { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .tiers th, .tiers td { text-align: left; padding: 0.45rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.3); font-weight: 500; }
+  .tiers thead th { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; opacity: 0.8; }
   .tiers td { font-weight: 700; }
-  .more { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
 
-  /* ---------- Portal ---------- */
-  .portal { position: relative; overflow: hidden; background: var(--char); }
-  .portal-bg { position: absolute; inset: 0; }
-  .portal-bg :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) blur(8px) brightness(0.25); transform: scale(1.08); }
-  .portal-grid { position: relative; display: grid; gap: 3.5rem; align-items: center; }
-  @media (min-width: 960px) { .portal-grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
-  .tools { list-style: none; padding: 0; display: grid; gap: 1.25rem; margin-top: 2.25rem; }
-  .tools li { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.16); }
-  .tools h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.25rem; }
-  .tool-ic { width: 44px; height: 44px; display: grid; place-items: center; background: #fff; color: var(--ink-950); }
-  .crm { background: #fff; color: var(--ink-950); padding: 1.25rem; display: grid; gap: 1rem; box-shadow: 0 40px 80px -40px #000; }
-  .crm-top { display: flex; align-items: center; gap: 0.9rem; color: var(--muted); }
-  .crm-kpi { margin-left: auto; font-size: var(--fs-small); white-space: nowrap; color: var(--ink-950); }
+  /* ---------- portal ---------- */
+  .portal { background: radial-gradient(50% 60% at 100% 50%, rgba(242, 106, 31, 0.14), transparent 70%); }
+  .portal-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 960px) { .portal-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } .portal .sec-head { grid-template-columns: 1fr; } }
+  .tools { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+  .tools li { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; padding: 1rem; border-radius: 16px; background: var(--em-glass); border: 1px solid var(--em-line); }
+  .tools h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .tool-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--em-orange); color: #fff; }
+  .crm { background: var(--em-cream); color: #1d140e; padding: 1.25rem; border-radius: 22px; display: grid; gap: 1rem; box-shadow: 0 40px 80px -30px rgba(242, 106, 31, 0.35); }
+  .crm-top { display: flex; align-items: center; gap: 0.9rem; }
+  .crm-t { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #7a6a5e; }
+  .crm-kpi { margin-left: auto; font-size: var(--fs-small); white-space: nowrap; }
   .crm-kpi b { font-size: 1.2rem; }
-  .crm-meter { height: 6px; background: var(--mist); }
-  .crm-meter span { display: block; height: 100%; background: var(--ink-950); }
+  .crm-meter { height: 6px; border-radius: 99px; background: #e6dbcf; overflow: hidden; }
+  .crm-meter span { display: block; height: 100%; background: var(--em-orange); }
   .crm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .crm-col { display: grid; gap: 0.45rem; align-content: start; padding: 0.6rem; background: #f1f1f2; }
-  .crm-h { display: flex; justify-content: space-between; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  .crm-card { font-size: 0.74rem; line-height: 1.35; padding: 0.5rem 0.55rem; background: #fff; border-left: 2px solid var(--ink-950); }
-  .crm figcaption { text-align: right; color: var(--muted); }
-  @media (max-width: 520px) { .crm-top .micro { display: none; } }
+  .crm-col { display: grid; gap: 0.45rem; align-content: start; padding: 0.6rem; background: #ece2d6; border-radius: 12px; }
+  .crm-h { display: flex; justify-content: space-between; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .crm-card { font-size: 0.74rem; line-height: 1.35; padding: 0.5rem 0.55rem; background: #fff; border-radius: 8px; }
+  .crm figcaption { text-align: right; font-size: 0.66rem; color: #7a6a5e; }
+  @media (max-width: 520px) { .crm-t { display: none; } }
 
-  /* ---------- Products ---------- */
-  .products { background: var(--char-2); }
-  .prod-grid { list-style: none; padding: 0; display: grid; gap: 1px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.16); }
+  /* ---------- products ---------- */
+  .prod-grid { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
   @media (min-width: 720px) { .prod-grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1080px) { .prod-grid { grid-template-columns: repeat(3, 1fr); } }
-  .prod-grid li { background: var(--char-2); }
-  .prod { position: relative; height: 100%; display: grid; grid-template-columns: 84px 1fr; gap: 1.1rem; align-items: center; padding: 1.4rem 2.6rem 1.4rem 1.4rem; transition: background 0.25s; }
-  .prod:hover { background: var(--char-3); }
-  .prod-logo { width: 84px; height: 84px; display: grid; place-items: center; background: #fff; padding: 0.55rem; }
-  .prod-logo.dark { background: var(--ink-950); outline: 1px solid rgba(255,255,255,.2); }
-  .prod-logo :global(img) { max-width: 100%; max-height: 62px; width: auto; height: auto; object-fit: contain; }
+  .prod { position: relative; height: 100%; display: grid; grid-template-columns: 76px 1fr auto; gap: 1rem; align-items: center; padding: 1rem; border-radius: 18px; background: var(--em-glass); border: 1px solid var(--em-line); transition: background 0.25s, border-color 0.25s; }
+  .prod:hover { background: rgba(242, 106, 31, 0.14); border-color: rgba(242, 106, 31, 0.5); }
+  .prod .arr-k { align-self: start; background: #fff; color: #1d140e; }
+  .prod-logo { width: 76px; height: 76px; display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 0.5rem; }
+  .prod-logo.dark { background: #0d0907; border: 1px solid var(--em-line); }
+  .prod-logo :global(img) { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; }
   .prod-body { display: grid; gap: 0.3rem; }
-  .prod-body b { font-size: 1.02rem; font-weight: 600; }
-  .prod :global(.prod-arrow) { position: absolute; top: 1rem; right: 1rem; color: var(--grey); }
-  .prod:hover :global(.prod-arrow) { color: #fff; }
+  .prod-body b { font-size: 1rem; font-weight: 600; }
 
-  /* ---------- Paths ---------- */
-  .paths { background: var(--char); }
-  .paths-head { margin-bottom: 3rem; }
-  .paths-grid { display: grid; gap: 4rem 3rem; }
+  /* ---------- paths ---------- */
+  .paths-grid { display: grid; gap: 1.25rem; }
   @media (min-width: 900px) { .paths-grid { grid-template-columns: 1fr 1fr; } }
-  .path { display: grid; gap: 1.5rem; justify-items: start; }
-  .mini-stage { position: relative; width: min(320px, 78vw); aspect-ratio: 1; margin-bottom: 2.5rem; }
-  .mini-stage .ring { border-width: 4px; }
-  .mini-no { position: absolute; right: -0.4rem; top: 0.4rem; z-index: 3; background: #fff; color: var(--ink-950); font-weight: 700; padding: 0.4rem 0.7rem; }
+  .path { position: relative; overflow: hidden; border-radius: 22px; min-height: 440px; display: grid; align-items: end; isolation: isolate; }
+  .path > :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) brightness(0.85); }
+  .path::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(18, 9, 4, 0.95) 10%, rgba(18, 9, 4, 0.2) 65%), linear-gradient(135deg, rgba(242, 106, 31, 0.55), transparent 60%); }
+  .path-txt { display: grid; gap: 0.75rem; justify-items: start; padding: 1.75rem; }
+  .path-txt h3 { font-size: 1.6rem; font-weight: 400; letter-spacing: -0.04em; line-height: 1.1; }
+  .path-txt .small { color: #e7dbd1; max-width: 460px; }
+  .path-txt .pill { margin-top: 0.5rem; }
 
-  /* ---------- Closing ---------- */
-  .closing { position: relative; background: var(--char); padding-block: var(--section); overflow: hidden; }
-  .closing-grid { position: relative; display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 900px) { .closing-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; } }
-  .stage-sm { width: min(80vw, 420px); margin-bottom: 3rem; }
-  .stage-sm .vword { font-size: clamp(3rem, 2rem + 3vw, 5rem); }
-  .closing-text { display: grid; gap: 1.25rem; justify-items: start; }
-  .closing-text .it { max-width: 460px; font-size: 1.1rem; }
-  .blk-close { right: 0; bottom: -2rem; width: 180px; height: 70px; }
-  @media (max-width: 899px) { .blk-close { display: none; } }
+  /* ---------- closing ---------- */
+  .closing { padding-bottom: var(--section); }
+  .ccard { position: relative; overflow: hidden; border-radius: 28px; isolation: isolate; padding: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(1.5rem, 1rem + 4vw, 5rem); }
+  .cbg { position: absolute; inset: 0; z-index: -1; }
+  .cbg :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
+  .cbg::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(120deg, #3a1a08, #f26a1f 60%, #ffa15c); mix-blend-mode: multiply; }
+  .cbg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(18, 9, 4, 0.8), rgba(18, 9, 4, 0.1) 75%); }
+  .c-in { display: grid; gap: 1.25rem; justify-items: start; max-width: 640px; }
+  .c-in .disp { max-width: 12ch; }
+  .c-in .disp em { font-style: italic; font-weight: 300; }
+  .c-in > p:not(.chip) { color: #f1e6dd; max-width: 420px; }
 </style>

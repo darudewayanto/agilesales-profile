@@ -6,8 +6,8 @@ import Footer from "../components/Footer.astro";
 import WhatsAppFab from "../components/WhatsAppFab.astro";
 import { site } from "../data/site";
 
-// `theme="desire"` switches header, footer and floating button to the monochrome poster look (home only for now).
-interface Props { title?: string; description?: string; theme?: "desire" }
+// `theme="ember"` switches header, footer and floating button to the dark orange look (home only for now).
+interface Props { title?: string; description?: string; theme?: "ember" }
 const { title, description = site.description, theme } = Astro.props;
 const fullTitle = title ? `${title} · Agile Sales Professional` : `Agile Sales Professional · ${site.tagline}`;
 const siteUrl = Astro.site ?? new URL(site.url);
@@ -60,7 +60,7 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
       parentOrganization: { "@type": "Organization", name: site.group, url: site.hijrahUrl },
     })} />
   </head>
-  <body class:list={[{ "t-desire": theme === "desire" }]}>
+  <body class:list={[{ "t-ember": theme === "ember" }]}>
     <a class="skip-link" href="#main">Lewati ke konten</a>
     <Header />
     <main id="main">

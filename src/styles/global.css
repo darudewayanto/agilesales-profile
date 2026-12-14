@@ -302,23 +302,26 @@ p { text-wrap: pretty; }
 .skip-link:focus { top: 1rem; }
 
 /* ==========================================================================
-   Theme "desire" (home page): monochrome charcoal poster, white blocks & rings,
-   sharp rectangles, italic definitions. Amber survives only as a tiny accent.
+   Theme "ember" (home page): near-black brown, warm orange glow, rounded cards,
+   cream tiles, pill buttons with a round arrow chip.
    ========================================================================== */
-body.t-desire { --char: #1a1b1e; --char-2: #222327; --char-3: #2b2c31; --grey: #a9aab0; background: var(--char); }
-body.t-desire .site-header .bar { background: rgba(26, 27, 30, 0.72); }
-body.t-desire .site-header .links a.active { background: #fff; color: var(--ink-950); }
-body.t-desire .site-header .toggle { background: #fff; }
-body.t-desire .site-header .mobile { background: var(--char-2); }
-body.t-desire .site-header .mobile nav a.active { color: #fff; }
-body.t-desire .site-header .mobile .btn-amber { --bg: #fff; --bd: #fff; border-radius: 2px; }
-body.t-desire .wm-mark path:nth-of-type(2) { stroke: #fff; }
-body.t-desire .wm-mark circle:nth-of-type(1) { fill: #fff; }
-body.t-desire .fab { background: #fff; color: var(--ink-950); }
-body.t-desire .fab:hover { background: #e9e9ea; }
-body.t-desire .footer { background: var(--char); }
-body.t-desire .footer .label { color: #fff; }
-body.t-desire .footer .btn-amber { --bg: #fff; --bd: #fff; border-radius: 2px; }
-body.t-desire main .btn { border-radius: 2px; }
-.btn-white { --bg: #fff; --fg: var(--ink-950); --bd: #fff; }
-.btn-white:hover { --bg: #e6e6e8; --bd: #e6e6e8; }
+body.t-ember {
+  --em-bg: #120c09; --em-bg-2: #1a120d; --em-orange: #f26a1f; --em-orange-2: #ff8a3d;
+  --em-cream: #f6efe6; --em-glass: rgba(255, 255, 255, 0.07); --em-line: rgba(255, 255, 255, 0.12);
+  --em-grey: #b4a89e;
+  background: var(--em-bg);
+}
+body.t-ember .site-header .bar { background: rgba(26, 18, 13, 0.6); border-color: var(--em-line); }
+body.t-ember .site-header .links a.active { background: #fff; color: #120c09; }
+body.t-ember .site-header .cta { background: var(--em-orange); color: #fff; border-color: var(--em-orange); }
+body.t-ember .site-header .cta:hover { background: var(--em-orange-2); }
+body.t-ember .site-header .toggle { background: var(--em-orange); color: #fff; }
+body.t-ember .site-header .mobile { background: var(--em-bg-2); }
+body.t-ember .site-header .mobile nav a.active { color: var(--em-orange-2); }
+body.t-ember .site-header .mobile .btn-amber { --bg: var(--em-orange); --bd: var(--em-orange); --fg: #fff; }
+body.t-ember .wm-mark path:nth-of-type(2) { stroke: var(--em-orange); }
+body.t-ember .wm-mark circle:nth-of-type(1) { fill: var(--em-orange); }
+body.t-ember .fab { background: var(--em-orange); color: #fff; }
+body.t-ember .fab:hover { background: var(--em-orange-2); }
+body.t-ember .footer { background: var(--em-bg); }
+body.t-ember .footer .btn-amber { --bg: var(--em-orange); --bd: var(--em-orange); --fg: #fff; }
