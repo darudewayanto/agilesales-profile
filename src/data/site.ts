@@ -7,7 +7,7 @@ export const site = {
   tagline: "Agile Sales Academy by Hijrah Coach Group",
   url: "https://agilesales.belajaragile.com",
   description:
-    "Agile Sales Academy: program pelatihan dan pembinaan agile sales professional dari Hijrah Coach Group. Agile Sales Workshop 2 hari, Professional Bootcamp 1 bulan, dan Agile Sales Coaching Certification 3 bulan, plus peluang bergabung sebagai affiliate sales dengan tunjangan dan bonus.",
+    "Agile Sales Academy: program pelatihan dan pembinaan agile sales professional dari Hijrah Coach Group. Agile Sales Workshop 2 hari, Professional Bootcamp 1 bulan, dan Agile Sales Coaching Certification 3 bulan, plus peluang bergabung sebagai Associate dengan beasiswa, allowance, dan bonus.",
   email: "salam@hijrahcoach.co.id",
   phoneDisplay: "+62 811 1881 877",
   whatsapp: "628111881877",
@@ -51,8 +51,8 @@ export const why = [
   },
   {
     no: "03",
-    title: "Menemukan talenta affiliate sales",
-    text: "Kami mencari sales profesional yang ingin bergabung sebagai affiliate sales produk-produk Hijrah Coach Group: sertifikasi, associate coach, HADE, MyBrain Indonesia, COA, dan AHC.",
+    title: "Menemukan talenta Associate",
+    text: "Kami mencari sales profesional yang ingin bergabung sebagai Associate yang memasarkan produk-produk Hijrah Coach Group: sertifikasi, associate coach, HADE, MyBrain Indonesia, COA, dan AHC.",
   },
 ];
 
@@ -209,15 +209,15 @@ export const products = [
 export const faqs = [
   {
     q: "Apakah saya harus berpengalaman di bidang sales?",
-    a: "Tidak harus. Agile Sales Workshop terbuka untuk semua. Besaran tunjangan untuk affiliator ditentukan dari pengalaman, database, dan hasil interview.",
+    a: "Tidak harus. Agile Sales Workshop terbuka untuk semua. Besaran allowance untuk Associate ditentukan dari pengalaman, database, dan hasil interview.",
   },
   {
     q: "Berapa investasi Agile Sales Workshop?",
     a: "Sekitar Rp1–2 juta untuk 2 hari active learning. Tersedia peluang diskon 50% atau beasiswa dengan syarat tertentu. Hubungi kami untuk info batch terdekat.",
   },
   {
-    q: "Apakah wajib menjadi affiliator setelah workshop?",
-    a: "Tidak. Di akhir workshop Anda ditawari bergabung sebagai HCG Agile Sales Professional. Jika belum berkenan, Anda tetap bisa bergabung di komunitas Agile Sales Academy.",
+    q: "Apakah wajib menjadi Associate setelah workshop?",
+    a: "Tidak. Di akhir workshop Anda ditawari bergabung sebagai Associate. Jika belum berkenan, Anda tetap bisa bergabung di komunitas Agile Sales Academy.",
   },
   {
     q: "Bagaimana cara mendapatkan performance bonus?",

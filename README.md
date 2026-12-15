@@ -1,6 +1,6 @@
 # Agile Sales Professional — website
 
-Website program **Agile Sales Academy / HCG Agile Sales Professional** (Hijrah Coach Group).
+Website program **Agile Sales Academy** (Hijrah Coach Group): Sales Academy + Associate Program.
 Astro statis, Bahasa Indonesia. Konten bersumber dari brief `Agile Sales Professional Program 301126.pptx`.
 
 - Semua copy & angka: `src/data/site.ts`
