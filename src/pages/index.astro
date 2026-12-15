@@ -8,10 +8,17 @@ import Img from "../components/Img.astro";
 import Trails from "../components/Trails.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
-import { benefits, journey, portal, products, why, wa } from "../data/site";
+import { benefits, portal, products, why, wa } from "../data/site";
 
-const stagePhotos = [photo["class-hall"], photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
-const stageIcons = ["mic", "users", "handshake", "award"] as const;
+// Sales Academy Program: three stages, workshop → bootcamp → coach certification.
+const academy = [
+  { no: "01", dur: "2 Hari", title: "Agile Sales Workshop", icon: "users", img: photo["workshop-sticky"],
+    text: "Dua hari active learning: praktik langsung pola pikir dan teknik agile sales." },
+  { no: "02", dur: "1 Bulan", title: "Agile Sales Professional Bootcamp", icon: "target", img: photo["class-room"],
+    text: "Satu bulan pembinaan intensif untuk membangun kompetensi sales profesional." },
+  { no: "03", dur: "3 Bulan", title: "Agile Sales Coach Certification", icon: "award", img: photo["grads-qatar"],
+    text: "Tiga bulan menuju sertifikasi sebagai coach yang membina tim sales." },
+] as const;
 const benefitCards = [
   { img: photo["class-room"], pos: "40% 50%", k: benefits.allowance.label, v: benefits.allowance.range, s: benefits.allowance.unit },
   { img: photo["grads-hk"], pos: "50% 40%", k: benefits.performance.label, v: benefits.performance.range, s: benefits.performance.unit },
@@ -71,22 +78,23 @@ const benefitCards = [
     <div class="wrap j-grid">
       <div class="j-head" data-reveal>
         <p class="kick">Alur program</p>
-        <h2 class="h-sec lg">Dari webinar sampai certified, <span class="o">kami dampingi.</span></h2>
+        <h2 class="h-sec lg">Sales Academy <span class="o">Program.</span></h2>
         <a class="btn-line" href={u("/program")}>Detail setiap tahap <Icon name="arrow-right" size={16} /></a>
       </div>
       <ol class="j-cards" role="list">
-        {journey.map((s, i) => (
+        {academy.map((s, i) => (<>
+          {i > 0 && <li class="j-arrow" aria-hidden="true"><Icon name="arrow-right" size={20} /></li>}
           <li class="jc" data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="jc-ic"><Icon name={stageIcons[i]} size={16} /></span>
-            <p class="jc-no">{s.no} · {s.kicker}</p>
+            <span class="jc-ic"><Icon name={s.icon} size={16} /></span>
+            <p class="jc-no">{s.no} · {s.dur}</p>
             <h3>{s.title}</h3>
-            <p class="jc-t">{s.short}</p>
+            <p class="jc-t">{s.text}</p>
             <div class="jc-ph">
-              <Image src={stagePhotos[i]} alt="" widths={[320, 560]} sizes="260px" />
+              <Image src={s.img} alt="" widths={[320, 560]} sizes="340px" />
               <span class="jc-go"><Icon name="arrow-right" size={14} /></span>
             </div>
           </li>
-        ))}
+        </>))}
       </ol>
     </div>
   </section>
@@ -322,14 +330,16 @@ const benefitCards = [
   .j-head { display: grid; gap: 1.5rem; justify-items: start; }
   .j-head .kick { margin-bottom: -0.5rem; }
   .j-cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 640px) { .j-cards { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .j-cards { grid-template-columns: repeat(4, 1fr); } .jc:nth-child(odd) { margin-top: 3rem; } }
-  .jc { position: relative; display: grid; gap: 0.45rem; align-content: start; padding: 1.1rem 1.1rem 0; border-radius: 20px; background: var(--st-card); box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.35); overflow: hidden; }
+  @media (min-width: 760px) { .j-cards { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .j-cards { grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.9rem; } .jc:nth-child(3) { margin-top: 3rem; } }
+  .j-arrow { display: none; }
+  @media (min-width: 1100px) { .j-arrow { display: grid; place-items: center; align-self: center; width: 40px; height: 40px; border-radius: 50%; background: var(--st-orange); color: #fff; box-shadow: 0 10px 22px -10px rgba(255, 90, 31, 0.8); } }
+  .jc { position: relative; display: grid; gap: 0.45rem; grid-template-rows: auto auto auto auto 1fr; padding: 1.1rem 1.1rem 0; border-radius: 20px; background: var(--st-card); box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.35); overflow: hidden; }
   .jc-ic { width: 32px; height: 32px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; margin-bottom: 0.4rem; }
   .jc-no { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--st-orange); }
   .jc h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; color: var(--st-ink); }
   .jc-t { font-size: 0.8rem; color: var(--st-soft); line-height: 1.45; }
-  .jc-ph { position: relative; margin: 0.8rem -1.1rem 0; height: 150px; }
+  .jc-ph { position: relative; margin: auto -1.1rem 0; height: 170px; }
   .jc-ph :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
   .jc-ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 35%), linear-gradient(120deg, transparent 50%, rgba(255, 90, 31, 0.55)); }
   .jc-go { position: absolute; z-index: 2; right: 0.9rem; top: -0.2rem; width: 30px; height: 30px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; }
