@@ -15,9 +15,10 @@ npm run dev        # http://localhost:4321 (preview Claude: port 4326)
 npm run build
 ```
 
-## Deploy (rencana, sama seperti situs grup lain)
-- GitHub Pages sementara: repo `darudewayanto/agilesales-profile`, workflow `.github/workflows/deploy.yml` (noindex)
-- Firebase: `npm run deploy:firebase` → situs `agilesales-belajaragile` di project `hade-community` → `agilesales.belajaragile.com` (perlu dibuat situs Firebase + CNAME dulu)
+## Deploy (aktif sejak 15 Des 2026)
+- GitHub: repo publik `darudewayanto/agilesales-profile`; push ke `main` = auto deploy GitHub Pages (noindex) → https://darudewayanto.github.io/agilesales-profile/
+- Firebase: `npm run deploy:firebase` (manual, TIDAK otomatis dari push) → situs `agilesales-belajaragile` di project `hade-community` → https://agilesales-belajaragile.web.app
+- Domain `agilesales.belajaragile.com`: belum aktif — tambahkan custom domain di Firebase Console (Hosting → agilesales-belajaragile) lalu pasang CNAME/record di DNS belajaragile.com
 
 ## Checklist sebelum go-live
 - [ ] Konfirmasi angka benefit boleh tampil publik (tunjangan, bonus, tier closing)
