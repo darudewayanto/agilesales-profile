@@ -11,11 +11,11 @@ import { academy, associatePackage, why, wa } from "../data/site";
 
 const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
 const benefitPhotos = [
-  { img: photo["grads-qatar"], pos: "50% 45%" },
-  { img: photo["class-room"], pos: "40% 50%" },
-  { img: photo["grads-hk"], pos: "50% 40%" },
-  { img: photo["class-hall"], pos: "45% 60%" },
-];
+  { img: photo["grads-cert"], pos: "50% 50%" },
+  { img: photo["class-session"], pos: "45% 50%" },
+  { img: photo["workshop-wall"], pos: "45% 40%" },
+  { img: photo["grads-event"], pos: "50% 55%" },
+]
 const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b.label, v: b.value, s: b.unit }));
 ---
 <Base>
