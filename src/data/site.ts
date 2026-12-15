@@ -24,6 +24,8 @@ const waMessages = {
   workshop: "Assalamu'alaikum, saya tertarik ikut Agile Sales Workshop (2 hari). Mohon info jadwal, investasi, dan syarat diskon/beasiswa.",
   affiliate: "Assalamu'alaikum, saya ingin bergabung sebagai HCG Agile Sales Professional (affiliate sales Hijrah Coach Group). Mohon info langkah selanjutnya.",
   community: "Assalamu'alaikum, saya ingin bergabung di komunitas Agile Sales Academy.",
+  bootcamp: "Assalamu'alaikum, saya tertarik ikut Agile Sales Professional Bootcamp (1 bulan). Mohon info jadwal dan syaratnya.",
+  certification: "Assalamu'alaikum, saya tertarik ikut Agile Sales Coaching Certification (3 bulan). Mohon info jadwal dan syaratnya.",
 } as const;
 export type WaTopic = keyof typeof waMessages;
 export const wa = (topic: WaTopic = "general") =>
@@ -56,7 +58,63 @@ export const why = [
   },
 ];
 
-// ---------- HOW: the journey (slides 5–6) ----------
+// ---------- HOW: Agile Sales Academy Program (new flow, 15 Des 2026) ----------
+// Workshop 2 hari → Professional Bootcamp 1 bulan → Coaching Certification 3 bulan.
+export const academy = [
+  {
+    no: "01",
+    key: "workshop",
+    dur: "2 Hari",
+    title: "Agile Sales Workshop",
+    icon: "users",
+    short: "Dua hari active learning: praktik langsung pola pikir dan teknik agile sales.",
+    points: [
+      "2 hari active learning workshop",
+      "Pola pikir dan teknik dasar agile sales, langsung dipraktikkan",
+      "Investasi sekitar Rp1–2 juta, dengan peluang diskon 50% atau beasiswa (syarat tertentu)",
+      "Setelah workshop, peserta dapat lanjut ke Agile Sales Professional Bootcamp",
+    ],
+    facts: [["Durasi", "2 hari"], ["Format", "Active learning"], ["Investasi", "± Rp1–2 juta"], ["Keringanan", "Diskon 50% / beasiswa*"]],
+    cta: "workshop" as WaTopic,
+    ctaLabel: "Tanya jadwal workshop",
+  },
+  {
+    no: "02",
+    key: "bootcamp",
+    dur: "1 Bulan",
+    title: "Agile Sales Professional Bootcamp",
+    icon: "target",
+    short: "Satu bulan pembinaan intensif untuk membangun kompetensi sales profesional.",
+    points: [
+      "Pembinaan intensif selama 1 bulan",
+      "Menerapkan agile sales pada pekerjaan nyata, dengan pendampingan",
+      "Membangun kebiasaan sales profesional: prospecting, presentasi, dan pipeline",
+      "Lulusan bootcamp dapat lanjut ke Agile Sales Coaching Certification",
+    ],
+    facts: [["Durasi", "1 bulan"], ["Format", "Pembinaan intensif"], ["Tahap sebelumnya", "Agile Sales Workshop"]],
+    cta: "bootcamp" as WaTopic,
+    ctaLabel: "Tanya jadwal bootcamp",
+  },
+  {
+    no: "03",
+    key: "certification",
+    dur: "3 Bulan",
+    title: "Agile Sales Coaching Certification",
+    icon: "award",
+    short: "Tiga bulan menuju sertifikasi sebagai coach yang membina tim sales.",
+    points: [
+      "Program sertifikasi selama 3 bulan",
+      "Kemampuan coaching untuk membina dan mengembangkan tim sales",
+      "Praktik coaching dengan pendampingan dan umpan balik",
+      "Lulus dengan sertifikat Agile Sales Coaching Certification",
+    ],
+    facts: [["Durasi", "3 bulan"], ["Format", "Sertifikasi"], ["Tahap sebelumnya", "Professional Bootcamp"]],
+    cta: "certification" as WaTopic,
+    ctaLabel: "Tanya program sertifikasi",
+  },
+] as const;
+
+// ---------- HOW: the earlier journey (slides 5–6), no longer shown ----------
 export const journey = [
   {
     no: "01",
@@ -269,7 +327,7 @@ export const faqs = [
     a: "Produk-produk Hijrah Coach Group: sertifikasi coaching, program associate coach, HADE, MyBrain Indonesia, COA movement, dan AHC movement.",
   },
   {
-    q: "Apa yang saya dapat di Induction Workshop?",
-    a: "Pembekalan produk dan skema benefit, serta akses web portal berisi AI social media content generator, AI lead generator, dan CRM.",
+    q: "Berapa lama seluruh program Agile Sales Academy?",
+    a: "Tiga tahap: Agile Sales Workshop 2 hari, Agile Sales Professional Bootcamp 1 bulan, lalu Agile Sales Coaching Certification 3 bulan. Anda bisa mulai dari workshop dan melanjutkan tahap demi tahap.",
   },
 ];

@@ -6,30 +6,40 @@ import Icon from "../components/Icon.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
-import { cpdPath, faqs, journey, portal, wa, webinarThemes } from "../data/site";
+import { academy, faqs, wa } from "../data/site";
 
-const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-hk"], photo["grads-qatar"]];
+const stagePhoto = [photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
 ---
-<Base title="Program" description="Alur program Agile Sales Academy: webinar gratis, Agile Sales Workshop 2 hari, Induction Workshop untuk affiliator, dan Continuous Professional Development sampai sertifikasi ACHC (ICAgile).">
+<Base title="Program" description="Agile Sales Academy Program: Agile Sales Workshop 2 hari, Agile Sales Professional Bootcamp 1 bulan, dan Agile Sales Coaching Certification 3 bulan.">
   <PageHero
-    eyebrow="How · Alur program"
-    title='Empat langkah menjadi <em class="brush">agile</em> sales professional.'
-    lead="Mulai dari webinar gratis, lanjut workshop 2 hari, lalu pilih jalan Anda: bergabung sebagai affiliator Hijrah Coach Group atau tumbuh bersama komunitas Agile Sales Academy."
+    eyebrow="Agile Sales Academy Program"
+    title='Tiga tahap menjadi <em class="brush">agile</em> sales professional.'
+    lead="Pembinaan intensif dari Agile Sales Workshop 2 hari, Agile Sales Professional Bootcamp 1 bulan, sampai Agile Sales Coaching Certification 3 bulan."
     word="PLAN"
     photo={photo["class-hall"]}
     photoPos="45% 60%"
-    caption="Webinar → Workshop → Induction → CPD"
+    caption="Workshop → Bootcamp → Certification"
   >
     <div class="btn-row">
-      <a class="btn btn-amber" href={wa("webinar")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Ikut webinar gratis</a>
-      <a class="btn" href="#tahap-02">Tentang workshop</a>
+      <a class="btn btn-amber" href={wa("workshop")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Tanya jadwal workshop</a>
+      <a class="btn" href="#tahap-01">Lihat tahapan</a>
     </div>
   </PageHero>
+
+  <!-- ================= FLOW ================= -->
+  <section class="flow-wrap">
+    <ol class="wrap flow" role="list" data-reveal>
+      {academy.map((s, i) => (<>
+        {i > 0 && <li class="flow-arrow" aria-hidden="true"><Icon name="arrow-right" size={20} /></li>}
+        <li><a class="flow-box" href={`#tahap-${s.no}`}><span>{s.no} · {s.dur}</span>{s.title}</a></li>
+      </>))}
+    </ol>
+  </section>
 
   <!-- ================= STAGES ================= -->
   <section class="section sheet fog stages">
     <div class="wrap">
-      {journey.map((s, i) => (
+      {academy.map((s, i) => (
         <article class:list={["stage", { flip: i % 2 === 1 }]} id={`tahap-${s.no}`} data-reveal>
           <div class="stage-art">
             <div class="stage-photo mono">
@@ -38,33 +48,13 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
             <span class="stage-no">{s.no}</span>
           </div>
           <div class="stage-body">
-            <p class="micro"><span class="chip chip-amber">{s.kicker}</span></p>
+            <p class="micro"><span class="chip chip-amber">{s.dur}</span></p>
             <h2 class="h2">{s.title}</h2>
             <p class="lead">{s.short}</p>
             <ul class="check-list">{s.points.map((p) => <li>{p}</li>)}</ul>
-
-            {s.key === "webinar" && (
-              <div class="themes">
-                <p class="micro muted">Contoh tema webinar</p>
-                <ul role="list">{webinarThemes.map((t) => <li class="chip">{t}</li>)}</ul>
-              </div>
-            )}
-
-            {s.key === "workshop" && (
-              <dl class="facts">
-                <div><dt>Durasi</dt><dd>2 hari</dd></div>
-                <div><dt>Format</dt><dd>Active learning</dd></div>
-                <div><dt>Investasi</dt><dd>± Rp1–2 juta</dd></div>
-                <div><dt>Keringanan</dt><dd>Diskon 50% / beasiswa*</dd></div>
-              </dl>
-            )}
-
-            {s.key === "induction" && (
-              <ul class="mini-tools" role="list">
-                {portal.map((t) => <li><Icon name={t.icon} size={18} /> {t.title}</li>)}
-              </ul>
-            )}
-
+            <dl class:list={["facts", `n${s.facts.length}`]}>
+              {s.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
             <a class="btn btn-dark" href={wa(s.cta)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {s.ctaLabel}</a>
             {s.key === "workshop" && <p class="small muted">*Dengan syarat tertentu. Tanyakan ketentuannya saat mendaftar.</p>}
           </div>
@@ -88,9 +78,9 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
           <p class="micro amber">Pilihan A</p>
           <h3 class="h3">HCG Agile Sales Professional</h3>
           <ul class="check-list">
-            <li>Induction Workshop &amp; web portal (AI content, AI lead, CRM)</li>
+            <li>Pembekalan affiliator &amp; web portal (AI content, AI lead, CRM)</li>
             <li>Tunjangan, performance bonus, dan closing bonus</li>
-            <li>Jalur CPD sampai ACHC, accredited by ICAgile</li>
+            <li>Lanjut ke Professional Bootcamp &amp; Coaching Certification</li>
           </ul>
           <a class="link-arrow" href={u("/benefit")}>Lihat skema benefit <Icon name="arrow-right" /></a>
         </div>
@@ -99,34 +89,12 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
           <h3 class="h3">Komunitas Agile Sales Academy</h3>
           <ul class="check-list">
             <li>Tetap terhubung dengan sesama sales profesional</li>
-            <li>Ikut webinar dan kegiatan komunitas berikutnya</li>
+            <li>Ikut kegiatan komunitas dan program berikutnya</li>
             <li>Bisa bergabung sebagai affiliator kapan pun siap</li>
           </ul>
           <a class="link-arrow" href={wa("community")} target="_blank" rel="noopener">Gabung komunitas <Icon name="arrow-up-right" /></a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= CPD ================= -->
-  <section class="section sheet paper cpd">
-    <div class="wrap">
-      <div class="head-row" data-reveal>
-        <div class="stack">
-          <span class="eyebrow">Continuous Professional Development</span>
-          <h2 class="h2">Tumbuh dari sales menjadi <span class="amber">coach.</span></h2>
-        </div>
-        <p class="lead">Affiliator mendapat jalur pengembangan berkelanjutan yang berujung pada sertifikasi agile coaching internasional.</p>
-      </div>
-      <ol class="ladder" role="list">
-        {cpdPath.map((c, i) => (
-          <li data-reveal style={`--d:${i * 0.06}s; --lvl:${i}`}>
-            <span class="lad-no">{c.step}</span>
-            <h3>{c.title}</h3>
-            <p class="small muted">{c.text}</p>
-          </li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -154,6 +122,20 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
 </Base>
 
 <style>
+  /* ---------- Flow strip (Workshop → Bootcamp → Certification) ---------- */
+  .flow-wrap { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .flow { list-style: none; display: grid; gap: 0.75rem; }
+  @media (min-width: 860px) { .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 1rem; } }
+  .flow-box {
+    display: grid; gap: 0.35rem; place-content: center; text-align: center; min-height: 112px; padding: 1.1rem 1.25rem;
+    border-radius: 20px; background: #111; color: #fff; font-weight: 600; font-size: 1.08rem; letter-spacing: -0.015em; line-height: 1.25;
+    box-shadow: 0 24px 40px -28px rgba(0, 0, 0, 0.5); transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+  }
+  .flow-box span { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-orange); }
+  .flow-box:hover { transform: translateY(-3px); background: #1c1c1c; }
+  .flow-arrow { display: grid; place-items: center; justify-self: center; width: 40px; height: 40px; border-radius: 50%; background: var(--st-orange); color: #fff; box-shadow: 0 10px 22px -10px rgba(255, 90, 31, 0.8); }
+  @media (max-width: 859px) { .flow-arrow :global(svg) { transform: rotate(90deg); } }
+
   /* ---------- Stages ---------- */
   .stages .wrap { display: grid; gap: clamp(4rem, 3rem + 4vw, 7rem); }
   .stage { display: grid; gap: 2.5rem; align-items: center; scroll-margin-top: 6rem; }
@@ -174,10 +156,6 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
   .stage-body { display: grid; gap: 1.25rem; justify-items: start; }
   .stage-body .check-list { margin-block: 0.25rem 0.5rem; }
 
-  .themes { display: grid; gap: 0.7rem; }
-  .themes ul { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .themes .chip { text-transform: none; letter-spacing: 0; font-size: 0.8rem; font-weight: 500; background: var(--paper); }
-
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); overflow: hidden; }
   .facts div { padding: 0.9rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
   .facts div:nth-child(2n) { border-right: 0; }
@@ -186,13 +164,10 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
   .facts dd { margin: 0.2rem 0 0; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
   @media (min-width: 620px) {
     .facts { grid-template-columns: repeat(4, 1fr); }
+    .facts.n3 { grid-template-columns: repeat(3, 1fr); }
     .facts div { border-bottom: 0; border-right: 1px solid var(--line) !important; }
     .facts div:last-child { border-right: 0 !important; }
   }
-
-  .mini-tools { display: grid; gap: 0.5rem; }
-  .mini-tools li { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; padding: 0.7rem 1rem; border-radius: 999px; background: var(--ink-950); color: #fff; width: fit-content; }
-  .mini-tools :global(svg) { color: var(--amber); }
 
   /* ---------- Fork ---------- */
   .fork { background: var(--fog); }
@@ -202,20 +177,6 @@ const stagePhoto = [photo["class-room"], photo["workshop-sticky"], photo["grads-
   .fork-card.main { background: #111; color: #fff; }
   .fork-card.main :is(h3, li) { color: #fff; }
   .fork-card.main .link-arrow:hover { color: var(--amber-light); }
-
-  /* ---------- CPD ladder ---------- */
-  .ladder { list-style: none; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 900px) { .ladder { grid-template-columns: repeat(4, 1fr); align-items: end; } }
-  .ladder li {
-    display: grid; gap: 0.6rem; align-content: start; padding: 1.6rem; border-radius: var(--radius);
-    background: #fff; border: 1px solid var(--line);
-  }
-  @media (min-width: 900px) { .ladder li { min-height: calc(13rem + var(--lvl) * 3.25rem); } }
-  .ladder li:last-child { background: var(--ink-950); border-color: var(--ink-950); color: #fff; }
-  .ladder li:last-child .muted { color: #a4a4ac; }
-  .lad-no { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--amber-deep); }
-  .ladder li:last-child .lad-no { color: var(--amber); }
-  .ladder h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 
   /* ---------- FAQ ---------- */
   .faq-grid { display: grid; gap: 3rem; }

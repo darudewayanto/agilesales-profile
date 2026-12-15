@@ -8,17 +8,9 @@ import Img from "../components/Img.astro";
 import Trails from "../components/Trails.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
-import { benefits, portal, products, why, wa } from "../data/site";
+import { academy, benefits, portal, products, why, wa } from "../data/site";
 
-// Sales Academy Program: three stages, workshop → bootcamp → coach certification.
-const academy = [
-  { no: "01", dur: "2 Hari", title: "Agile Sales Workshop", icon: "users", img: photo["workshop-sticky"],
-    text: "Dua hari active learning: praktik langsung pola pikir dan teknik agile sales." },
-  { no: "02", dur: "1 Bulan", title: "Agile Sales Professional Bootcamp", icon: "target", img: photo["class-room"],
-    text: "Satu bulan pembinaan intensif untuk membangun kompetensi sales profesional." },
-  { no: "03", dur: "3 Bulan", title: "Agile Sales Coaching Certification", icon: "award", img: photo["grads-qatar"],
-    text: "Tiga bulan menuju sertifikasi sebagai coach yang membina tim sales." },
-] as const;
+const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
 const benefitCards = [
   { img: photo["class-room"], pos: "40% 50%", k: benefits.allowance.label, v: benefits.allowance.range, s: benefits.allowance.unit },
   { img: photo["grads-hk"], pos: "50% 40%", k: benefits.performance.label, v: benefits.performance.range, s: benefits.performance.unit },
@@ -88,9 +80,9 @@ const benefitCards = [
             <span class="jc-ic"><Icon name={s.icon} size={16} /></span>
             <p class="jc-no">{s.no} · {s.dur}</p>
             <h3>{s.title}</h3>
-            <p class="jc-t">{s.text}</p>
+            <p class="jc-t">{s.short}</p>
             <div class="jc-ph">
-              <Image src={s.img} alt="" widths={[320, 560]} sizes="340px" />
+              <Image src={academyPhotos[i]} alt="" widths={[320, 560]} sizes="340px" />
               <span class="jc-go"><Icon name="arrow-right" size={14} /></span>
             </div>
           </li>
