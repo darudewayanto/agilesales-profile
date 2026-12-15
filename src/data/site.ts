@@ -21,7 +21,7 @@ export const site = {
 const waMessages = {
   general: "Assalamu'alaikum, saya ingin tahu lebih lanjut tentang program Agile Sales Professional (Agile Sales Academy).",
   workshop: "Assalamu'alaikum, saya tertarik ikut Agile Sales Workshop (2 hari). Mohon info jadwal, investasi, dan syarat diskon/beasiswa.",
-  affiliate: "Assalamu'alaikum, saya ingin bergabung sebagai HCG Agile Sales Professional (affiliate sales Hijrah Coach Group). Mohon info langkah selanjutnya.",
+  affiliate: "Assalamu'alaikum, saya ingin bergabung sebagai Associate Agile Sales Academy (Hijrah Coach Group). Mohon info langkah selanjutnya.",
   community: "Assalamu'alaikum, saya ingin bergabung di komunitas Agile Sales Academy.",
   bootcamp: "Assalamu'alaikum, saya tertarik ikut Agile Sales Professional Bootcamp (1 bulan). Mohon info jadwal dan syaratnya.",
   certification: "Assalamu'alaikum, saya tertarik ikut Agile Sales Coaching Certification (3 bulan). Mohon info jadwal dan syaratnya.",
@@ -132,32 +132,13 @@ export const portal = [
 ];
 
 // ---------- Benefits (slides 3–4) ----------
-export const benefits = {
-  allowance: {
-    label: "Tunjangan",
-    range: "Rp0 – Rp250 rb",
-    unit: "per minggu",
-    note: "Tergantung pengalaman, database, dan hasil interview.",
-  },
-  performance: {
-    label: "Performance Bonus",
-    range: "Rp250 rb – Rp1 jt",
-    unit: "per minggu",
-    note: "Saat mencapai target 5–10 sales presentation per minggu.",
-  },
-  closing: {
-    label: "Closing Bonus",
-    range: "1% – 10%",
-    unit: "dari nilai closing",
-    note: "Tiga tier, dengan persentase lebih besar saat periode promo.",
-  },
-  cpd: {
-    label: "Pengembangan Profesional",
-    range: "s.d. Sertifikasi",
-    unit: "Agile Sales Coaching Certification",
-    note: "Professional Bootcamp 1 bulan sampai Agile Sales Coaching Certification 3 bulan.",
-  },
-};
+// Associate package & benefit (Coach's chart, 15 Des 2026). Home cards and the Become Associate page share this.
+export const associatePackage = [
+  { key: "scholarship", label: "Academy Scholarship", value: "Beasiswa", unit: "Bootcamp & Coaching Certification" },
+  { key: "allowance", label: "Weekly Allowance", value: "Up to Rp250 rb", unit: "per pekan · untuk transport, internet, dll" },
+  { key: "performance", label: "Weekly Performance", value: "Up to Rp1 jt", unit: "per pekan · tercapai jumlah prospek" },
+  { key: "closing", label: "Closing Bonus", value: "Up to 10%", unit: "sharing · tercapai closing" },
+] as const;
 
 export const closingTiers = [
   { tier: "Tier 1", base: "1%", promo: "2,5%" },

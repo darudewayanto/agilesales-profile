@@ -7,16 +7,16 @@ import Icon from "../components/Icon.astro";
 import Trails from "../components/Trails.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
-import { academy, why, wa } from "../data/site";
+import { academy, associatePackage, why, wa } from "../data/site";
 
 const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
-// Associate package & benefit (Coach's chart, 15 Des 2026).
-const benefitCards = [
-  { img: photo["grads-qatar"], pos: "50% 45%", k: "Academy Scholarship", v: "Beasiswa", s: "Bootcamp & Coaching Certification" },
-  { img: photo["class-room"], pos: "40% 50%", k: "Weekly Allowance", v: "Up to Rp250 rb", s: "per pekan · untuk transport, internet, dll" },
-  { img: photo["grads-hk"], pos: "50% 40%", k: "Weekly Performance", v: "Up to Rp1 jt", s: "per pekan · tercapai jumlah prospek" },
-  { img: photo["class-hall"], pos: "45% 60%", k: "Closing Bonus", v: "Up to 10%", s: "sharing · tercapai closing" },
+const benefitPhotos = [
+  { img: photo["grads-qatar"], pos: "50% 45%" },
+  { img: photo["class-room"], pos: "40% 50%" },
+  { img: photo["grads-hk"], pos: "50% 40%" },
+  { img: photo["class-hall"], pos: "45% 60%" },
 ];
+const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b.label, v: b.value, s: b.unit }));
 ---
 <Base>
   <!-- ================= HERO ================= -->
