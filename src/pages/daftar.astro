@@ -5,13 +5,14 @@ import Trails from "../components/Trails.astro";
 import { site, wa, type WaTopic } from "../data/site";
 
 const options: { no: string; topic: WaTopic; title: string; text: string; label: string; icon: string; main?: boolean }[] = [
-  { no: "01", topic: "webinar", icon: "mic", title: "Webinar gratis", text: "Langkah pertama. Tanyakan jadwal dan tema webinar Agile Sales Academy berikutnya.", label: "Ikut webinar", main: true },
-  { no: "02", topic: "workshop", icon: "calendar", title: "Agile Sales Workshop", text: "2 hari active learning. Tanyakan jadwal batch, investasi, dan syarat diskon 50% / beasiswa.", label: "Tanya workshop" },
-  { no: "03", topic: "affiliate", icon: "handshake", title: "Jadi affiliator", text: "Sudah ikut workshop dan siap bergabung sebagai HCG Agile Sales Professional?", label: "Gabung affiliator" },
-  { no: "04", topic: "community", icon: "users", title: "Komunitas", text: "Ingin terhubung dengan sesama sales profesional di komunitas Agile Sales Academy.", label: "Gabung komunitas" },
+  { no: "01", topic: "workshop", icon: "calendar", title: "Agile Sales Workshop", text: "2 hari active learning. Tanyakan jadwal batch, investasi, dan syarat diskon 50% / beasiswa.", label: "Tanya workshop", main: true },
+  { no: "02", topic: "bootcamp", icon: "target", title: "Professional Bootcamp", text: "1 bulan pembinaan intensif setelah workshop. Tanyakan jadwal dan syaratnya.", label: "Tanya bootcamp" },
+  { no: "03", topic: "certification", icon: "award", title: "Coaching Certification", text: "3 bulan menuju Agile Sales Coaching Certification. Tanyakan jadwal dan syaratnya.", label: "Tanya sertifikasi" },
+  { no: "04", topic: "affiliate", icon: "handshake", title: "Jadi affiliator", text: "Siap bergabung sebagai HCG Agile Sales Professional?", label: "Gabung affiliator" },
+  { no: "05", topic: "community", icon: "users", title: "Komunitas", text: "Ingin terhubung dengan sesama sales profesional di komunitas Agile Sales Academy.", label: "Gabung komunitas" },
 ];
 ---
-<Base title="Daftar" description="Daftar program Agile Sales Academy: webinar gratis, Agile Sales Workshop 2 hari, bergabung sebagai HCG Agile Sales Professional, atau komunitas. Hubungi kami via WhatsApp.">
+<Base title="Daftar" description="Daftar program Agile Sales Academy: Agile Sales Workshop 2 hari, Professional Bootcamp 1 bulan, Coaching Certification 3 bulan, bergabung sebagai HCG Agile Sales Professional, atau komunitas. Hubungi kami via WhatsApp.">
   <section class="reg">
     <Trails class="reg-trails" id="reg" />
     <div class="wrap">
@@ -52,7 +53,7 @@ const options: { no: string; topic: WaTopic; title: string; text: string; label:
   .reg-head .h1 { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
   .opts { list-style: none; padding: 0; display: grid; gap: 1rem; }
   @media (min-width: 700px) { .opts { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .opts { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1100px) { .opts { grid-template-columns: repeat(6, 1fr); } .opts li { grid-column: span 2; } .opts li:nth-child(n + 4) { grid-column: span 3; } }
   .opt {
     height: 100%; display: grid; gap: 1rem; align-content: start; grid-template-rows: auto auto 1fr auto;
     padding: 1.6rem; border-radius: 22px; background: #fff; border: 1px solid transparent;

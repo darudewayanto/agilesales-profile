@@ -7,7 +7,7 @@ export const site = {
   tagline: "Agile Sales Academy by Hijrah Coach Group",
   url: "https://agilesales.belajaragile.com",
   description:
-    "Agile Sales Academy: program pelatihan dan pembinaan agile sales professional dari Hijrah Coach Group. Webinar gratis, Agile Sales Workshop 2 hari, lalu bergabung sebagai affiliate sales dengan tunjangan, bonus, dan jalur sertifikasi ICAgile.",
+    "Agile Sales Academy: program pelatihan dan pembinaan agile sales professional dari Hijrah Coach Group. Agile Sales Workshop 2 hari, Professional Bootcamp 1 bulan, dan Agile Sales Coaching Certification 3 bulan, plus peluang bergabung sebagai affiliate sales dengan tunjangan dan bonus.",
   email: "salam@hijrahcoach.co.id",
   phoneDisplay: "+62 811 1881 877",
   whatsapp: "628111881877",
@@ -20,7 +20,6 @@ export const site = {
 
 const waMessages = {
   general: "Assalamu'alaikum, saya ingin tahu lebih lanjut tentang program Agile Sales Professional (Agile Sales Academy).",
-  webinar: "Assalamu'alaikum, saya ingin ikut webinar gratis Agile Sales Academy. Mohon info jadwal dan tema berikutnya.",
   workshop: "Assalamu'alaikum, saya tertarik ikut Agile Sales Workshop (2 hari). Mohon info jadwal, investasi, dan syarat diskon/beasiswa.",
   affiliate: "Assalamu'alaikum, saya ingin bergabung sebagai HCG Agile Sales Professional (affiliate sales Hijrah Coach Group). Mohon info langkah selanjutnya.",
   community: "Assalamu'alaikum, saya ingin bergabung di komunitas Agile Sales Academy.",
@@ -49,7 +48,7 @@ export const why = [
   {
     no: "02",
     title: "Membangun agile sales community",
-    text: "Ruang tumbuh bersama untuk para sales profesional: berbagi praktik, saling menguatkan, dan terus belajar lewat webinar, workshop, dan bootcamp.",
+    text: "Ruang tumbuh bersama untuk para sales profesional: berbagi praktik, saling menguatkan, dan terus belajar lewat workshop, bootcamp, dan sertifikasi.",
   },
   {
     no: "03",
@@ -114,77 +113,6 @@ export const academy = [
   },
 ] as const;
 
-// ---------- HOW: the earlier journey (slides 5–6), no longer shown ----------
-export const journey = [
-  {
-    no: "01",
-    key: "webinar",
-    kicker: "Gratis",
-    title: "Webinar Agile Sales",
-    short: "Belajar gratis seputar cara menjadi sales profesional yang kompeten dan sukses.",
-    points: [
-      "Free webinar dengan tema berganti-ganti seputar how to be a competent & successful sales professional",
-      "Terbuka untuk sales pemula maupun berpengalaman",
-      "Di akhir webinar, peserta mendapat undangan ke Agile Sales Workshop 2 hari",
-    ],
-    cta: "webinar" as WaTopic,
-    ctaLabel: "Ikut webinar gratis",
-  },
-  {
-    no: "02",
-    key: "workshop",
-    kicker: "2 hari",
-    title: "The Agile Sales Workshop",
-    short: "Dua hari active learning: praktik langsung, bukan sekadar teori.",
-    points: [
-      "2 hari active learning workshop",
-      "Investasi sekitar Rp1–2 juta, dengan peluang diskon 50% atau beasiswa (syarat tertentu)",
-      "Di akhir workshop, peserta ditawari bergabung sebagai HCG Agile Sales Professional dengan berbagai benefit",
-      "Yang belum ingin menjadi affiliator tetap bisa bergabung di komunitas Agile Sales Academy",
-    ],
-    cta: "workshop" as WaTopic,
-    ctaLabel: "Tanya jadwal workshop",
-  },
-  {
-    no: "03",
-    key: "induction",
-    kicker: "Affiliator",
-    title: "Induction Workshop",
-    short: "Pembekalan resmi bagi yang bergabung sebagai HCG Agile Sales Professional.",
-    points: [
-      "Program lanjutan khusus affiliator / HCG Agile Sales Professional",
-      "Pengenalan produk Hijrah Coach Group dan skema benefit",
-      "Akses web portal untuk mempercepat kerja harian:",
-    ],
-    cta: "affiliate" as WaTopic,
-    ctaLabel: "Gabung jadi affiliator",
-  },
-  {
-    no: "04",
-    key: "cpd",
-    kicker: "Berkelanjutan",
-    title: "Continuous Professional Development",
-    short: "Jalur belajar sampai sertifikasi agile coaching terakreditasi ICAgile.",
-    points: [
-      "Advanced Agile Sales Bootcamp",
-      "Agile Hijrah Coaching Fundamental",
-      "Agile Hijrah Coaching Certification",
-      "Agile Certified Hijrah Coach (ACHC), accredited by ICAgile",
-    ],
-    cta: "affiliate" as WaTopic,
-    ctaLabel: "Tanya jalur CPD",
-  },
-];
-
-export const webinarThemes = [
-  "How to be a competent sales professional",
-  "Membangun pipeline yang sehat",
-  "Presentasi penjualan yang meyakinkan",
-  "Prospecting di era media sosial",
-  "Mindset agile untuk sales",
-  "Closing dengan empati",
-];
-
 // ---------- Portal tools (slide 6) ----------
 export const portal = [
   {
@@ -225,10 +153,10 @@ export const benefits = {
     note: "Tiga tier, dengan persentase lebih besar saat periode promo.",
   },
   cpd: {
-    label: "Continuous Professional Development",
-    range: "s.d. ACHC",
-    unit: "accredited by ICAgile",
-    note: "Bootcamp lanjutan sampai sertifikasi agile coaching internasional.",
+    label: "Pengembangan Profesional",
+    range: "s.d. Sertifikasi",
+    unit: "Agile Sales Coaching Certification",
+    note: "Professional Bootcamp 1 bulan sampai Agile Sales Coaching Certification 3 bulan.",
   },
 };
 
@@ -242,13 +170,6 @@ export const prospectLevels = [
   { name: "Bronze", tone: "bronze" },
   { name: "Silver", tone: "silver" },
   { name: "Gold", tone: "gold" },
-];
-
-export const cpdPath = [
-  { step: "01", title: "Advanced Agile Sales Bootcamp", text: "Pendalaman teknik agile selling untuk affiliator yang sudah aktif." },
-  { step: "02", title: "Agile Hijrah Coaching Fundamental", text: "Dasar-dasar coaching agar percakapan penjualan lebih bermakna." },
-  { step: "03", title: "Agile Hijrah Coaching Certification", text: "Program sertifikasi agile coaching Hijrah Coach." },
-  { step: "04", title: "Agile Certified Hijrah Coach (ACHC)", text: "Kredensial ICP-ACC, accredited by ICAgile (International Consortium for Agile)." },
 ];
 
 // ---------- Products you represent (slide 2) ----------
@@ -308,7 +229,7 @@ export const products = [
 export const faqs = [
   {
     q: "Apakah saya harus berpengalaman di bidang sales?",
-    a: "Tidak harus. Webinar terbuka untuk semua. Besaran tunjangan untuk affiliator ditentukan dari pengalaman, database, dan hasil interview.",
+    a: "Tidak harus. Agile Sales Workshop terbuka untuk semua. Besaran tunjangan untuk affiliator ditentukan dari pengalaman, database, dan hasil interview.",
   },
   {
     q: "Berapa investasi Agile Sales Workshop?",

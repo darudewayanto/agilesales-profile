@@ -6,7 +6,7 @@ Astro statis, Bahasa Indonesia. Konten bersumber dari brief `Agile Sales Profess
 - Semua copy & angka: `src/data/site.ts`
 - Look & feel: "studio" (latar krem `#f3f0eb`, huruf hitam tebal, foto kelas monokrom, aksen oranye `#ff5a1f` + garis cahaya `Trails.astro`); font Hanken Grotesk. Jangan pakai foto pribadi Coach, pakai foto kelas/peserta.
 - Halaman: Beranda, Program, Benefit, Produk HCG, Daftar
-- Konversi: WhatsApp +62 811 1881 877 dengan pesan terisi per topik (webinar, workshop, affiliate, komunitas)
+- Konversi: WhatsApp +62 811 1881 877 dengan pesan terisi per topik (workshop, bootcamp, certification, affiliate, komunitas); alur program: Workshop 2 hari → Professional Bootcamp 1 bulan → Coaching Certification 3 bulan
 
 ## Jalankan
 ```
@@ -22,6 +22,6 @@ npm run build
 ## Checklist sebelum go-live
 - [ ] Konfirmasi angka benefit boleh tampil publik (tunjangan, bonus, tier closing)
 - [ ] Logo vektor Agile Sales Academy (sekarang wordmark teks)
-- [ ] Jadwal & tema webinar nyata (sekarang "contoh tema")
+- [ ] Detail Bootcamp & Coaching Certification dari Coach (poin di halaman Program masih draf)
 - [x] Foto: Coach Daru (kiriman 14 Des 2026) + `Dropbox/Logo & Design/*Certification & Corp`
 - [ ] Domain/subdomain final + Search Console

@@ -2,21 +2,20 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
-import Img from "../components/Img.astro";
 import CtaBand from "../components/CtaBand.astro";
 import { u } from "../lib/url";
-import { brandImg, photo } from "../lib/assets";
-import { benefits, closingTiers, cpdPath, prospectLevels, wa } from "../data/site";
+import { photo } from "../lib/assets";
+import { academy, benefits, closingTiers, prospectLevels, wa } from "../data/site";
 ---
-<Base title="Benefit" description="Benefit HCG Agile Sales Professional: tunjangan hingga Rp250 ribu/minggu, performance bonus Rp250 ribu–Rp1 juta/minggu, closing bonus 1%–10%, dan jalur sertifikasi ACHC (ICAgile).">
+<Base title="Benefit" description="Benefit HCG Agile Sales Professional: tunjangan hingga Rp250 ribu/minggu, performance bonus Rp250 ribu–Rp1 juta/minggu, closing bonus 1%–10%, dan jalur pengembangan sampai Agile Sales Coaching Certification.">
   <PageHero
     eyebrow="What · Benefit affiliator"
     title='Setiap presentasi punya <em class="brush">nilai.</em>'
-    lead="Sebagai HCG Agile Sales Professional, Anda dihargai dari minggu ke minggu: tunjangan, bonus performa, bonus closing, dan pengembangan profesional sampai sertifikasi internasional."
+    lead="Sebagai HCG Agile Sales Professional, Anda dihargai dari minggu ke minggu: tunjangan, bonus performa, bonus closing, dan pengembangan profesional sampai Agile Sales Coaching Certification."
     word="GROW"
     photo={photo["grads-qatar"]}
     photoPos="50% 40%"
-    caption="Tunjangan · Performance · Closing · CPD"
+    caption="Tunjangan · Performance · Closing · Pengembangan"
   >
     <a class="btn btn-amber" href={wa("affiliate")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Gabung jadi affiliator</a>
   </PageHero>
@@ -73,7 +72,7 @@ import { benefits, closingTiers, cpdPath, prospectLevels, wa } from "../data/sit
         <span class="eyebrow">03 · Closing bonus</span>
         <h2 class="h2">Hingga <span class="amber">10%</span> dari setiap closing.</h2>
         <p class="lead">Tiga tier closing bonus. Di periode promo, persentasenya naik dua kali lipat atau lebih.</p>
-        <p class="small muted">Rincian tier untuk setiap produk dijelaskan saat Induction Workshop.</p>
+        <p class="small muted">Rincian tier untuk setiap produk dijelaskan saat pembekalan affiliator.</p>
       </div>
       <div class="tier-cards" data-reveal style="--d:.08s">
         {closingTiers.map((t, i) => (
@@ -90,23 +89,19 @@ import { benefits, closingTiers, cpdPath, prospectLevels, wa } from "../data/sit
     </div>
   </section>
 
-  <!-- ================= CPD ================= -->
+  <!-- ================= DEVELOPMENT (Bootcamp → Coaching Certification) ================= -->
   <section class="section sheet paper">
     <div class="wrap cpd-grid">
       <div class="stack" data-reveal>
-        <span class="eyebrow">04 · Continuous Professional Development</span>
+        <span class="eyebrow">04 · Pengembangan profesional</span>
         <h2 class="h2">Benefit yang tidak habis dibelanjakan.</h2>
-        <p class="lead">Ilmu dan kredensial. Affiliator mendapat jalur belajar berkelanjutan hingga Agile Certified Hijrah Coach (ACHC), accredited by ICAgile.</p>
-        <div class="badges">
-          <Img src={brandImg.achc} alt="ACHC badge" height={110} />
-          <Img src={brandImg.icagile} alt="ICAgile" width={130} />
-        </div>
+        <p class="lead">Ilmu dan kredensial. Dari Agile Sales Workshop, Anda dibina lewat Professional Bootcamp sampai Agile Sales Coaching Certification.</p>
       </div>
       <ol class="path" role="list">
-        {cpdPath.map((c, i) => (
+        {academy.map((c, i) => (
           <li data-reveal style={`--d:${i * 0.06}s`}>
-            <span class="p-no">{c.step}</span>
-            <div><h3>{c.title}</h3><p class="small muted">{c.text}</p></div>
+            <span class="p-no">{c.no}</span>
+            <div><h3>{c.title} <span class="p-dur">· {c.dur}</span></h3><p class="small muted">{c.short}</p></div>
           </li>
         ))}
       </ol>
@@ -115,7 +110,7 @@ import { benefits, closingTiers, cpdPath, prospectLevels, wa } from "../data/sit
 
   <CtaBand
     title='Siap jadi <em class="brush">HCG</em> Agile Sales Professional?'
-    text="Mulai dari webinar gratis atau langsung tanyakan jadwal Agile Sales Workshop berikutnya."
+    text="Mulai dari Agile Sales Workshop 2 hari: tanyakan jadwal batch berikutnya."
     topic="affiliate"
     label="Gabung jadi affiliator"
   >
@@ -176,12 +171,11 @@ import { benefits, closingTiers, cpdPath, prospectLevels, wa } from "../data/sit
   /* ---------- CPD ---------- */
   .cpd-grid { display: grid; gap: 3rem; }
   @media (min-width: 960px) { .cpd-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; } }
-  .badges { display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem !important; }
-  .badges :global(img) { width: auto; }
   .path { list-style: none; padding: 0; display: grid; gap: 0; position: relative; }
   .path li { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 1.25rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
   .path li:first-child { border-top: 1px solid var(--line); }
   .p-no { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); font-weight: 700; }
   .path li:last-child .p-no { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .p-dur { color: var(--st-orange); font-weight: 600; }
   .path h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.2rem; }
 </style>

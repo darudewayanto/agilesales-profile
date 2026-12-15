@@ -36,8 +36,8 @@ const links = nav.filter((n) => n.href !== "/daftar");
     <nav aria-label="Mobile">
       {nav.map((n) => <a href={u(n.href)} class:list={[{ active: isActive(n.href) }]}>{n.label}</a>)}
     </nav>
-    <a class="btn btn-amber" href={wa("webinar")} target="_blank" rel="noopener">
-      <Icon name="whatsapp" /> Ikut webinar gratis
+    <a class="btn btn-amber" href={wa("workshop")} target="_blank" rel="noopener">
+      <Icon name="whatsapp" /> Tanya jadwal workshop
     </a>
   </div>
 </header>
