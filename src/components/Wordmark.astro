@@ -1,17 +1,12 @@
 ---
-// Text wordmark until a vector logo exists: orbit mark (circle + vertical axis, from the poster look)
-// beside "AGILE SALES / PROFESSIONAL".
+// Wordmark: the Hijrah Coach logo mark (recoloured to the site orange) beside "AGILE SALES / ACADEMY".
+import { Image } from "astro:assets";
+import mark from "../assets/brand/mark-orange.png";
 interface Props { tone?: "light" | "dark"; size?: "sm" | "lg" }
 const { tone = "light", size = "sm" } = Astro.props;
 ---
 <span class:list={["wm", `wm-${tone}`, `wm-${size}`]}>
-  <svg class="wm-mark" viewBox="0 0 40 40" aria-hidden="true">
-    <path d="M20 1.5v37" stroke="currentColor" stroke-width="1.4" />
-    <path d="M20 6a14 14 0 0 0 0 28" fill="none" stroke="var(--amber)" stroke-width="2.4" stroke-linecap="round" />
-    <circle cx="20" cy="20" r="9" fill="var(--amber)" />
-    <circle cx="20" cy="3" r="2.2" fill="currentColor" />
-    <circle cx="6" cy="20" r="1.8" fill="currentColor" />
-  </svg>
+  <Image class="wm-mark" src={mark} alt="" widths={[80, 160]} sizes="46px" aria-hidden="true" />
   <span class="wm-text">
     <b>Agile Sales</b>
     <small aria-label="Academy">{"ACADEMY".split("").map((c) => <span aria-hidden="true">{c}</span>)}</small>
@@ -22,7 +17,7 @@ const { tone = "light", size = "sm" } = Astro.props;
   .wm { display: inline-flex; align-items: center; gap: 0.6rem; line-height: 1; }
   .wm-light { color: #fff; }
   .wm-dark { color: var(--ink); }
-  .wm-mark { width: 30px; height: 30px; flex: none; }
+  .wm-mark { width: 40px; height: auto; flex: none; }
   .wm-text { display: grid; gap: 0.28rem; }
   .wm b {
     font-weight: 700; font-size: 0.95rem; letter-spacing: 0.16em; text-transform: uppercase;
@@ -33,7 +28,7 @@ const { tone = "light", size = "sm" } = Astro.props;
     display: flex; justify-content: space-between;
     font-size: 0.6rem; font-weight: 500; text-transform: uppercase; opacity: 0.7;
   }
-  .wm-lg .wm-mark { width: 46px; height: 46px; }
+  .wm-lg .wm-mark { width: 58px; }
   .wm-lg b { font-size: 1.3rem; }
   .wm-lg small { font-size: 0.68rem; }
 </style>

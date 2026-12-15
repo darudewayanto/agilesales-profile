@@ -316,8 +316,6 @@ body.t-studio .site-header .mobile { background: #fff; color: var(--st-ink); bor
 body.t-studio .site-header .mobile nav a { border-color: var(--st-line); }
 body.t-studio .site-header .mobile nav a.active { color: var(--st-orange); }
 body.t-studio .site-header .mobile .btn-amber { --bg: var(--st-orange); --bd: var(--st-orange); --fg: #fff; }
-body.t-studio .wm-mark path:nth-of-type(2) { stroke: var(--st-orange); }
-body.t-studio .wm-mark circle:nth-of-type(1) { fill: var(--st-orange); }
 body.t-studio .fab { background: var(--st-orange); color: #fff; }
 body.t-studio .fab:hover { background: var(--st-orange-2); }
 body.t-studio .footer { background: #111; }
