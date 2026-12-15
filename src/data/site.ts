@@ -34,7 +34,6 @@ export const nav = [
   { href: "/", label: "Beranda" },
   { href: "/program", label: "Sales Academy" },
   { href: "/benefit", label: "Become Associate" },
-  { href: "/produk", label: "Produk HCG" },
   { href: "/daftar", label: "Daftar" },
 ];
 
