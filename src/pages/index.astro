@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro";
 import Trails from "../components/Trails.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
-import { academy, associatePackage, why, wa } from "../data/site";
+import { academy, associatePackage, wa } from "../data/site";
 
 const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
 const benefitPhotos = [
@@ -118,42 +118,6 @@ const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b
     </div>
   </section>
 
-  <!-- ================= PROCESS (WHY) ================= -->
-  <section class="section process">
-    <div class="wrap p-grid">
-      <div class="ring" aria-hidden="true">
-        <svg viewBox="0 0 400 300">
-          <defs>
-            <linearGradient id="rg" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#3a3a3a" /><stop offset=".45" stop-color="#0d0d0d" /><stop offset="1" stop-color="#2a2a2a" />
-            </linearGradient>
-            <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0" /><stop offset=".18" stop-color="#ff5a1f" /><stop offset=".6" stop-color="#ffb15c" /><stop offset="1" stop-color="#ff5a1f" stop-opacity=".2" /></linearGradient>
-            <filter id="g2"><feGaussianBlur stdDeviation="5" /></filter>
-          </defs>
-          <ellipse cx="200" cy="150" rx="140" ry="82" transform="rotate(-18 200 150)" fill="none" stroke="url(#rg)" stroke-width="44" />
-          <ellipse cx="200" cy="150" rx="140" ry="82" transform="rotate(-18 200 150)" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="120 500" />
-          <path d="M20 210 C 120 300, 330 250, 390 120" stroke="url(#og)" stroke-width="28" fill="none" filter="url(#g2)" opacity=".85" />
-          <path d="M20 210 C 120 300, 330 250, 390 120" stroke="url(#og)" stroke-width="7" fill="none" stroke-linecap="round" />
-          <path d="M10 120 C 90 20, 300 30, 380 90" stroke="url(#og)" stroke-width="12" fill="none" filter="url(#g2)" opacity=".7" />
-          <path d="M10 120 C 90 20, 300 30, 380 90" stroke="url(#og)" stroke-width="3" fill="none" stroke-linecap="round" />
-        </svg>
-        <span class="spark s3">✦</span>
-      </div>
-      <div class="p-copy" data-reveal>
-        <p class="kick">Mengapa program ini ada</p>
-        <h2 class="h-sec">Langkah sederhana.<br />Dampak <span class="o">besar.</span></h2>
-      </div>
-      <ol class="p-steps" role="list">
-        {why.map((w, i) => (
-          <li data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="p-no">{w.no}</span>
-            <div><h3>{w.title}</h3><p>{w.text}</p></div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <!-- ================= CTA BAND ================= -->
   <section class="cta-wrap">
     <div class="wrap">
@@ -172,9 +136,9 @@ const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b
 <style>
   /* ---------- shared ---------- */
   /* Home sections sit closer together: one even gap (= 1 × --section) between blocks. */
-  .about, .journey, .benefit, .process { padding-block: calc(var(--section) * 0.5); }
+  .about, .journey, .benefit { padding-block: calc(var(--section) * 0.5); }
   .about { padding-top: var(--section); }
-  .process { padding-bottom: var(--section); }
+  .benefit { padding-bottom: var(--section); }
   .o { color: var(--st-orange); }
   .kick { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); margin-bottom: 1rem; }
   .kick::before { content: ""; width: 28px; height: 2px; background: var(--st-orange); }
@@ -275,21 +239,6 @@ const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b
   .bc-v { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
   .bc-s { font-size: 0.72rem; line-height: 1.45; min-height: 2.9em; color: #d8d3cf; } /* two lines on every card so labels and values line up */
   .bc-go { position: absolute; right: 0.8rem; top: 0.8rem; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); display: grid; place-items: center; }
-
-  /* ---------- process ---------- */
-  .p-grid { display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 1000px) { .p-grid { grid-template-columns: 1fr 1fr 1.1fr; gap: 3rem; } }
-  .ring { position: relative; }
-  .ring svg { width: 100%; max-width: 420px; display: block; overflow: visible; }
-  .s3 { top: 10%; left: 4%; }
-  .p-steps { list-style: none; padding: 0; display: grid; gap: 1.25rem; border-left: 1px solid var(--st-line); padding-left: 1.25rem; }
-  .p-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 0.9rem; align-items: start; }
-  .p-no { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--st-ink); display: grid; place-items: center; font-size: 0.74rem; font-weight: 700; background: var(--st-bg); margin-left: -2.4rem; }
-  .p-steps li { padding-left: 0; }
-  .p-steps h3 { font-size: 0.98rem; font-weight: 700; color: var(--st-ink); letter-spacing: -0.01em; }
-  .p-steps p { font-size: 0.8rem; color: var(--st-soft); line-height: 1.5; margin-top: 0.2rem; }
-  @media (min-width: 1000px) { .p-steps li { grid-template-columns: 1fr; } .p-no { position: absolute; } .p-steps li { position: relative; padding-left: 1.6rem; } .p-no { left: 0; top: -0.3rem; margin-left: -2.4rem; } }
-  @media (max-width: 999px) { .p-steps { margin-left: 1.2rem; } .p-steps li { position: relative; padding-left: 1.6rem; grid-template-columns: 1fr; } .p-no { position: absolute; left: 0; top: -0.3rem; margin-left: -2.4rem; } .ring svg { max-width: 300px; margin-inline: auto; } }
 
   /* ---------- CTA band ---------- */
   .cta-wrap { padding-bottom: var(--section); }
