@@ -6,7 +6,7 @@ interface Props { tone?: "light" | "dark"; size?: "sm" | "lg" }
 const { tone = "light", size = "sm" } = Astro.props;
 ---
 <span class:list={["wm", `wm-${tone}`, `wm-${size}`]}>
-  <Image class="wm-mark" src={mark} alt="" widths={[80, 160]} sizes="46px" aria-hidden="true" />
+  <Image class="wm-mark" src={mark} alt="" widths={[80, 160]} sizes="70px" aria-hidden="true" />
   <span class="wm-text">
     <b>Agile Sales</b>
     <small aria-label="Academy">{"ACADEMY".split("").map((c) => <span aria-hidden="true">{c}</span>)}</small>
@@ -17,7 +17,7 @@ const { tone = "light", size = "sm" } = Astro.props;
   .wm { display: inline-flex; align-items: center; gap: 0.6rem; line-height: 1; }
   .wm-light { color: #fff; }
   .wm-dark { color: var(--ink); }
-  .wm-mark { width: 40px; height: auto; flex: none; }
+  .wm-mark { width: 48px; height: auto; flex: none; }
   .wm-text { display: grid; gap: 0.28rem; }
   .wm b {
     font-weight: 700; font-size: 0.95rem; letter-spacing: 0.16em; text-transform: uppercase;
@@ -28,7 +28,7 @@ const { tone = "light", size = "sm" } = Astro.props;
     display: flex; justify-content: space-between;
     font-size: 0.6rem; font-weight: 500; text-transform: uppercase; opacity: 0.7;
   }
-  .wm-lg .wm-mark { width: 58px; }
+  .wm-lg .wm-mark { width: 70px; }
   .wm-lg b { font-size: 1.3rem; }
   .wm-lg small { font-size: 0.68rem; }
 </style>
