@@ -140,12 +140,6 @@ export const associatePackage = [
   { key: "closing", label: "Closing Bonus", value: "Up to 50%", unit: "sharing · tercapai closing" },
 ] as const;
 
-export const closingTiers = [
-  { tier: "Tier 1", base: "1%", promo: "2,5%" },
-  { tier: "Tier 2", base: "2,5%", promo: "5%" },
-  { tier: "Tier 3", base: "5%", promo: "10%" },
-];
-
 export const prospectLevels = [
   { name: "Bronze", tone: "bronze" },
   { name: "Silver", tone: "silver" },

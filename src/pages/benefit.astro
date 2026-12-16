@@ -6,7 +6,7 @@ import CtaBand from "../components/CtaBand.astro";
 import Img from "../components/Img.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
-import { academy, associatePackage, closingTiers, products, prospectLevels, site, wa } from "../data/site";
+import { academy, associatePackage, products, prospectLevels, site, wa } from "../data/site";
 
 const proof = [
   { value: "100+", label: "Perusahaan" },
@@ -104,20 +104,10 @@ const proof = [
       <div class="stack" data-reveal>
         <span class="eyebrow">04 · Closing Bonus</span>
         <h2 class="h2">Up to <span class="amber">50%</span> sharing dari setiap closing.</h2>
-        <p class="lead">Tiga tier closing bonus. Di periode promo, persentasenya naik dua kali lipat atau lebih.</p>
-        <p class="small muted">Rincian tier untuk setiap produk dijelaskan saat pembekalan associate.</p>
       </div>
-      <div class="tier-cards" data-reveal style="--d:.08s">
-        {closingTiers.map((t, i) => (
-          <div class="tier" style={`--h:${40 + i * 30}%`}>
-            <p class="micro">{t.tier}</p>
-            <div class="tier-bars">
-              <span class="bar base" style={`height:${[10, 25, 50][i]}%`}><em>{t.base}</em></span>
-              <span class="bar promo" style={`height:${[25, 50, 100][i]}%`}><em>{t.promo}</em></span>
-            </div>
-          </div>
-        ))}
-        <p class="legend micro"><span><i class="lg-base"></i> Reguler</span><span><i class="lg-promo"></i> Promo</span></p>
+      <div class="stack" data-reveal style="--d:.08s">
+        <p class="lead">Setiap closing produk Hijrah Coach Group yang Anda bawa memberi Anda sharing hingga 50%.</p>
+        <p class="small muted">Rincian closing bonus untuk setiap produk dijelaskan saat pembekalan associate.</p>
       </div>
     </div>
   </section>
@@ -208,23 +198,8 @@ const proof = [
 
   /* ---------- Closing ---------- */
   .closing { background: var(--fog); }
-  .closing-grid { display: grid; gap: 3rem; align-items: center; }
+  .closing-grid { display: grid; gap: 1.5rem; align-items: end; }
   @media (min-width: 960px) { .closing-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; } }
-  .tier-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 1.5rem; border-radius: 22px; background: #111; box-shadow: 0 40px 70px -34px rgba(255, 90, 31, 0.45); }
-  .tier { display: grid; gap: 1rem; }
-  .tier .micro { color: #a4a4ac; text-align: center; }
-  .tier-bars { padding-top: 2rem; height: clamp(240px, 18vw + 140px, 340px); display: flex; align-items: flex-end; justify-content: center; gap: 8px; border-bottom: 1px solid var(--line-dark-strong); }
-  .bar { position: relative; width: clamp(28px, 4vw, 48px); border-radius: 10px 10px 0 0; }
-  .bar em { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-style: normal; font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
-  .bar.base { background: #3a3a40; }
-  .bar.base em { color: #d6d6db; }
-  .bar.promo { background: linear-gradient(180deg, var(--amber), var(--amber-deep)); }
-  .bar.promo em { color: var(--amber); }
-  .legend { grid-column: 1 / -1; display: flex; gap: 1.5rem; justify-content: center; color: #a4a4ac; }
-  .legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .legend i { width: 12px; height: 12px; border-radius: 3px; }
-  .lg-base { background: #3a3a40; }
-  .lg-promo { background: var(--amber); }
 
   /* ---------- CPD ---------- */
   .cpd-grid { display: grid; gap: 3rem; }
