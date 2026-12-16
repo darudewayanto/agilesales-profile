@@ -28,7 +28,7 @@ const proof = [
   </PageHero>
 
   <!-- ================= SUMMARY ================= -->
-  <section class="section sheet fog">
+  <section class="sheet fog summary">
     <div class="wrap">
       <p class="sum-cap" data-reveal>Associate Package &amp; Benefit</p>
       <div class="sum" data-reveal>
@@ -181,7 +181,8 @@ const proof = [
   .ink { color: var(--ink); font-weight: 600; }
   /* ---------- Summary strip ---------- */
   .sum-cap { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.9rem; }
-  .sum { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 40px -30px rgba(0, 0, 0, 0.35); margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .sum { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 40px -30px rgba(0, 0, 0, 0.35); }
+  .summary { padding-block: clamp(1rem, 0.5rem + 1vw, 1.5rem) calc(var(--section) * 0.6); }
   @media (min-width: 960px) { .sum { grid-template-columns: repeat(4, 1fr); } }
   .sum-item { display: grid; gap: 0.35rem; padding: 1.4rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .sum-item b { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; }
