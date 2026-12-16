@@ -162,6 +162,9 @@ export const products = [
       { name: "MyBrain Certified Practitioner / CHMP (Certified Hijrah Mind Practitioner)", price: "Rp10.000.000", bonus: "25%" },
       { name: "PBHC (Professional Business Hijrah Coach)", price: "Rp17.500.000", bonus: "25%" },
       { name: "CBHF (Certified Business Hijrah Framework)", price: "Rp10.000.000", bonus: "25%" },
+      { name: "Digital Product: Agile & Agile Mindset", price: "Rp25.000 – 150.000", bonus: "50%" },
+      { name: "Digital Product: Agile Coaching Certification", price: "Rp150.000 – 500.000", bonus: "50%" },
+      { name: "Digital Product: Advanced Coaching Certification", price: "Rp150.000 – 500.000", bonus: "50%" },
     ],
   },
   {
@@ -187,6 +190,9 @@ export const products = [
       { name: "Corporate In-House Agile Leadership Development & Alignment", price: "Rp90.000.000 – 150.000.000 / batch", bonus: "10\u201315%" },
       { name: "Corporate In-House Agile Coaching Certification (Full 2–3 Day)", price: "Rp150.000.000 – 250.000.000 / batch", bonus: "10\u201315%" },
       { name: "Corporate In-House Agile Coaching Certification (Half Day)", price: "Rp25.000.000 – 35.000.000 / batch", bonus: "10\u201315%" },
+      { name: "Digital Product: Agile & Agile Mindset", price: "Rp25.000 – 150.000", bonus: "50%" },
+      { name: "Digital Product: Agile Coaching Certification", price: "Rp150.000 – 500.000", bonus: "50%" },
+      { name: "Digital Product: Advanced Coaching Certification", price: "Rp150.000 – 500.000", bonus: "50%" },
     ],
   },
   {
