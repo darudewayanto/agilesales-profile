@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import CtaBand from "../components/CtaBand.astro";
+import AssociateBlock from "../components/AssociateBlock.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
 import { academy, faqs, why, wa } from "../data/site";
@@ -100,40 +101,8 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
     </div>
   </section>
 
-  <!-- ================= FORK ================= -->
-  <section class="section fork">
-    <div class="wrap">
-      <div class="head-row" data-reveal>
-        <div class="stack">
-          <span class="eyebrow">Di akhir workshop</span>
-          <h2 class="h2">Anda yang <span class="amber">memilih.</span></h2>
-        </div>
-        <p class="lead">Tidak ada paksaan. Bergabung sebagai Associate membuka beasiswa, income, dan jalur karier; tetap di komunitas pun Anda terus belajar.</p>
-      </div>
-      <div class="fork-grid">
-        <div class="fork-card main" data-reveal>
-          <p class="micro amber">Pilihan A</p>
-          <h3 class="h3">Associate Agile Sales Academy</h3>
-          <ul class="check-list">
-            <li>Pembekalan Associate &amp; web portal (AI content, AI lead, CRM)</li>
-            <li>Weekly allowance, weekly performance, dan closing bonus</li>
-            <li>Beasiswa Professional Bootcamp &amp; Coaching Certification</li>
-          </ul>
-          <a class="link-arrow" href={u("/benefit")}>Lihat Become Associate <Icon name="arrow-right" /></a>
-        </div>
-        <div class="fork-card" data-reveal style="--d:.08s">
-          <p class="micro amber">Pilihan B</p>
-          <h3 class="h3">Komunitas Agile Sales Academy</h3>
-          <ul class="check-list">
-            <li>Tetap terhubung dengan sesama sales profesional</li>
-            <li>Ikut kegiatan komunitas dan program berikutnya</li>
-            <li>Bisa bergabung sebagai Associate kapan pun siap</li>
-          </ul>
-          <a class="link-arrow" href={wa("community")} target="_blank" rel="noopener">Gabung komunitas <Icon name="arrow-up-right" /></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ================= ASSOCIATE (same block as the home page) ================= -->
+  <AssociateBlock class="even" />
 
   <!-- ================= FAQ ================= -->
   <section class="section fog faq">
@@ -225,13 +194,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   }
 
   /* ---------- Fork ---------- */
-  .fork { background: var(--fog); }
-  .fork-grid { display: grid; gap: 1rem; }
-  @media (min-width: 860px) { .fork-grid { grid-template-columns: 1fr 1fr; } }
-  .fork-card { position: relative; display: grid; gap: 1.1rem; align-content: start; justify-items: start; padding: clamp(1.6rem, 1rem + 2vw, 2.75rem); border-radius: 22px; background: #fff; box-shadow: 0 24px 40px -30px rgba(0, 0, 0, 0.35); }
-  .fork-card.main { background: #111; color: #fff; }
-  .fork-card.main :is(h3, li) { color: #fff; }
-  .fork-card.main .link-arrow:hover { color: var(--amber-light); }
 
   /* ---------- FAQ ---------- */
   .faq-grid { display: grid; gap: 3rem; }

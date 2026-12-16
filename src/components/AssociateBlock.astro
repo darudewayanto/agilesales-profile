@@ -1,0 +1,79 @@
+---
+// "Associate Program" block: heading + button on the left, four Associate Package & Benefit
+// photo cards on the right. Shared by the home page and the Sales Academy page.
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { u } from "../lib/url";
+import { photo } from "../lib/assets";
+import { associatePackage } from "../data/site";
+
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+
+const benefitPhotos = [
+  { img: photo["grads-cert"], pos: "50% 50%" },
+  { img: photo["class-session"], pos: "45% 50%" },
+  { img: photo["workshop-wall"], pos: "45% 40%" },
+  { img: photo["grads-event"], pos: "50% 55%" },
+];
+const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b.label, v: b.value, s: b.unit }));
+---
+  <section class:list={["section", "benefit", cls]}>
+    <div class="wrap b-grid">
+      <div class="b-head" data-reveal>
+        <p class="kick">Associate Program</p>
+        <h2 class="h-sec">Raih kesempatan beasiswa academy plus <span class="o">dapat income.</span></h2>
+        <a class="btn-line" href={u("/benefit")}>Gabung Associate <Icon name="arrow-right" size={16} /></a>
+      </div>
+      <div class="b-side">
+      <p class="b-cap" data-reveal>Associate Package &amp; Benefit</p>
+      <ul class="b-cards" role="list">
+        {benefitCards.map((b, i) => (
+          <li class="bc" data-reveal style={`--d:${i * 0.07}s`}>
+            <Image src={b.img} alt="" widths={[320, 560]} sizes="280px" style={`object-position:${b.pos}`} />
+            <div class="bc-txt">
+              <p class="bc-k">{b.k}</p>
+              <p class="bc-v">{b.v}</p>
+              <p class="bc-s">{b.s}</p>
+            </div>
+            <span class="bc-go"><Icon name="arrow-up-right" size={14} /></span>
+          </li>
+        ))}
+      </ul>
+      </div>
+    </div>
+  </section>
+
+<style>
+  .benefit { padding-block: calc(var(--section) * 0.5); }
+  .benefit.last { padding-bottom: var(--section); }
+  .benefit.even { padding-block: 0; } /* between two full-padding sections: their padding already gives the gap */
+  .o { color: var(--st-orange); }
+  .kick { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); margin-bottom: 1rem; }
+  .kick::before { content: ""; width: 28px; height: 2px; background: var(--st-orange); }
+  .h-sec { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; color: var(--st-ink); }
+  .btn-line {
+    display: inline-flex; align-items: center; gap: 0.6rem; width: fit-content; padding: 0.85rem 1.4rem;
+    border-radius: 999px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; transition: background 0.2s, color 0.2s, transform 0.2s;
+    border: 1px solid var(--st-ink); color: var(--st-ink);
+  }
+  .btn-line:hover { background: var(--st-ink); color: #fff; }
+  /* ---------- benefit ---------- */
+  .b-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 1100px) { .b-grid { grid-template-columns: 0.8fr 2.2fr; align-items: center; } }
+  .b-head { display: grid; gap: 1.5rem; justify-items: start; }
+  .b-head .kick { margin-bottom: -0.5rem; }
+  .b-cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .b-cards { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .b-cards { grid-template-columns: repeat(4, 1fr); } }
+  .bc { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 0.82; color: #fff; isolation: isolate; display: grid; align-items: end; background: #111; }
+  .bc :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) brightness(0.75); }
+  .bc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 50% at 70% 20%, rgba(255, 90, 31, 0.65), transparent 70%), linear-gradient(0deg, rgba(0,0,0,.85) 15%, rgba(0,0,0,0) 65%); }
+  .bc-txt { padding: 1rem 1rem 1.1rem; display: grid; gap: 0.15rem; }
+  .b-side { display: grid; gap: 0.9rem; }
+  .b-cap { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); }
+  .bc-k { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffb48a; }
+  .bc-v { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+  .bc-s { font-size: 0.72rem; line-height: 1.45; min-height: 2.9em; color: #d8d3cf; } /* two lines on every card so labels and values line up */
+  .bc-go { position: absolute; right: 0.8rem; top: 0.8rem; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); display: grid; place-items: center; }
+</style>
