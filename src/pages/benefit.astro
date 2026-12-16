@@ -8,6 +8,13 @@ import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
 import { academy, associatePackage, products, prospectLevels, site, wa } from "../data/site";
 
+const steps = [
+  { icon: "chat", title: "Daftar & interview", text: "Kirim pesan WhatsApp, lalu ikuti interview singkat bersama tim kami.", get: "Besaran allowance Anda ditentukan" },
+  { icon: "layers", title: "Pembekalan Associate", text: "Kenali produk Hijrah Coach Group, cara presentasi, dan web portal (AI content, AI lead, CRM).", get: "Siap presentasi dengan materi yang terbukti" },
+  { icon: "mic", title: "Presentasi setiap pekan", text: "Targetkan 5–10 sales presentation per pekan ke prospek Anda.", get: "Weekly allowance + weekly performance" },
+  { icon: "award", title: "Closing & naik kelas", text: "Bawa prospek sampai closing, sambil lanjut Bootcamp dan Coaching Certification.", get: "Sharing hingga 50% + beasiswa academy" },
+];
+
 const proof = [
   { value: "100+", label: "Perusahaan" },
   { value: "1000+", label: "Sales Leader & Coach" },
@@ -18,13 +25,14 @@ const proof = [
   <PageHero
     eyebrow="Associate Program"
     title='Raih beasiswa academy plus <em class="brush">dapat income.</em>'
-    lead="Sebagai associate, Anda mendapat beasiswa Bootcamp & Coaching Certification, ditambah weekly allowance, weekly performance bonus, dan closing bonus."
+    lead="Tawarkan program Hijrah Coach Group, dibina setiap pekan, dan raih beasiswa sampai Agile Sales Coaching Certification. Ada tunjangan dan bonus setiap pekan, plus sharing hingga 50% dari setiap closing."
     word="GROW"
     photo={photo["grads-qatar"]}
     photoPos="50% 40%"
     caption="Scholarship · Allowance · Performance · Closing"
   >
     <a class="btn btn-amber" href={wa("affiliate")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Gabung Associate</a>
+    <a class="btn" href="#alur">Lihat cara kerjanya</a>
   </PageHero>
 
   <!-- ================= SUMMARY ================= -->
@@ -44,13 +52,81 @@ const proof = [
     </div>
   </section>
 
+  <!-- ================= WHY ASSOCIATE (contrast) ================= -->
+  <section class="section why-assoc">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div class="stack">
+          <span class="eyebrow">Kenapa jadi Associate</span>
+          <h2 class="h2">Bukan sekadar jualan. Anda <span class="amber">dibina, dibiayai, dan dibayar.</span></h2>
+        </div>
+        <p class="lead">Kebanyakan sales belajar sendiri dan baru berpenghasilan setelah closing. Associate Agile Sales Academy dirancang terbalik: Anda dibekali dulu, didukung setiap pekan, lalu tumbuh bersama setiap closing.</p>
+      </div>
+      <div class="vs">
+        <div class="vs-card" data-reveal>
+          <p class="micro muted">Sales pada umumnya</p>
+          <ul class="x-list" role="list">
+            <li>Belajar sendiri, biaya pelatihan sendiri</li>
+            <li>Penghasilan baru ada setelah closing</li>
+            <li>Produk, materi, dan prospek dicari sendiri</li>
+          </ul>
+        </div>
+        <div class="vs-card main" data-reveal style="--d:.08s">
+          <p class="micro amber">Associate Agile Sales Academy</p>
+          <ul class="check-list" role="list">
+            <li>Beasiswa Bootcamp sampai Coaching Certification</li>
+            <li>Tunjangan dan bonus performa setiap pekan, sebelum closing</li>
+            <li>Produk terbukti, pembekalan, dan web portal (AI content, AI lead, CRM)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section sheet paper" id="alur">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div class="stack">
+          <span class="eyebrow">Cara kerjanya</span>
+          <h2 class="h2">Empat langkah, <span class="amber">dari daftar sampai closing.</span></h2>
+        </div>
+        <p class="lead">Alurnya sederhana. Setiap langkah punya dukungan dan imbalannya sendiri.</p>
+      </div>
+      <ol class="steps" role="list">
+        {steps.map((st, i) => (
+          <li data-reveal style={`--d:${i * 0.06}s`}>
+            <span class="st-no">{String(i + 1).padStart(2, "0")}</span>
+            <span class="st-ic"><Icon name={st.icon} size={22} /></span>
+            <h3>{st.title}</h3>
+            <p class="small muted">{st.text}</p>
+            <p class="st-get"><Icon name="check" size={14} /> {st.get}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= BENEFIT DETAILS ================= -->
+  <section class="section ben-head">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div class="stack">
+          <span class="eyebrow">Associate Package &amp; Benefit</span>
+          <h2 class="h2">Empat benefit, <span class="amber">tumbuh bersama Anda.</span></h2>
+        </div>
+        <p class="lead">Ilmu dan sertifikasi untuk masa depan Anda, penghasilan mingguan untuk hari ini, dan bagi hasil untuk setiap closing.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= DEVELOPMENT (Bootcamp → Coaching Certification) ================= -->
   <section class="section sheet paper">
     <div class="wrap cpd-grid">
       <div class="stack" data-reveal>
         <span class="eyebrow">01 · Academy Scholarship</span>
-        <h2 class="h2">Beasiswa <span class="amber">Bootcamp &amp; Coaching Certification.</span></h2>
-        <p class="lead">Benefit yang tidak habis dibelanjakan: ilmu dan kredensial. Associate mendapat beasiswa untuk melanjutkan pembinaan dari Professional Bootcamp sampai Agile Sales Coaching Certification.</p>
+        <h2 class="h2">Naik kelas <span class="amber">tanpa biaya.</span></h2>
+        <p class="lead">Associate mendapat beasiswa untuk dua tahap lanjutan Agile Sales Academy. Ilmu dan sertifikasi yang Anda raih tetap jadi milik Anda, bekal karier jangka panjang.</p>
       </div>
       <ol class="path" role="list">
         {academy.slice(1).map((c, i) => (
@@ -71,9 +147,9 @@ const proof = [
         <article class="blk" data-reveal>
           <span class="blk-ic"><Icon name="wallet" size={26} /></span>
           <p class="micro muted">02 · Weekly Allowance</p>
-          <h2 class="h3">Tunjangan mingguan untuk transport, internet, dll</h2>
+          <h2 class="h3">Tunjangan setiap pekan, bahkan sebelum closing</h2>
           <p class="big">Up to Rp250 rb <span>/ pekan</span></p>
-          <p class="muted">Besaran allowance ditentukan dari tiga hal:</p>
+          <p class="muted">Untuk transport, internet, dan kebutuhan kerja. Besarannya ditentukan dari:</p>
           <ul class="factors" role="list">
             <li><Icon name="leader" size={18} /> Pengalaman</li>
             <li><Icon name="crm" size={18} /> Database</li>
@@ -84,7 +160,7 @@ const proof = [
         <article class="blk" data-reveal style="--d:.08s">
           <span class="blk-ic"><Icon name="trend" size={26} /></span>
           <p class="micro muted">03 · Weekly Performance</p>
-          <h2 class="h3">Bonus saat jumlah prospek tercapai</h2>
+          <h2 class="h3">Bonus saat target presentasi tercapai</h2>
           <p class="big">Up to Rp1 jt <span>/ pekan</span></p>
           <p class="muted">Target: <b class="ink">5–10 sales presentation per pekan.</b></p>
           <div class="meter" aria-label="Target 5 sampai 10 presentasi per minggu">
@@ -106,8 +182,9 @@ const proof = [
         <h2 class="h2">Up to <span class="amber">50%</span> sharing dari setiap closing.</h2>
       </div>
       <div class="stack" data-reveal style="--d:.08s">
-        <p class="lead">Setiap closing produk Hijrah Coach Group yang Anda bawa memberi Anda sharing hingga 50%.</p>
-        <p class="small muted">Rincian closing bonus untuk setiap produk dijelaskan saat pembekalan associate.</p>
+        <p class="lead">Besaran sharing tergantung produk, mulai 10% sampai 50%, dan dibayarkan untuk setiap closing yang Anda bawa.</p>
+        <p class="example"><span class="micro amber">Contoh</span> 1 closing CBHC (Rp17.500.000) × 25% = <b>Rp4.375.000</b> untuk Anda.</p>
+        <a class="link-arrow" href="#produk">Lihat semua produk &amp; bonus <Icon name="arrow-right" /></a>
       </div>
     </div>
   </section>
@@ -117,11 +194,11 @@ const proof = [
     <div class="wrap">
       <div class="head-row" data-reveal>
         <div class="stack">
-          <span class="eyebrow">05 · Produk yang Anda tawarkan</span>
-          <h2 class="h2">Enam produk. Satu <span class="amber">misi.</span></h2>
+          <span class="eyebrow">Yang Anda tawarkan</span>
+          <h2 class="h2">Produk sudah terbukti. <span class="amber">Anda tinggal membuka pintu.</span></h2>
         </div>
         <div class="stack">
-          <p class="lead">Sebagai associate, Anda mewakili ekosistem Hijrah Coach Group: dari sertifikasi coaching internasional, solusi korporat, sampai gerakan untuk kampus dan lembaga.</p>
+          <p class="lead">Anda tidak menjual dari nol. Anda membawa program Hijrah Coach Group untuk individu, perusahaan, kampus, dan lembaga, lengkap dengan harga dan closing bonus di bawah ini.</p>
           <a class="link-arrow" href={site.hijrahUrl} target="_blank" rel="noopener">Tentang Hijrah Coach <Icon name="arrow-up-right" /></a>
         </div>
       </div>
@@ -168,8 +245,8 @@ const proof = [
   </section>
 
   <CtaBand
-    title='Siap bergabung sebagai <em class="brush">Associate?</em>'
-    text="Raih beasiswa academy plus dapat income. Hubungi kami untuk langkah selanjutnya."
+    title='Mulai jadi <em class="brush">Associate</em> pekan ini.'
+    text="Kirim pesan WhatsApp, kami jadwalkan interview Anda. Belajar, berpenghasilan, dan naik kelas dimulai dari satu langkah ini."
     topic="affiliate"
     label="Gabung Associate"
   >
@@ -211,7 +288,31 @@ const proof = [
   .levels .silver { background: #dedfe3; color: #46474d; }
   .levels .gold { background: #f6dc95; color: #6b4b00; }
 
+  /* ---------- Why associate (contrast) ---------- */
+  .vs { display: grid; gap: 1rem; margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  @media (min-width: 860px) { .vs { grid-template-columns: 1fr 1.15fr; } }
+  .vs-card { display: grid; gap: 1.1rem; align-content: start; padding: clamp(1.6rem, 1rem + 2vw, 2.5rem); border-radius: 22px; border: 1px dashed var(--line-strong); }
+  .vs-card.main { border: 0; background: #111; color: #fff; box-shadow: 0 30px 60px -34px rgba(255, 90, 31, 0.55); }
+  .vs-card.main li { color: #fff; }
+  .x-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; color: var(--muted); }
+  .x-list li { position: relative; padding-left: 1.9rem; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, 0.25); }
+  .x-list li::before { content: "×"; position: absolute; left: 0.35rem; top: -0.05em; font-weight: 700; color: var(--muted); text-decoration: none; }
+
+  /* ---------- How it works ---------- */
+  .steps { list-style: none; padding: 0; display: grid; gap: 1rem; margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); counter-reset: none; }
+  @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { position: relative; display: grid; gap: 0.7rem; align-content: start; padding: 1.5rem; border-radius: 20px; background: var(--fog); }
+  .steps h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+  .st-no { position: absolute; top: 1.2rem; right: 1.4rem; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--amber); }
+  .st-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-950); color: var(--amber); }
+  .st-get { display: flex; gap: 0.45rem; align-items: baseline; margin-top: auto; padding-top: 0.8rem; border-top: 1px solid var(--line); font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
+  .st-get :global(svg) { color: var(--amber); flex: none; transform: translateY(2px); }
+  .ben-head { padding-bottom: 0; }
+
   /* ---------- Closing ---------- */
+  .example { padding: 1rem 1.2rem; border-radius: 14px; background: #fff; border-left: 3px solid var(--amber); }
+  .example .micro { display: block; margin-bottom: 0.2rem; }
   .closing { background: var(--fog); }
   .closing-grid { display: grid; gap: 1.5rem; align-items: end; }
   @media (min-width: 960px) { .closing-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; } }
