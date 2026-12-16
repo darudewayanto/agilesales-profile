@@ -137,7 +137,7 @@ export const associatePackage = [
   { key: "scholarship", label: "Academy Scholarship", value: "Beasiswa", unit: "Bootcamp & Coaching Certification" },
   { key: "allowance", label: "Weekly Allowance", value: "Up to Rp250 rb", unit: "per pekan · untuk transport, internet, dll" },
   { key: "performance", label: "Weekly Performance", value: "Up to Rp1 jt", unit: "per pekan · tercapai jumlah prospek" },
-  { key: "closing", label: "Closing Bonus", value: "Up to 10%", unit: "sharing · tercapai closing" },
+  { key: "closing", label: "Closing Bonus", value: "Up to 50%", unit: "sharing · tercapai closing" },
 ] as const;
 
 export const closingTiers = [
