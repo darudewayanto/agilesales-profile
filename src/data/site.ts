@@ -51,8 +51,8 @@ export const why = [
   },
   {
     no: "03",
-    title: "Menemukan talenta Associate",
-    text: "Kami mencari sales profesional yang ingin bergabung sebagai Associate yang memasarkan produk-produk Hijrah Coach Group: sertifikasi, associate coach, HADE, MyBrain Indonesia, COA, dan AHC.",
+    title: "Memberikan impact kepada masyarakat",
+    text: "Tujuan akhir dari program ini adalah memberikan solusi dalam meningkatkan ikhtiar memperbaiki ekonomi keluarga.",
   },
 ];
 
