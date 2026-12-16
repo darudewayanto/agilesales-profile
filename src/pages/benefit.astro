@@ -149,6 +149,18 @@ const proof = [
             <a class="row-link" href={p.href} target="_blank" rel="noopener" aria-label={`Kunjungi ${p.name}`}>
               <Icon name="arrow-up-right" size={20} />
             </a>
+            <table class="row-items">
+              <thead><tr><th>Produk</th><th>Harga</th><th>Closing bonus</th></tr></thead>
+              <tbody>
+                {p.items.map((it) => (
+                  <tr>
+                    <td class="it-name">{it.name}</td>
+                    <td class="it-price" data-label="Harga">{it.price}</td>
+                    <td class="it-bonus" data-label="Closing bonus">{it.bonus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </li>
         ))}
       </ul>
@@ -238,6 +250,14 @@ const proof = [
   .row-link { position: absolute; top: 1rem; right: 1rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); transition: background 0.2s, color 0.2s, border-color 0.2s; }
   .row-link::after { content: ""; position: absolute; inset: -1000px; }
   .row { overflow: hidden; }
+  .row-items { grid-column: 1 / -1; position: relative; z-index: 1; width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  .row-items thead { display: none; }
+  .row-items tr { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .row-items td { padding: 0; }
+  .it-name { grid-column: 1 / -1; font-weight: 600; color: var(--ink); }
+  .it-price { color: var(--muted, #6b6b73); }
+  .it-bonus { font-weight: 700; color: var(--amber); white-space: nowrap; text-align: right; }
+  .it-bonus::before { content: "Bonus "; font-weight: 500; color: var(--muted, #6b6b73); }
   .row:hover .row-link { background: var(--amber); border-color: var(--amber); color: #fff; }
   @media (min-width: 900px) {
     .row { grid-template-columns: 56px 110px 1fr 220px 52px; padding: 1.25rem 1.5rem; gap: 2rem; }
@@ -245,5 +265,13 @@ const proof = [
     .row-meta { grid-column: auto; display: grid; gap: 0.2rem; }
     .row-link { position: relative; top: auto; right: auto; }
     .row-body .muted { max-width: 46ch; }
+    .row-items { grid-column: 3 / -1; }
+    .row-items thead { display: table-header-group; }
+    .row-items thead tr { border-top: 0; padding: 0 0 0.5rem; }
+    .row-items th { text-align: left; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted, #6b6b73); }
+    .row-items th:last-child { text-align: right; }
+    .row-items tr { grid-template-columns: 1fr 260px 120px; gap: 1.5rem; align-items: baseline; }
+    .it-name { grid-column: auto; }
+    .it-bonus::before { content: none; }
   }
 </style>

@@ -156,6 +156,13 @@ export const products = [
     logo: "mark-gold",
     dark: true,
     audience: "Profesional, coach, dan pemimpin",
+    items: [
+      { name: "ACHC (Agile Certified Hijrah Coach)", price: "Rp15.500.000", bonus: "20%" },
+      { name: "CBHC (Certified Business Hijrah Coach)", price: "Rp17.500.000", bonus: "25%" },
+      { name: "MyBrain Certified Practitioner / CHMP (Certified Hijrah Mind Practitioner)", price: "Rp10.000.000", bonus: "25%" },
+      { name: "PBHC (Professional Business Hijrah Coach)", price: "Rp17.500.000", bonus: "25%" },
+      { name: "CBHF (Certified Business Hijrah Framework)", price: "Rp10.000.000", bonus: "25%" },
+    ],
   },
   {
     key: "abc",
@@ -164,6 +171,10 @@ export const products = [
     href: `${site.hijrahUrl}/associate-business-coach`,
     logo: "abcp",
     audience: "Calon business coach",
+    items: [
+      { name: "Associate Business Coach Program (Package & Benefits)", price: "Rp45.000.000", bonus: "20%" },
+      { name: "Hijrah Coach Firm Owner", price: "Rp125.000.000 – 150.000.000", bonus: "20%" },
+    ],
   },
   {
     key: "hade",
@@ -172,6 +183,11 @@ export const products = [
     href: site.hadeUrl,
     logo: "hade-navy",
     audience: "Perusahaan & instansi",
+    items: [
+      { name: "Corporate In-House Agile Leadership Development & Alignment", price: "Rp90.000.000 – 150.000.000 / batch", bonus: "10\u201315%" },
+      { name: "Corporate In-House Agile Coaching Certification (Full 2–3 Day)", price: "Rp150.000.000 – 250.000.000 / batch", bonus: "10\u201315%" },
+      { name: "Corporate In-House Agile Coaching Certification (Half Day)", price: "Rp25.000.000 – 35.000.000 / batch", bonus: "10\u201315%" },
+    ],
   },
   {
     key: "mybrain",
@@ -180,6 +196,12 @@ export const products = [
     href: site.mybrainUrl,
     logo: "mybrain",
     audience: "Individu, HR & organisasi",
+    items: [
+      { name: "MyBrain Individual Profile", price: "Rp400.000 – 1.000.000", bonus: "10%" },
+      { name: "MyBrain 1on1 Interpret", price: "Rp400.000 – 1.000.000", bonus: "10%" },
+      { name: "Corporate In-House MyBrain Leadership Development & Alignment", price: "Rp60.000.000 – 150.000.000 / batch", bonus: "10\u201315%" },
+      { name: "MyBrain Certified Practitioner / CHMP (Certified Hijrah Mind Practitioner)", price: "Rp10.000.000", bonus: "25%" },
+    ],
   },
   {
     key: "coa",
@@ -188,6 +210,9 @@ export const products = [
     href: site.coaUrl,
     logo: "coa-blue",
     audience: "Kampus & mahasiswa",
+    items: [
+      { name: "CSR & Sponsorship Program", price: "Rp25.000.000 – 250.000.000", bonus: "10\u201325%" },
+    ],
   },
   {
     key: "ahc",
@@ -197,6 +222,9 @@ export const products = [
     logo: "ahc",
     dark: true,
     audience: "Pesantren, sekolah & lembaga",
+    items: [
+      { name: "CSR & Sponsorship Program", price: "Rp25.000.000 – 250.000.000", bonus: "10\u201325%" },
+    ],
   },
 ];
 
