@@ -1,0 +1,193 @@
+---
+// Lead Portal: Lidku AI, the working portal for agile sales professionals.
+// Screens are real captures of the Lidku v1.0 prototype (sample data).
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { u } from "../lib/url";
+import { wa } from "../data/site";
+import shotHome from "../assets/lidku/beranda.jpg";
+import shotFind from "../assets/lidku/find.jpg";
+import shotLibrary from "../assets/lidku/library.jpg";
+import shotPipeline from "../assets/lidku/pipeline.jpg";
+import shotReport from "../assets/lidku/laporan.jpg";
+
+const features = [
+  {
+    id: "lead",
+    icon: "target",
+    title: "AI Lead Generator",
+    text: "Tentukan produk yang mau Anda tawarkan dan siapa sasarannya. Lidku mencarikan prospek yang cocok, lengkap dengan kontaknya.",
+    points: [
+      "Cari prospek dari Apollo, Google Maps, web, dan LinkedIn dalam satu pencarian",
+      "Saring per segmen: BUMN/Danantara, perusahaan multinasional, profesional, lembaga, kampus",
+      "Impor data prospek Anda sendiri dari CSV atau Excel",
+      "Level prospek Bronze, Silver, Gold dari 3 pertanyaan kualifikasi",
+    ],
+    shot: shotFind,
+    alt: "Halaman Find di Lidku: pilihan produk, segmen, jabatan, kota, dan sumber data",
+  },
+  {
+    id: "content",
+    icon: "sparkle",
+    title: "AI Content Generator",
+    text: "Tidak perlu membuat konten dari nol. Ambil konten resmi yang sudah jadi, atau buat konten baru dengan bantuan AI.",
+    points: [
+      "Content Studio Library: konten resmi Hijrah Coach, HADE, COA, dan MyBrain",
+      "Buat konten baru dari ide, storyboard, sampai siap posting",
+      "Simpan di My Content, lalu posting atau kirim ke lead",
+    ],
+    shot: shotLibrary,
+    alt: "Content Studio Library di Lidku berisi konten Hijrah Coach, HADE, COA, dan MyBrain",
+  },
+  {
+    id: "pipeline",
+    icon: "crm",
+    title: "Pipeline Management",
+    text: "Setiap lead punya tahap, nilai, dan tindak lanjut. Anda tahu deal mana yang harus dikejar hari ini.",
+    points: [
+      "Tahap jelas: Lead Baru, Dihubungi, Discovery, Proposal, Negosiasi, Closing",
+      "Pengingat follow-up harian dan jadwal nilai ulang lead",
+      "Proyeksi bonus dari setiap deal yang sedang berjalan",
+    ],
+    shot: shotPipeline,
+    alt: "Papan My Sales Pipeline di Lidku dengan kartu lead per tahap",
+  },
+  {
+    id: "report",
+    icon: "trend",
+    title: "AI Analytic & Reporting",
+    text: "AI membaca data pipeline Anda dan memberi tahu apa yang perlu dikerjakan lebih dulu.",
+    points: [
+      "Prioritas harian: deal bernilai besar dan follow-up yang jatuh tempo",
+      "Skor disiplin update dan follow-up",
+      "Performa per brand dan produk, bisa diekspor ke Excel",
+    ],
+    shot: shotReport,
+    alt: "Laporan & Analitik di Lidku dengan evaluasi AI dan prioritas hari ini",
+  },
+];
+
+const promo = [
+  { icon: "check", title: "Free monthly subscription", text: "Akses Lead Portal tanpa biaya langganan bulanan." },
+  { icon: "target", title: "AI credit untuk lead", text: "Kredit gratis untuk menyimpan prospek beserta kontaknya." },
+  { icon: "sparkle", title: "AI credit untuk konten", text: "Kredit gratis untuk membuat konten baru dengan AI." },
+];
+---
+<Base title="Lead Portal" description="Lead Portal Lidku AI untuk Agile Sales Professional: AI Lead Generator, AI Content Generator, Pipeline Management, dan AI Analytic & Reporting. Khusus Associate: gratis langganan bulanan dan kredit AI.">
+  <!-- ================= HERO ================= -->
+  <section class="lp-hero">
+    <div class="wrap">
+      <div class="lp-copy">
+        <span class="eyebrow">Lidku AI · Edisi Hijrah Coach Group</span>
+        <h1 class="h1 lp-title">Lead <em class="brush">Portal.</em></h1>
+        <p class="lead">Portal kerja untuk Agile Sales Professional. Cari prospek, siapkan konten, kelola pipeline sampai closing, dan baca laporannya di satu tempat.</p>
+        <div class="lp-actions">
+          <a class="btn btn-amber" href={wa("portal")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Minta akses Associate</a>
+          <a class="btn" href="#promo">Lihat promo Associate</a>
+        </div>
+        <ul class="lp-jump" role="list">
+          {features.map((f) => <li><a href={`#${f.id}`}><Icon name={f.icon} size={16} /> {f.title}</a></li>)}
+        </ul>
+      </div>
+      <figure class="frame lp-frame">
+        <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Lidku AI</span></div>
+        <Image src={shotHome} alt="Beranda Lidku AI: AI Lead Generator, AI Content Generator, dan ringkasan My Sales Pipeline" widths={[800, 1200, 1440]} sizes="(min-width: 1100px) 1040px, 94vw" loading="eager" />
+      </figure>
+      <p class="note">Tampilan portal versi 1.0 dengan contoh data.</p>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section sheet fog feats">
+    <div class="wrap">
+      {features.map((f, i) => (
+        <article class:list={["feat", { flip: i % 2 === 1 }]} id={f.id} data-reveal>
+          <div class="feat-body">
+            <span class="feat-ic"><Icon name={f.icon} size={20} /></span>
+            <h2 class="h2">{f.title}</h2>
+            <p class="lead">{f.text}</p>
+            <ul class="check-list">{f.points.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <figure class="frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <Image src={f.shot} alt={f.alt} widths={[640, 960, 1440]} sizes="(min-width: 1000px) 640px, 94vw" />
+          </figure>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= PROMO ================= -->
+  <section class="section promo-sec" id="promo">
+    <div class="wrap">
+      <div class="promo" data-reveal>
+        <div class="promo-head">
+          <span class="promo-tag">Promo khusus Associate</span>
+          <h2 class="h2">Gratis langganan bulanan, <span class="o">plus kredit AI.</span></h2>
+          <p>Associate Agile Sales Academy memakai Lead Portal tanpa biaya langganan, ditambah kredit AI untuk lead dan konten.</p>
+        </div>
+        <ul class="promo-list" role="list">
+          {promo.map((p) => (
+            <li>
+              <span class="promo-ic"><Icon name={p.icon} size={18} /></span>
+              <div><h3>{p.title}</h3><p>{p.text}</p></div>
+            </li>
+          ))}
+        </ul>
+        <div class="promo-actions">
+          <a class="btn btn-amber" href={wa("affiliate")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Gabung Associate</a>
+          <a class="btn btn-light" href={u("/benefit")}>Lihat benefit Associate</a>
+        </div>
+        <p class="promo-note">Jumlah kredit dan ketentuannya dijelaskan saat Anda bergabung sebagai Associate.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .o { color: var(--st-orange); }
+
+  /* ---------- hero ---------- */
+  .lp-hero { padding-block: clamp(7.5rem, 6rem + 4vw, 9.5rem) calc(var(--section) * 0.5); }
+  .lp-copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 720px; margin-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .lp-title { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
+  .lp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .lp-jump { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  .lp-jump a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.82rem; font-weight: 600; transition: background 0.2s, color 0.2s; }
+  .lp-jump a:hover { background: var(--ink); color: #fff; }
+  .note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+  /* ---------- browser frame around real screens ---------- */
+  .frame { margin: 0; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line-strong); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.45); }
+  .frame-bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 0.9rem; background: #ecebe6; border-bottom: 1px solid var(--line); }
+  .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9c6bf; }
+  .frame-bar span { margin-left: 0.6rem; font-size: 0.72rem; color: var(--muted); }
+  .frame :global(img) { display: block; width: 100%; height: auto; }
+
+  /* ---------- features ---------- */
+  .feats .wrap { display: grid; gap: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  .feat { display: grid; gap: 2rem; align-items: center; scroll-margin-top: 6rem; }
+  @media (min-width: 1000px) {
+    .feat { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; }
+    .feat.flip .feat-body { order: 2; }
+  }
+  .feat-body { display: grid; gap: 1.1rem; justify-items: start; }
+  .feat-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
+
+  /* ---------- promo ---------- */
+  .promo-sec { padding-block: calc(var(--section) * 0.5) var(--section); }
+  .promo { display: grid; gap: 2rem; padding: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); border-radius: var(--radius-lg); background: #111; color: #fff; }
+  @media (min-width: 960px) { .promo { grid-template-columns: 1fr 1fr; column-gap: 4rem; } .promo-actions, .promo-note { grid-column: 1 / -1; } }
+  .promo-head { display: grid; gap: 1rem; align-content: start; justify-items: start; }
+  .promo-head .h2 { color: #fff; }
+  .promo-head p { color: #bdb7b2; }
+  .promo-tag { padding: 0.4rem 0.85rem; border-radius: 999px; background: var(--st-orange); color: #fff; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .promo-list { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .promo-list li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .promo-ic { width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 90, 31, 0.16); color: var(--st-orange); display: grid; place-items: center; }
+  .promo-list h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+  .promo-list p { font-size: 0.88rem; color: #bdb7b2; margin-top: 0.15rem; }
+  .promo-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .promo-note { font-size: 0.8rem; color: #8f8a85; }
+</style>

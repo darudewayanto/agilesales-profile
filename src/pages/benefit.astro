@@ -10,7 +10,7 @@ import { academy, products, prospectLevels, site, wa } from "../data/site";
 
 const steps = [
   { icon: "chat", title: "Daftar & interview", text: "Kirim pesan WhatsApp, lalu ikuti interview singkat bersama tim kami.", get: "Besaran allowance Anda ditentukan" },
-  { icon: "layers", title: "Pembekalan Associate", text: "Kenali produk Hijrah Coach Group, cara presentasi, dan web portal (AI content, AI lead, CRM).", get: "Siap presentasi dengan materi yang terbukti" },
+  { icon: "layers", title: "Pembekalan Associate", text: "Kenali produk Hijrah Coach Group, cara presentasi, dan Lead Portal Lidku AI (AI lead, AI content, pipeline).", get: "Siap presentasi dengan materi yang terbukti" },
   { icon: "mic", title: "Presentasi setiap pekan", text: "Targetkan 5–10 sales presentation per pekan ke prospek Anda.", get: "Weekly allowance + weekly performance" },
   { icon: "award", title: "Closing & naik kelas", text: "Bawa prospek sampai closing, sambil lanjut Bootcamp dan Coaching Certification.", get: "Sharing hingga 50% + beasiswa academy" },
 ];
@@ -56,7 +56,7 @@ const proof = [
           <ul class="check-list" role="list">
             <li>Beasiswa Bootcamp sampai Coaching Certification</li>
             <li>Tunjangan dan bonus performa setiap pekan, sebelum closing</li>
-            <li>Produk terbukti, pembekalan, dan web portal (AI content, AI lead, CRM)</li>
+            <li>Produk terbukti, pembekalan, dan <a class="inline-link" href={u("/lead-portal")}>Lead Portal Lidku AI</a> gratis</li>
           </ul>
         </div>
       </div>
@@ -233,6 +233,7 @@ const proof = [
 </Base>
 
 <style>
+  .inline-link { text-decoration: underline; text-underline-offset: 3px; }
   .ink { color: var(--ink); font-weight: 600; }
   /* ---------- Summary strip ---------- */
   /* Half padding on each side → about one --section between the content of two sections, as on the home page. */

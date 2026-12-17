@@ -25,6 +25,7 @@ const waMessages = {
   community: "Assalamu'alaikum, saya ingin bergabung di komunitas Agile Sales Academy.",
   bootcamp: "Assalamu'alaikum, saya tertarik ikut Agile Sales Professional Bootcamp (1 bulan). Mohon info jadwal dan syaratnya.",
   certification: "Assalamu'alaikum, saya tertarik ikut Agile Sales Coaching Certification (3 bulan). Mohon info jadwal dan syaratnya.",
+  portal: "Assalamu'alaikum, saya tertarik dengan Lead Portal Lidku AI dan promo gratis langganan serta kredit AI untuk Associate. Mohon info langkah selanjutnya.",
 } as const;
 export type WaTopic = keyof typeof waMessages;
 export const wa = (topic: WaTopic = "general") =>
@@ -34,6 +35,7 @@ export const nav = [
   { href: "/", label: "Beranda" },
   { href: "/program", label: "Sales Academy" },
   { href: "/benefit", label: "Become Associate" },
+  { href: "/lead-portal", label: "Lead Portal" },
   { href: "/daftar", label: "Daftar" },
 ];
 
