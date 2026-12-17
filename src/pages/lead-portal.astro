@@ -149,11 +149,13 @@ const promo = [
   .o { color: var(--st-orange); }
 
   /* ---------- hero ---------- */
-  .lp-hero { padding-block: clamp(7.5rem, 6rem + 4vw, 9.5rem) calc(var(--section) * 0.5); }
-  .lp-copy { display: grid; gap: 1.4rem; justify-items: start; max-width: 720px; margin-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+  .lp-hero { padding-block: clamp(7.5rem, 6rem + 4vw, 9.5rem) calc(var(--section) * 0.75); }
+  .lp-copy { display: grid; gap: 1.4rem; justify-items: start; margin-bottom: clamp(3rem, 2rem + 3vw, 4.5rem); }
+  .lp-copy .lead { max-width: 720px; }
   .lp-title { font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; }
   .lp-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .lp-jump { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  @media (min-width: 900px) { .lp-jump { flex-wrap: nowrap; } .lp-jump a { white-space: nowrap; } }
   .lp-jump a { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 0.82rem; font-weight: 600; transition: background 0.2s, color 0.2s; }
   .lp-jump a:hover { background: var(--ink); color: #fff; }
   .note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
@@ -166,7 +168,7 @@ const promo = [
   .frame :global(img) { display: block; width: 100%; height: auto; }
 
   /* ---------- features ---------- */
-  .feats .wrap { display: grid; gap: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  .feats .wrap { display: grid; gap: var(--section); }
   .feat { display: grid; gap: 2rem; align-items: center; scroll-margin-top: 6rem; }
   @media (min-width: 1000px) {
     .feat { grid-template-columns: 0.85fr 1.15fr; gap: 4rem; }
@@ -176,7 +178,7 @@ const promo = [
   .feat-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
 
   /* ---------- promo ---------- */
-  .promo-sec { padding-block: calc(var(--section) * 0.5) var(--section); }
+  .promo-sec { padding-block: calc(var(--section) * 0.75) var(--section); }
   .promo { display: grid; gap: 2rem; padding: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); border-radius: var(--radius-lg); background: #111; color: #fff; }
   @media (min-width: 960px) { .promo { grid-template-columns: 1fr 1fr; column-gap: 4rem; } .promo-actions, .promo-note { grid-column: 1 / -1; } }
   .promo-head { display: grid; gap: 1rem; align-content: start; justify-items: start; }
