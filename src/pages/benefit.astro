@@ -6,7 +6,7 @@ import CtaBand from "../components/CtaBand.astro";
 import Img from "../components/Img.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
-import { academy, associatePackage, products, prospectLevels, site, wa } from "../data/site";
+import { academy, products, prospectLevels, site, wa } from "../data/site";
 
 const steps = [
   { icon: "chat", title: "Daftar & interview", text: "Kirim pesan WhatsApp, lalu ikuti interview singkat bersama tim kami.", get: "Besaran allowance Anda ditentukan" },
@@ -26,38 +26,18 @@ const proof = [
     eyebrow="Associate Program"
     title='Raih beasiswa academy plus <em class="brush">dapat income.</em>'
     lead="Tawarkan program Hijrah Coach Group, dibina setiap pekan, dan raih beasiswa sampai Agile Sales Coaching Certification. Ada tunjangan dan bonus setiap pekan, plus sharing hingga 50% dari setiap closing."
-    word="GROW"
     photo={photo["class-coaching"]}
     photoPos="70% 40%"
-    caption="Scholarship · Allowance · Performance · Closing"
   >
     <a class="btn btn-amber" href={wa("affiliate")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Gabung Associate</a>
     <a class="btn" href="#alur">Lihat cara kerjanya</a>
   </PageHero>
-
-  <!-- ================= SUMMARY ================= -->
-  <section class="sheet fog summary">
-    <div class="wrap">
-      <p class="sum-cap" data-reveal>Associate Package &amp; Benefit</p>
-      <div class="sum" data-reveal>
-        {associatePackage.map((b, i) => (
-          <div class="sum-item">
-            <span class="micro muted">0{i + 1} · {b.label}</span>
-            <b>{b.value}</b>
-            <span class="small muted">{b.unit}</span>
-          </div>
-        ))}
-      </div>
-
-    </div>
-  </section>
 
   <!-- ================= WHY ASSOCIATE (contrast) ================= -->
   <section class="section why-assoc">
     <div class="wrap">
       <div class="head-row" data-reveal>
         <div class="stack">
-          <span class="eyebrow">Kenapa jadi Associate</span>
           <h2 class="h2">Bukan sekadar jualan. Anda <span class="amber">dibina, dibiayai, dan dapat income.</span></h2>
         </div>
         <p class="lead">Kebanyakan sales belajar sendiri dan baru berpenghasilan setelah closing. Associate Agile Sales Academy dirancang terbalik: Anda dibekali dulu, didukung setiap pekan, lalu tumbuh bersama setiap closing.</p>
@@ -88,7 +68,6 @@ const proof = [
     <div class="wrap">
       <div class="head-row" data-reveal>
         <div class="stack">
-          <span class="eyebrow">Cara kerjanya</span>
           <h2 class="h2">Empat langkah, <span class="amber">dari daftar sampai closing.</span></h2>
         </div>
         <p class="lead">Alurnya sederhana. Setiap langkah punya dukungan dan imbalannya sendiri.</p>
@@ -124,7 +103,7 @@ const proof = [
   <section class="section sheet paper">
     <div class="wrap cpd-grid">
       <div class="stack" data-reveal>
-        <span class="eyebrow">01 · Academy Scholarship</span>
+        <span class="eyebrow">Academy Scholarship</span>
         <h2 class="h2">Naik kelas <span class="amber">tanpa biaya.</span></h2>
         <p class="lead">Associate mendapat beasiswa untuk dua tahap lanjutan Agile Sales Academy. Ilmu dan sertifikasi yang Anda raih tetap jadi milik Anda, bekal karier jangka panjang.</p>
       </div>
@@ -146,7 +125,7 @@ const proof = [
       <div class="pair">
         <article class="blk" data-reveal>
           <span class="blk-ic"><Icon name="wallet" size={26} /></span>
-          <p class="micro muted">02 · Weekly Allowance</p>
+          <p class="micro muted">Weekly Allowance</p>
           <h2 class="h3">Tunjangan setiap pekan, bahkan sebelum closing</h2>
           <p class="big">Up to Rp250 rb <span>/ pekan</span></p>
           <p class="muted">Untuk transport, internet, dan kebutuhan kerja. Besarannya ditentukan dari:</p>
@@ -159,11 +138,11 @@ const proof = [
 
         <article class="blk" data-reveal style="--d:.08s">
           <span class="blk-ic"><Icon name="trend" size={26} /></span>
-          <p class="micro muted">03 · Weekly Performance</p>
+          <p class="micro muted">Weekly Performance</p>
           <h2 class="h3">Bonus saat target presentasi tercapai</h2>
           <p class="big">Up to Rp1 jt <span>/ pekan</span></p>
           <p class="muted">Target: <b class="ink">5–10 sales presentation per pekan.</b></p>
-          <div class="meter" aria-label="Target 5 sampai 10 presentasi per minggu">
+          <div class="meter" aria-label="Target 5 sampai 10 presentasi per pekan">
             {Array.from({ length: 10 }, (_, i) => <span class:list={[{ on: i < 5, stretch: i >= 5 }]}>{i + 1}</span>)}
           </div>
           <p class="micro muted meter-cap"><span>Target minimum: 5</span><span>Target penuh: 10</span></p>
@@ -178,7 +157,7 @@ const proof = [
   <section class="section closing">
     <div class="wrap closing-grid">
       <div class="stack" data-reveal>
-        <span class="eyebrow">04 · Closing Bonus</span>
+        <span class="eyebrow">Closing Bonus</span>
         <h2 class="h2">Up to <span class="amber">50%</span> sharing dari setiap closing.</h2>
       </div>
       <div class="stack" data-reveal style="--d:.08s">
@@ -194,7 +173,6 @@ const proof = [
     <div class="wrap">
       <div class="head-row" data-reveal>
         <div class="stack">
-          <span class="eyebrow">Yang Anda tawarkan</span>
           <h2 class="h2">Produk sudah terbukti. <span class="amber">Anda tinggal membuka pintu.</span></h2>
         </div>
         <div class="stack">
@@ -257,15 +235,8 @@ const proof = [
 <style>
   .ink { color: var(--ink); font-weight: 600; }
   /* ---------- Summary strip ---------- */
-  .sum-cap { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 0.9rem; }
-  .sum { display: grid; grid-template-columns: 1fr 1fr; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 40px -30px rgba(0, 0, 0, 0.35); }
-  .summary { padding-block: clamp(1rem, 0.5rem + 1vw, 1.5rem) calc(var(--section) * 0.5); }
   /* Half padding on each side → about one --section between the content of two sections, as on the home page. */
   .section { padding-block: calc(var(--section) * 0.5); }
-  @media (min-width: 960px) { .sum { grid-template-columns: repeat(4, 1fr); } }
-  .sum-item { display: grid; gap: 0.35rem; padding: 1.4rem 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .sum-item b { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; }
-  @media (min-width: 960px) { .sum-item { border-bottom: 0; } .sum-item:last-child { border-right: 0; } }
 
   .pair { display: grid; gap: 1rem; }
   @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }

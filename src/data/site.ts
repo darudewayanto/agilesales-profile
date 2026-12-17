@@ -248,8 +248,8 @@ export const faqs = [
     a: "Tidak. Di akhir workshop Anda ditawari bergabung sebagai Associate. Jika belum berkenan, Anda tetap bisa bergabung di komunitas Agile Sales Academy.",
   },
   {
-    q: "Bagaimana cara mendapatkan performance bonus?",
-    a: "Performance bonus Rp250 ribu – Rp1 juta per minggu diberikan saat Anda mencapai target 5–10 sales presentation per minggu. Prospek dikategorikan Bronze, Silver, dan Gold.",
+    q: "Bagaimana cara mendapatkan weekly performance?",
+    a: "Weekly performance hingga Rp1 juta per pekan diberikan saat Anda mencapai target 5–10 sales presentation per pekan. Prospek dikategorikan Bronze, Silver, dan Gold. Di luar itu, Associate juga mendapat weekly allowance hingga Rp250 ribu per pekan.",
   },
   {
     q: "Produk apa saja yang akan saya tawarkan?",

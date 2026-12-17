@@ -22,17 +22,13 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
         <p class="h-lead">Join, and become an Agile Sales Professional. Pembinaan kompetensi agile sales, raih income, dan ikuti program pengembangan sampai sertifikasi internasional.</p>
         <div class="h-actions">
           <a class="btn-o" href={wa("workshop")} target="_blank" rel="noopener">Tanya jadwal workshop <Icon name="arrow-right" size={16} /></a>
-          <a class="play" href={u("/program")}><span class="play-ic"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span> Lihat alur</a>
+          <a class="play" href={u("/program")}><span class="play-ic"><Icon name="arrow-right" size={16} /></span> Lihat alur</a>
         </div>
       </div>
 
       <div class="h-art" aria-hidden="true">
-        <svg class="arc" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" fill="none" stroke="rgba(17,17,17,.12)" /></svg>
-        <div class="ph ph-blur"><Image src={photo["grads-hk"]} alt="" widths={[700, 1100]} sizes="(min-width: 1000px) 640px, 100vw" loading="eager" /></div>
         <div class="ph ph-main"><Image src={photo["grads-hk"]} alt="" widths={[700, 1100, 1400]} sizes="(min-width: 1000px) 640px, 100vw" loading="eager" fetchpriority="high" /></div>
         <Trails class="h-trails" id="home" />
-        <span class="spark s1">✦</span><span class="spark s2">✦</span>
-        <div class="pager"><b>01</b><span>04</span><i></i></div>
       </div>
     </div>
   </section>
@@ -42,7 +38,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
     <div class="wrap about-grid">
       <div class="sun-card" data-reveal>
         <span class="tag"><span class="dot"></span> Tentang program</span>
-        <span class="sun" aria-hidden="true"></span>
         <Image src={photo["class-hall"]} alt="Suasana kelas Hijrah Coach Group dengan banyak peserta" widths={[600, 1000]} sizes="(min-width: 960px) 520px, 100vw" style="object-position:42% 60%" />
       </div>
       <div class="about-copy" data-reveal style="--d:.08s">
@@ -55,7 +50,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
           <div><dt>1000+</dt><dd>Sales Leader &amp; Coach</dd></div>
         </dl>
       </div>
-      <span class="aster" aria-hidden="true">✳</span>
     </div>
   </section>
 
@@ -96,7 +90,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
           <h2>Mari tumbuh bersama <span class="o">Agile Sales Academy.</span></h2>
           <p>Mulai dari Agile Sales Workshop 2 hari, lalu lanjutkan langkah Anda berikutnya.</p>
         </div>
-        <span class="flare" aria-hidden="true"></span>
         <a class="btn-o" href={wa("workshop")} target="_blank" rel="noopener">Tanya jadwal workshop <Icon name="arrow-right" size={16} /></a>
       </div>
     </div>
@@ -123,7 +116,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .btn-o:hover { background: #ff6f36; transform: translateY(-1px); }
   .btn-line { border: 1px solid var(--st-ink); color: var(--st-ink); }
   .btn-line:hover { background: var(--st-ink); color: #fff; }
-  .spark { position: absolute; color: var(--st-ink); font-size: 14px; line-height: 1; }
 
   /* ---------- hero ---------- */
   .hero { position: relative; overflow: hidden; padding: 7rem 0 3rem; }
@@ -139,25 +131,15 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .play:hover .play-ic { background: var(--st-ink); color: #fff; }
 
   .h-art { position: relative; aspect-ratio: 1.05; width: 100%; }
-  .arc { position: absolute; inset: -4% -6% auto auto; width: 105%; }
   .ph { position: absolute; inset: 6% 0 4% 6%; border-radius: 50%; overflow: hidden; }
   .ph :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.15); }
-  .ph-main { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); }
-  .ph-blur { inset: 4% -4% 2% 14%; filter: blur(14px); opacity: 0.55; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); mask-image: radial-gradient(closest-side, #000 40%, transparent 100%); }
   .h-art :global(.h-trails) { position: absolute; inset: 24% -8% 0 -12%; width: 120%; height: 92%; }
-  .s1 { top: 4%; left: 58%; } .s2 { top: 40%; right: -2%; font-size: 10px; }
-  .pager { position: absolute; right: -0.5rem; top: 32%; display: grid; justify-items: center; gap: 0.2rem; font-size: 0.72rem; color: var(--st-soft); }
-  .pager b { color: var(--st-ink); font-weight: 700; }
-  .pager i { width: 1px; height: 70px; background: var(--st-ink); margin-top: 0.4rem; position: relative; }
-  .pager i::after { content: ""; position: absolute; bottom: -2px; left: -3px; border: 3.5px solid transparent; border-top: 6px solid var(--st-ink); }
-  @media (max-width: 999px) { .pager { display: none; } }
 
   /* ---------- about ---------- */
   .about-grid { position: relative; display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 960px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 4rem; } }
-  .sun-card { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 1.45; background: linear-gradient(135deg, #d9d6d1, #9d9893); isolation: isolate; }
-  .sun-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; z-index: 1; }
-  .sun { position: absolute; z-index: 0; width: 58%; aspect-ratio: 1; right: 12%; top: 8%; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ff8a3d, #ff5a1f 60%, #e2430c); }
+  .sun-card { position: relative; overflow: hidden; border-radius: 22px; aspect-ratio: 1.45; background: #d9d6d1; }
+  .sun-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); z-index: 1; }
   .sun-card::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, rgba(0,0,0,.25), transparent 40%); }
   .tag { position: absolute; z-index: 3; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: #111; color: #fff; font-size: 0.74rem; font-weight: 600; }
   .about-copy .h-sec { margin-bottom: 1.25rem; }
@@ -167,8 +149,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .stats div + div { padding-left: 1rem; border-left: 1px solid var(--st-line); }
   .stats dt { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.04em; color: var(--st-ink); }
   .stats dd { font-size: 0.74rem; color: var(--st-soft); }
-  .aster { position: absolute; right: 0; top: -1rem; font-size: 2.6rem; color: var(--st-orange); line-height: 1; }
-  @media (max-width: 959px) { .aster { display: none; } }
 
   /* ---------- journey ---------- */
   .j-grid { display: grid; gap: 2.5rem; }
@@ -187,7 +167,7 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .jc-t { font-size: 0.8rem; color: var(--st-soft); line-height: 1.45; }
   .jc-ph { position: relative; margin: auto -1.1rem 0; height: 170px; }
   .jc-ph :global(img) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); }
-  .jc-ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 35%), linear-gradient(120deg, transparent 50%, rgba(255, 90, 31, 0.55)); }
+  .jc-ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 35%); }
   .jc-go { position: absolute; z-index: 2; right: 0.9rem; top: -0.2rem; width: 30px; height: 30px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; }
 
 
@@ -197,8 +177,5 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   @media (min-width: 900px) { .band { grid-template-columns: 1fr auto; } }
   .band h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
   .band p { font-size: 0.88rem; color: #bdb7b2; margin-top: 0.35rem; }
-  .flare { position: absolute; left: 62%; top: 50%; width: 260px; height: 2px; transform: translate(-50%, -50%); background: linear-gradient(90deg, transparent, var(--st-orange-2), transparent); pointer-events: none; }
-  .flare::before { content: ""; position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 138, 61, 0.9), rgba(255, 90, 31, 0.25) 40%, transparent 70%); }
   .band .btn-o { position: relative; }
-  @media (max-width: 899px) { .flare { display: none; } }
 </style>

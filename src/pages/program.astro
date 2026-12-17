@@ -16,10 +16,8 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
     eyebrow="Agile Sales Academy Program"
     title='Tiga tahap menjadi <em class="brush">agile</em> sales professional.'
     lead="Pembinaan intensif dari Agile Sales Workshop 2 hari, Agile Sales Professional Bootcamp 1 bulan, sampai Agile Sales Coaching Certification 3 bulan."
-    word="PLAN"
     photo={photo["class-hall"]}
     photoPos="45% 60%"
-    caption="Workshop → Bootcamp → Certification"
   >
     <div class="btn-row">
       <a class="btn btn-amber" href={wa("workshop")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Tanya jadwal workshop</a>
@@ -41,24 +39,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   <!-- ================= WHY (moved from home) ================= -->
   <section class="section why-sec">
     <div class="wrap p-grid">
-      <div class="ring" aria-hidden="true">
-        <svg viewBox="0 0 400 300">
-          <defs>
-            <linearGradient id="rg" x1="0" x2="1" y1="0" y2="1">
-              <stop offset="0" stop-color="#3a3a3a" /><stop offset=".45" stop-color="#0d0d0d" /><stop offset="1" stop-color="#2a2a2a" />
-            </linearGradient>
-            <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0" /><stop offset=".18" stop-color="#ff5a1f" /><stop offset=".6" stop-color="#ffb15c" /><stop offset="1" stop-color="#ff5a1f" stop-opacity=".2" /></linearGradient>
-            <filter id="g2"><feGaussianBlur stdDeviation="5" /></filter>
-          </defs>
-          <ellipse cx="200" cy="150" rx="140" ry="82" transform="rotate(-18 200 150)" fill="none" stroke="url(#rg)" stroke-width="44" />
-          <ellipse cx="200" cy="150" rx="140" ry="82" transform="rotate(-18 200 150)" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="120 500" />
-          <path d="M20 210 C 120 300, 330 250, 390 120" stroke="url(#og)" stroke-width="28" fill="none" filter="url(#g2)" opacity=".85" />
-          <path d="M20 210 C 120 300, 330 250, 390 120" stroke="url(#og)" stroke-width="7" fill="none" stroke-linecap="round" />
-          <path d="M10 120 C 90 20, 300 30, 380 90" stroke="url(#og)" stroke-width="12" fill="none" filter="url(#g2)" opacity=".7" />
-          <path d="M10 120 C 90 20, 300 30, 380 90" stroke="url(#og)" stroke-width="3" fill="none" stroke-linecap="round" />
-        </svg>
-        <span class="spark s3">✦</span>
-      </div>
       <div class="p-copy" data-reveal>
         <span class="eyebrow">Why Agile Sales Academy</span>
         <h2 class="h2">Perjalanan dimulai,<br />untuk dampak <span class="amber">besar.</span></h2>
@@ -66,7 +46,7 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
       <ol class="p-steps" role="list">
         {why.map((w, i) => (
           <li data-reveal style={`--d:${i * 0.07}s`}>
-            <span class="p-no">{w.no}</span>
+            <span class="p-no" aria-hidden="true"></span>
             <div><h3>{w.title}</h3><p>{w.text}</p></div>
           </li>
         ))}
@@ -83,7 +63,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
             <div class="stage-photo mono">
               <Image src={stagePhoto[i]} alt="" widths={[420, 640, 900]} sizes="(min-width: 960px) 520px, 92vw" />
             </div>
-            <span class="stage-no">{s.no}</span>
           </div>
           <div class="stage-body">
             <p class="micro"><span class="chip chip-amber">{s.dur}</span></p>
@@ -108,7 +87,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   <section class="section fog faq">
     <div class="wrap faq-grid">
       <div class="stack" data-reveal>
-        <span class="eyebrow">FAQ</span>
         <h2 class="h2">Pertanyaan yang sering muncul.</h2>
         <p class="muted">Belum terjawab? Tanyakan langsung lewat WhatsApp.</p>
         <a class="btn btn-dark" href={wa("general")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Tanya tim kami</a>
@@ -130,24 +108,20 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
 <style>
   /* ---------- Why (moved from home) ---------- */
   .p-grid { display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 1000px) { .p-grid { grid-template-columns: 1fr 1fr 1.1fr; gap: 3rem; } }
-  .ring { position: relative; }
-  .ring svg { width: 100%; max-width: 420px; display: block; overflow: visible; }
-  .s3 { top: 10%; left: 4%; }
+  @media (min-width: 1000px) { .p-grid { grid-template-columns: 0.9fr 1.1fr; gap: 5rem; } }
   .p-steps { list-style: none; padding: 0; display: grid; gap: 1.25rem; border-left: 1px solid var(--st-line); padding-left: 1.25rem; }
   .p-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 0.9rem; align-items: start; }
-  .p-no { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--st-ink); display: grid; place-items: center; font-size: 0.74rem; font-weight: 700; background: var(--st-bg); margin-left: -2.4rem; }
+  .p-no { width: 11px; height: 11px; border-radius: 50%; background: var(--st-orange); box-shadow: 0 0 0 4px var(--st-bg); }
   .p-steps li { padding-left: 0; }
   .p-steps h3 { font-size: 0.98rem; font-weight: 700; color: var(--st-ink); letter-spacing: -0.01em; }
   .p-steps p { font-size: 0.8rem; color: var(--st-soft); line-height: 1.5; margin-top: 0.2rem; }
-  @media (min-width: 1000px) { .p-steps li { grid-template-columns: 1fr; } .p-no { position: absolute; } .p-steps li { position: relative; padding-left: 1.6rem; } .p-no { left: 0; top: -0.3rem; margin-left: -2.4rem; } }
-  @media (max-width: 999px) { .p-steps { margin-left: 1.2rem; } .p-steps li { position: relative; padding-left: 1.6rem; grid-template-columns: 1fr; } .p-no { position: absolute; left: 0; top: -0.3rem; margin-left: -2.4rem; } .ring svg { max-width: 300px; margin-inline: auto; } }
+  @media (min-width: 1000px) { .p-steps li { grid-template-columns: 1fr; } .p-no { position: absolute; } .p-steps li { position: relative; padding-left: 1.6rem; } .p-no { left: 0; top: 0.35rem; margin-left: -1.6rem; } }
+  @media (max-width: 999px) { .p-steps { margin-left: 1.2rem; } .p-steps li { position: relative; padding-left: 1.6rem; grid-template-columns: 1fr; } .p-no { position: absolute; left: 0; top: 0.35rem; margin-left: -1.6rem; } }
 
   .why-sec { padding-block: calc(var(--section) * 0.4) calc(var(--section) * 0.5); }
   .stages { padding-top: calc(var(--section) * 0.5); }
   .faq { padding-bottom: calc(var(--section) * 0.5); }
   .p-copy { display: grid; gap: 1.2rem; }
-  .spark { position: absolute; color: var(--st-ink); font-size: 14px; line-height: 1; }
   /* ---------- Flow strip (Workshop → Bootcamp → Certification) ---------- */
   .flow-wrap { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
   .flow { list-style: none; display: grid; gap: 0.75rem; }
@@ -171,14 +145,7 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   }
   .stage-art { position: relative; }
   .stage-photo { position: relative; aspect-ratio: 4 / 3.4; border-radius: 22px; overflow: hidden; background: var(--ink-800); box-shadow: 0 30px 50px -34px rgba(0, 0, 0, 0.45); }
-  .stage-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 50%, rgba(255, 90, 31, 0.5)); }
   .stage-photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-  .stage-no {
-    position: absolute; right: -0.1em; bottom: -0.32em; font-size: clamp(5rem, 3.5rem + 6vw, 9.5rem);
-    font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: var(--amber);
-    text-shadow: 0 10px 30px rgba(255, 90, 31, 0.25);
-  }
-  .flip .stage-no { right: auto; left: -0.05em; }
   .stage-body { display: grid; gap: 1.25rem; justify-items: start; }
   .stage-body .check-list { margin-block: 0.25rem 0.5rem; }
 
@@ -194,8 +161,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
     .facts div { border-bottom: 0; border-right: 1px solid var(--line) !important; }
     .facts div:last-child { border-right: 0 !important; }
   }
-
-  /* ---------- Fork ---------- */
 
   /* ---------- FAQ ---------- */
   .faq-grid { display: grid; gap: 3rem; }

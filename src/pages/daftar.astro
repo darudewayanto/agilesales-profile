@@ -26,7 +26,7 @@ const options: { no: string; topic: WaTopic; title: string; text: string; label:
         {options.map((o) => (
           <li>
             <a class:list={["opt", { main: o.main }]} href={wa(o.topic)} target="_blank" rel="noopener">
-              <span class="opt-top"><span class="micro">{o.no}</span><Icon name={o.icon} size={24} /></span>
+              <span class="opt-top"><Icon name={o.icon} size={24} /></span>
               <h2 class="h3">{o.title}</h2>
               <p class="small">{o.text}</p>
               <span class="opt-cta"><Icon name="whatsapp" size={18} /> {o.label} <Icon name="arrow-up-right" size={16} /></span>

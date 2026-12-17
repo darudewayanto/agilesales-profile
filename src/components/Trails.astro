@@ -1,10 +1,9 @@
 ---
-// Orange light trails (studio look): glowing swooshes drawn over a monochrome photo.
+// Thin orange trails (studio look) drawn over a monochrome photo.
 // Strokes draw in once on load; static under prefers-reduced-motion.
 interface Props { id?: string; class?: string }
 const { id = "tr", class: cls } = Astro.props;
 const g = `${id}-g`;
-const f = `${id}-f`;
 ---
 <svg class:list={["trails", cls]} viewBox="0 0 700 600" preserveAspectRatio="none" aria-hidden="true">
   <defs>
@@ -14,16 +13,9 @@ const f = `${id}-f`;
       <stop offset=".6" stop-color="#ffb15c" />
       <stop offset="1" stop-color="#ff5a1f" stop-opacity=".3" />
     </linearGradient>
-    <filter id={f} x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="10" /></filter>
   </defs>
-  <g filter={`url(#${f})`} opacity=".9">
-    <path d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke={`url(#${g})`} stroke-width="46" fill="none" />
-    <path d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke={`url(#${g})`} stroke-width="20" fill="none" />
-  </g>
-  <path class="tr" d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke={`url(#${g})`} stroke-width="12" fill="none" />
-  <path class="tr d2" d="M40 470 C 220 360, 380 560, 560 380 S 740 220, 720 200" stroke={`url(#${g})`} stroke-width="5" fill="none" />
-  <path class="tr d3" d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke={`url(#${g})`} stroke-width="6" fill="none" />
-  <path class="tr d4" d="M-10 330 C 140 260, 300 420, 470 290" stroke={`url(#${g})`} stroke-width="2.5" fill="none" />
+  <path class="tr" d="M-20 420 C 160 300, 320 520, 520 330 S 760 150, 720 120" stroke={`url(#${g})`} stroke-width="5" fill="none" />
+  <path class="tr d3" d="M100 250 C 260 140, 420 300, 600 180 S 720 90, 720 60" stroke={`url(#${g})`} stroke-width="2" fill="none" />
 </svg>
 
 <style>
