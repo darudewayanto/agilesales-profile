@@ -1,0 +1,63 @@
+---
+// Lead Portal (Lidku AI) teaser: copy + four feature tags on the left, the real portal screen
+// (Associate view) on the right. Home shows the general pitch; Become Associate shows it as
+// an Associate benefit.
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { u } from "../lib/url";
+import portalShot from "../assets/lidku/beranda.jpg";
+
+interface Props { variant?: "home" | "associate"; id?: string }
+const { variant = "home", id } = Astro.props;
+const associate = variant === "associate";
+---
+<section class="section portal" id={id}>
+  <div class="wrap portal-grid">
+    <div class="portal-copy" data-reveal>
+      <p class="kick">Lead Portal</p>
+      {associate ? (
+        <h2 class="h-sec">Gratis pakai Lead Portal, <span class="o">portal kerja AI Anda.</span></h2>
+      ) : (
+        <h2 class="h-sec">Lidku AI, portal kerja untuk <span class="o">agile sales professional.</span></h2>
+      )}
+      {associate ? (
+        <p class="soft">Sebagai Associate, Anda memakai Lidku AI tanpa biaya langganan bulanan, plus kredit AI untuk lead dan konten. Cari prospek, siapkan konten, kelola pipeline sampai closing, dan baca laporannya di satu tempat.</p>
+      ) : (
+        <p class="soft">Cari prospek, siapkan konten, kelola pipeline sampai closing, dan baca laporannya di satu tempat. Gratis langganan bulanan dan kredit AI untuk Associate.</p>
+      )}
+      <ul class="portal-tags" role="list">
+        <li>AI Lead Generator</li><li>AI Content Generator</li><li>Pipeline Management</li><li>AI Analytic &amp; Reporting</li>
+      </ul>
+      <a class="btn-line" href={u("/lead-portal")}>Lihat Lead Portal <Icon name="arrow-right" size={16} /></a>
+    </div>
+    <a class="portal-shot" href={u("/lead-portal")} data-reveal style="--d:.08s" aria-label="Buka halaman Lead Portal">
+      <span class="portal-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+      <Image src={portalShot} alt="Beranda Lidku AI dari sisi Associate" widths={[560, 900]} sizes="(min-width: 1000px) 560px, 94vw" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .o { color: var(--st-orange); }
+  .kick { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); }
+  .kick::before { content: ""; width: 28px; height: 2px; background: var(--st-orange); }
+  .h-sec { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; color: var(--st-ink); }
+  .soft { color: var(--st-soft); }
+  .btn-line {
+    display: inline-flex; align-items: center; gap: 0.6rem; width: fit-content; padding: 0.85rem 1.4rem;
+    border-radius: 999px; font-size: 0.88rem; font-weight: 600; white-space: nowrap; transition: background 0.2s, color 0.2s;
+    border: 1px solid var(--st-ink); color: var(--st-ink);
+  }
+  .btn-line:hover { background: var(--st-ink); color: #fff; }
+  .portal { scroll-margin-top: 6rem; }
+  .portal-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 1000px) { .portal-grid { grid-template-columns: 1fr minmax(0, 560px); gap: 4rem; } }
+  .portal-copy { display: grid; gap: 1.25rem; justify-items: start; }
+  .portal-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .portal-tags li { padding: 0.4rem 0.8rem; border: 1px solid var(--st-line); border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--st-ink); }
+  .portal-shot { display: block; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--st-line); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.45); transition: transform 0.25s; }
+  .portal-shot:hover { transform: translateY(-3px); }
+  .portal-bar { display: flex; gap: 6px; padding: 0.55rem 0.85rem; background: #ecebe6; border-bottom: 1px solid var(--st-line); }
+  .portal-bar i { width: 8px; height: 8px; border-radius: 50%; background: #c9c6bf; }
+  .portal-shot :global(img) { display: block; width: 100%; height: auto; }
+</style>

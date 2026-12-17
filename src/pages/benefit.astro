@@ -4,6 +4,8 @@ import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Img from "../components/Img.astro";
+import AssociateBlock from "../components/AssociateBlock.astro";
+import LeadPortalBlock from "../components/LeadPortalBlock.astro";
 import { u } from "../lib/url";
 import { brandImg, photo } from "../lib/assets";
 import { academy, products, prospectLevels, site, wa } from "../data/site";
@@ -21,7 +23,7 @@ const proof = [
   { value: "ICF · ICAgile · MyBrain", label: "Akreditasi internasional" },
 ];
 ---
-<Base title="Become Associate" description="Associate Program Agile Sales Academy: beasiswa Bootcamp & Coaching Certification, weekly allowance hingga Rp250 ribu/pekan, weekly performance hingga Rp1 juta/pekan, dan closing bonus hingga 50%.">
+<Base title="Become Associate" description="Associate Program Agile Sales Academy: beasiswa Bootcamp & Coaching Certification, weekly allowance hingga Rp250 ribu/pekan, weekly performance hingga Rp1 juta/pekan, closing bonus hingga 50%, dan Lead Portal Lidku AI gratis.">
   <PageHero
     eyebrow="Associate Program"
     title='Raih beasiswa academy plus <em class="brush">dapat income.</em>'
@@ -32,6 +34,9 @@ const proof = [
     <a class="btn btn-amber" href={wa("affiliate")} target="_blank" rel="noopener"><Icon name="whatsapp" /> Gabung Associate</a>
     <a class="btn" href="#alur">Lihat cara kerjanya</a>
   </PageHero>
+
+  <!-- ================= SUMMARY: five benefit cards (incl. Lead Portal) ================= -->
+  <AssociateBlock compact />
 
   <!-- ================= WHY ASSOCIATE (contrast) ================= -->
   <section class="section why-assoc">
@@ -92,15 +97,15 @@ const proof = [
       <div class="head-row" data-reveal>
         <div class="stack">
           <span class="eyebrow">Associate Package &amp; Benefit</span>
-          <h2 class="h2">Empat benefit, <span class="amber">tumbuh bersama Anda.</span></h2>
+          <h2 class="h2">Lima benefit, <span class="amber">tumbuh bersama Anda.</span></h2>
         </div>
-        <p class="lead">Ilmu dan sertifikasi untuk masa depan Anda, penghasilan mingguan untuk hari ini, dan bagi hasil untuk setiap closing.</p>
+        <p class="lead">Ilmu dan sertifikasi untuk masa depan Anda, penghasilan mingguan untuk hari ini, bagi hasil untuk setiap closing, dan Lead Portal gratis untuk bekerja.</p>
       </div>
     </div>
   </section>
 
   <!-- ================= DEVELOPMENT (Bootcamp → Coaching Certification) ================= -->
-  <section class="section sheet paper">
+  <section class="section sheet paper" id="beasiswa">
     <div class="wrap cpd-grid">
       <div class="stack" data-reveal>
         <span class="eyebrow">Academy Scholarship</span>
@@ -119,7 +124,7 @@ const proof = [
   </section>
 
   <!-- ================= WEEKLY INCOME ================= -->
-  <section class="section sheet fog">
+  <section class="section sheet fog" id="mingguan">
     <div class="wrap">
       <!-- Allowance + performance -->
       <div class="pair">
@@ -154,7 +159,7 @@ const proof = [
   </section>
 
   <!-- ================= CLOSING ================= -->
-  <section class="section closing">
+  <section class="section closing" id="closing">
     <div class="wrap closing-grid">
       <div class="stack" data-reveal>
         <span class="eyebrow">Closing Bonus</span>
@@ -167,6 +172,9 @@ const proof = [
       </div>
     </div>
   </section>
+
+  <!-- ================= LEAD PORTAL (fifth benefit) ================= -->
+  <LeadPortalBlock variant="associate" id="lead-portal" />
 
   <!-- ================= PRODUCTS (moved from the former Produk HCG page) ================= -->
   <section class="section sheet fog products" id="produk">
@@ -233,6 +241,7 @@ const proof = [
 </Base>
 
 <style>
+  section[id] { scroll-margin-top: 5rem; }
   .inline-link { text-decoration: underline; text-underline-offset: 3px; }
   .ink { color: var(--ink); font-weight: 600; }
   /* ---------- Summary strip ---------- */

@@ -1,42 +1,55 @@
 ---
-// "Associate Program" block: heading + button on the left, four Associate Package & Benefit
-// photo cards on the right. Shared by the home page and the Sales Academy page.
+// "Associate Program" block: heading row, then the five Associate Package & Benefit cards
+// (each links to its detail). Shared by the home, Sales Academy and Become Associate pages;
+// `compact` drops the heading row (Become Associate already says it in its hero).
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
+import portalShot from "../assets/lidku/beranda.jpg";
 import { associatePackage } from "../data/site";
 
-interface Props { class?: string }
-const { class: cls } = Astro.props;
+interface Props { class?: string; compact?: boolean }
+const { class: cls, compact = false } = Astro.props;
 
 const benefitPhotos = [
   { img: photo["grads-cert"], pos: "50% 50%" },
   { img: photo["class-session"], pos: "45% 50%" },
   { img: photo["workshop-wall"], pos: "45% 40%" },
   { img: photo["grads-event"], pos: "50% 55%" },
+  { img: portalShot, pos: "30% 30%" },
 ];
-const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b.label, v: b.value, s: b.unit }));
+const benefitLinks: Record<string, string> = {
+  scholarship: "/benefit#beasiswa", allowance: "/benefit#mingguan", performance: "/benefit#mingguan",
+  closing: "/benefit#closing", portal: "/lead-portal",
+};
+const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b.label, v: b.value, s: b.unit, href: u(benefitLinks[b.key]) }));
 ---
   <section class:list={["section", "benefit", cls]}>
     <div class="wrap b-grid">
-      <div class="b-head" data-reveal>
-        <p class="kick">Associate Program</p>
-        <h2 class="h-sec">Raih kesempatan beasiswa academy plus <span class="o">dapat income.</span></h2>
-        <a class="btn-line" href={u("/benefit")}>Gabung Associate <Icon name="arrow-right" size={16} /></a>
-      </div>
+      {!compact && (
+        <div class="b-head" data-reveal>
+          <div>
+            <p class="kick">Associate Program</p>
+            <h2 class="h-sec">Raih kesempatan beasiswa academy plus <span class="o">dapat income.</span></h2>
+          </div>
+          <a class="btn-line" href={u("/benefit")}>Gabung Associate <Icon name="arrow-right" size={16} /></a>
+        </div>
+      )}
       <div class="b-side">
       <p class="b-cap" data-reveal>Associate Package &amp; Benefit</p>
       <ul class="b-cards" role="list">
         {benefitCards.map((b, i) => (
-          <li class="bc" data-reveal style={`--d:${i * 0.07}s`}>
-            <Image src={b.img} alt="" widths={[320, 560]} sizes="280px" style={`object-position:${b.pos}`} />
+          <li data-reveal style={`--d:${i * 0.06}s`}>
+            <a class="bc" href={b.href}>
+            <Image src={b.img} alt="" widths={[320, 560]} sizes="260px" style={`object-position:${b.pos}`} />
             <div class="bc-txt">
               <p class="bc-k">{b.k}</p>
               <p class="bc-v">{b.v}</p>
               <p class="bc-s">{b.s}</p>
             </div>
             <span class="bc-go"><Icon name="arrow-up-right" size={14} /></span>
+            </a>
           </li>
         ))}
       </ul>
@@ -56,13 +69,17 @@ const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b
   }
   .btn-line:hover { background: var(--st-ink); color: #fff; }
   /* ---------- benefit ---------- */
-  .b-grid { display: grid; gap: 2.5rem; }
-  @media (min-width: 1100px) { .b-grid { grid-template-columns: 0.8fr 2.2fr; align-items: center; } }
+  .b-grid { display: grid; gap: 2.25rem; }
   .b-head { display: grid; gap: 1.5rem; justify-items: start; }
-  .b-head .kick { margin-bottom: -0.5rem; }
-  .b-cards { list-style: none; padding: 0; display: grid; gap: 1rem; }
-  @media (min-width: 640px) { .b-cards { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1100px) { .b-cards { grid-template-columns: repeat(4, 1fr); } }
+  .b-head .h-sec { max-width: 720px; }
+  @media (min-width: 900px) { .b-head { grid-template-columns: 1fr auto; align-items: end; } }
+  .b-cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  /* two columns on phones: the fifth card (Lead Portal) runs full width instead of sitting alone */
+  @media (max-width: 759px) { .b-cards li:last-child { grid-column: 1 / -1; } .b-cards li:last-child .bc { aspect-ratio: 1.7; } }
+  @media (min-width: 760px) { .b-cards { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .b-cards { grid-template-columns: repeat(5, 1fr); } }
+  .bc { transition: transform 0.25s; height: 100%; }
+  .bc:hover { transform: translateY(-3px); }
   .bc { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 0.82; color: #fff; isolation: isolate; display: grid; align-items: end; background: #111; }
   .bc :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) brightness(0.75); }
   .bc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 50% at 70% 20%, rgba(255, 90, 31, 0.65), transparent 70%), linear-gradient(0deg, rgba(0,0,0,.85) 15%, rgba(0,0,0,0) 65%); }

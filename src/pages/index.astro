@@ -6,9 +6,9 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Trails from "../components/Trails.astro";
 import AssociateBlock from "../components/AssociateBlock.astro";
+import LeadPortalBlock from "../components/LeadPortalBlock.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
-import portalShot from "../assets/lidku/beranda.jpg";
 import { academy, wa } from "../data/site";
 
 const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["grads-qatar"]];
@@ -84,23 +84,7 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   <AssociateBlock />
 
   <!-- ================= LEAD PORTAL ================= -->
-  <section class="portal">
-    <div class="wrap portal-grid">
-      <div class="portal-copy" data-reveal>
-        <p class="kick">Lead Portal</p>
-        <h2 class="h-sec">Lidku AI, portal kerja untuk <span class="o">agile sales professional.</span></h2>
-        <p class="soft">Cari prospek, siapkan konten, kelola pipeline sampai closing, dan baca laporannya di satu tempat. Gratis langganan bulanan dan kredit AI untuk Associate.</p>
-        <ul class="portal-tags" role="list">
-          <li>AI Lead Generator</li><li>AI Content Generator</li><li>Pipeline Management</li><li>AI Analytic &amp; Reporting</li>
-        </ul>
-        <a class="btn-line" href={u("/lead-portal")}>Lihat Lead Portal <Icon name="arrow-right" size={16} /></a>
-      </div>
-      <a class="portal-shot" href={u("/lead-portal")} data-reveal style="--d:.08s" aria-label="Buka halaman Lead Portal">
-        <span class="portal-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-        <Image src={portalShot} alt="Beranda Lidku AI dari sisi Associate" widths={[560, 900]} sizes="(min-width: 1000px) 560px, 94vw" />
-      </a>
-    </div>
-  </section>
+  <LeadPortalBlock />
 
   <!-- ================= CTA BAND ================= -->
   <section class="cta-wrap">
@@ -119,7 +103,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
 <style>
   /* ---------- shared ---------- */
   /* Home sections sit closer together: one even gap (= 1 × --section) between blocks. */
-  .portal { padding-block: calc(var(--gap) / 2); }
   .o { color: var(--st-orange); }
   .kick { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); margin-bottom: 1rem; }
   .kick::before { content: ""; width: 28px; height: 2px; background: var(--st-orange); }
@@ -189,19 +172,6 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .jc-ph::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 35%); }
   .jc-go { position: absolute; z-index: 2; right: 0.9rem; top: -0.2rem; width: 30px; height: 30px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; }
 
-
-  /* ---------- lead portal ---------- */
-  .portal-grid { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 1000px) { .portal-grid { grid-template-columns: 1fr minmax(0, 560px); gap: 4rem; } }
-  .portal-copy { display: grid; gap: 1.25rem; justify-items: start; }
-  .portal-copy .kick { margin-bottom: -0.25rem; }
-  .portal-tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .portal-tags li { padding: 0.4rem 0.8rem; border: 1px solid var(--st-line); border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--st-ink); }
-  .portal-shot { display: block; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--st-line); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.45); transition: transform 0.25s; }
-  .portal-shot:hover { transform: translateY(-3px); }
-  .portal-bar { display: flex; gap: 6px; padding: 0.55rem 0.85rem; background: #ecebe6; border-bottom: 1px solid var(--st-line); }
-  .portal-bar i { width: 8px; height: 8px; border-radius: 50%; background: #c9c6bf; }
-  .portal-shot :global(img) { display: block; width: 100%; height: auto; }
 
   /* ---------- CTA band ---------- */
   .cta-wrap { padding-block: calc(var(--gap) / 2) var(--gap); }
