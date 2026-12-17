@@ -45,6 +45,8 @@
   --wrap: 1240px;
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.5rem);
   --section: clamp(4.5rem, 3rem + 6vw, 9rem);
+  /* One even gap between page sections (Lead Portal standard, ~60px at 1440). */
+  --gap: clamp(2.5rem, 1.5rem + 2.5vw, 3.75rem);
   --radius-lg: clamp(22px, 1rem + 1.5vw, 40px);
   --radius: 18px;
   --radius-sm: 12px;
@@ -93,7 +95,10 @@ p { text-wrap: pretty; }
 /* ---------- Layout helpers ---------- */
 .wrap { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; }
 .wrap-narrow { width: min(100% - var(--gutter) * 2, 880px); margin-inline: auto; }
-.section { padding-block: var(--section); }
+.section { padding-block: calc(var(--gap) / 2); }
+/* A sheet slides up over the block above by its corner radius: that block keeps the radius as
+   extra bottom padding so its content stays clear, and the visible gap stays one --gap. */
+main > :has(+ .sheet) { padding-bottom: calc(var(--gap) / 2 + var(--radius-lg)) !important; }
 .section-tight { padding-block: calc(var(--section) * 0.6); }
 
 .dark { background: var(--ink-950); color: #e6e6e8; }

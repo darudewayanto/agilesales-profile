@@ -149,7 +149,7 @@ const promo = [
   .o { color: var(--st-orange); }
 
   /* ---------- hero ---------- */
-  .lp-hero { padding-block: clamp(7.5rem, 6rem + 4vw, 9.5rem) calc(var(--section) * 0.35); }
+  .lp-hero { padding-block: clamp(7.5rem, 6rem + 4vw, 9.5rem) calc(var(--gap) / 2); }
   .lp-copy { display: grid; gap: 1.4rem; justify-items: start; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem); }
   .lp-frame { max-width: 880px; margin-inline: auto; }
   .lp-copy .lead { max-width: 720px; }
@@ -169,8 +169,7 @@ const promo = [
   .frame :global(img) { display: block; width: 100%; height: auto; }
 
   /* ---------- features ---------- */
-  .feats { padding-block: calc(var(--section) * 0.35); }
-  .feats .wrap { display: grid; gap: calc(var(--section) * 0.45); }
+  .feats .wrap { display: grid; gap: var(--gap); }
   .feat { display: grid; gap: 2rem; align-items: center; scroll-margin-top: 6rem; }
   @media (min-width: 1000px) {
     .feat { grid-template-columns: 1fr minmax(0, 560px); gap: 4rem; }
@@ -181,7 +180,7 @@ const promo = [
   .feat-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
 
   /* ---------- promo ---------- */
-  .promo-sec { padding-block: calc(var(--section) * 0.1) calc(var(--section) * 0.45); }
+  .promo-sec { padding-block: calc(var(--gap) / 2) var(--gap); }
   .promo { display: grid; gap: 2rem; padding: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); border-radius: var(--radius-lg); background: #111; color: #fff; }
   @media (min-width: 960px) { .promo { grid-template-columns: 1fr 1fr; column-gap: 4rem; } .promo-actions, .promo-note { grid-column: 1 / -1; } }
   .promo-head { display: grid; gap: 1rem; align-content: start; justify-items: start; }

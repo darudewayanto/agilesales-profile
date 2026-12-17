@@ -119,9 +119,7 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
 <style>
   /* ---------- shared ---------- */
   /* Home sections sit closer together: one even gap (= 1 × --section) between blocks. */
-  .about, .journey { padding-block: calc(var(--section) * 0.5); }
-  .about { padding-top: var(--section); }
-  .portal { padding-block: calc(var(--section) * 0.5) var(--section); }
+  .portal { padding-block: calc(var(--gap) / 2); }
   .o { color: var(--st-orange); }
   .kick { display: flex; align-items: center; gap: 0.6rem; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); margin-bottom: 1rem; }
   .kick::before { content: ""; width: 28px; height: 2px; background: var(--st-orange); }
@@ -139,7 +137,7 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .btn-line:hover { background: var(--st-ink); color: #fff; }
 
   /* ---------- hero ---------- */
-  .hero { position: relative; overflow: hidden; padding: 7rem 0 3rem; }
+  .hero { position: relative; overflow: hidden; padding: 7rem 0 calc(var(--gap) / 2); }
   .hero-grid { display: grid; gap: 2rem; align-items: center; }
   @media (min-width: 1000px) { .hero-grid { grid-template-columns: 0.9fr 1.1fr; min-height: 620px; } }
   .h-copy { position: relative; z-index: 2; }
@@ -206,7 +204,7 @@ const academyPhotos = [photo["workshop-sticky"], photo["class-room"], photo["gra
   .portal-shot :global(img) { display: block; width: 100%; height: auto; }
 
   /* ---------- CTA band ---------- */
-  .cta-wrap { padding-bottom: var(--section); }
+  .cta-wrap { padding-block: calc(var(--gap) / 2) var(--gap); }
   .band { position: relative; overflow: hidden; display: grid; gap: 1.5rem; align-items: center; padding: 2rem clamp(1.5rem, 1rem + 2vw, 2.75rem); border-radius: 18px; background: #111; color: #fff; }
   @media (min-width: 900px) { .band { grid-template-columns: 1fr auto; } }
   .band h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }

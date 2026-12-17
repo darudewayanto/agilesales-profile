@@ -237,7 +237,6 @@ const proof = [
   .ink { color: var(--ink); font-weight: 600; }
   /* ---------- Summary strip ---------- */
   /* Half padding on each side → about one --section between the content of two sections, as on the home page. */
-  .section { padding-block: calc(var(--section) * 0.5); }
 
   .pair { display: grid; gap: 1rem; }
   @media (min-width: 900px) { .pair { grid-template-columns: 1fr 1fr; } }
@@ -280,7 +279,7 @@ const proof = [
   .st-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-950); color: var(--amber); }
   .st-get { display: flex; gap: 0.45rem; align-items: baseline; margin-top: auto; padding-top: 0.8rem; border-top: 1px solid var(--line); font-size: var(--fs-small); font-weight: 600; color: var(--ink); }
   .st-get :global(svg) { color: var(--amber); flex: none; transform: translateY(2px); }
-  .ben-head { padding-bottom: 0; }
+  .ben-head .head-row { margin-bottom: 0; }
 
   /* ---------- Closing ---------- */
   .example { padding: 1rem 1.2rem; border-radius: 14px; background: #fff; border-left: 3px solid var(--amber); }

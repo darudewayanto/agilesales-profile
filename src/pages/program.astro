@@ -81,7 +81,7 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   </section>
 
   <!-- ================= ASSOCIATE (same block as the home page) ================= -->
-  <AssociateBlock class="even" />
+  <AssociateBlock />
 
   <!-- ================= FAQ ================= -->
   <section class="section fog faq">
@@ -118,12 +118,9 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   @media (min-width: 1000px) { .p-steps li { grid-template-columns: 1fr; } .p-no { position: absolute; } .p-steps li { position: relative; padding-left: 1.6rem; } .p-no { left: 0; top: 0.35rem; margin-left: -1.6rem; } }
   @media (max-width: 999px) { .p-steps { margin-left: 1.2rem; } .p-steps li { position: relative; padding-left: 1.6rem; grid-template-columns: 1fr; } .p-no { position: absolute; left: 0; top: 0.35rem; margin-left: -1.6rem; } }
 
-  .why-sec { padding-block: calc(var(--section) * 0.4) calc(var(--section) * 0.5); }
-  .stages { padding-top: calc(var(--section) * 0.5); }
-  .faq { padding-bottom: calc(var(--section) * 0.5); }
   .p-copy { display: grid; gap: 1.2rem; }
   /* ---------- Flow strip (Workshop → Bootcamp → Certification) ---------- */
-  .flow-wrap { padding-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .flow-wrap { padding-block: calc(var(--gap) / 2); }
   .flow { list-style: none; display: grid; gap: 0.75rem; }
   @media (min-width: 860px) { .flow { grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 1rem; } }
   .flow-box {
