@@ -5,6 +5,7 @@ import PageHero from "../components/PageHero.astro";
 import Icon from "../components/Icon.astro";
 import CtaBand from "../components/CtaBand.astro";
 import AssociateBlock from "../components/AssociateBlock.astro";
+import LogoMarquee from "../components/LogoMarquee.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
 import { academy, faqs, why, wa } from "../data/site";
@@ -82,6 +83,19 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
 
   <!-- ================= ASSOCIATE (same block as the home page) ================= -->
   <AssociateBlock />
+
+  <!-- ================= CLIENTS ================= -->
+  <section class="section clients">
+    <div class="wrap">
+      <div class="head-row" data-reveal>
+        <div class="stack">
+          <h2 class="h2">Dipercaya perusahaan <span class="amber">dan instansi.</span></h2>
+        </div>
+        <p class="lead">Hijrah Coach Group telah membina para leader, sales, dan coach di Telkom Group, Pertamina Group, Shell, Samsung, XL Axiata, BPJS, dan berbagai kementerian.</p>
+      </div>
+    </div>
+    <LogoMarquee />
+  </section>
 
   <!-- ================= FAQ ================= -->
   <section class="section fog faq">

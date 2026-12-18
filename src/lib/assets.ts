@@ -9,3 +9,4 @@ const toMap = (glob: Glob) =>
 
 export const brandImg = toMap(import.meta.glob<{ default: ImageMetadata }>("../assets/brand/*.png", { eager: true }));
 export const photo = toMap(import.meta.glob<{ default: ImageMetadata }>("../assets/photos/*.jpg", { eager: true }));
+export const clientImg = toMap(import.meta.glob<{ default: ImageMetadata }>("../assets/clients/*.png", { eager: true }));

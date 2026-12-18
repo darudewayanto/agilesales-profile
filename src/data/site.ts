@@ -271,3 +271,12 @@ export const faqs = [
     a: "Tiga tahap: Agile Sales Workshop 2 hari, Agile Sales Professional Bootcamp 1 bulan, lalu Agile Sales Coaching Certification 3 bulan. Anda bisa mulai dari workshop dan melanjutkan tahap demi tahap.",
   },
 ];
+
+// ---------- CLIENTS (Hijrah Coach Group corporate & government clients; logos shared with the HADE site) ----------
+export const clientLogos = [
+  "telkom", "pertamina", "shell", "samsung", "henkel", "xl-axiata", "indosat", "pln",
+  "bulog", "bpjs-kesehatan", "kemnaker", "kemenkeu", "kemenkes", "kemenkop-ukm",
+  "kemendikbud", "lemhannas", "skk-migas", "pii", "herbalife", "ottobock", "telin",
+  "servier", "bukaka", "intiland", "lintasarta", "jalin", "admedika", "infomedia",
+  "amoeba", "ptc", "badak-lng",
+];
