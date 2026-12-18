@@ -16,6 +16,10 @@ export const site = {
   coaUrl: "https://coa.belajaragile.com",
   mybrainUrl: "https://darudewayanto.github.io/mybrain-profile/",
   masterCoachUrl: "https://coachdaru.belajaragile.com",
+  // Agile Sales community on the belajaragile.com platform. Links are still being set up:
+  // while empty, the join buttons fall back to WhatsApp and the Log in button is hidden.
+  communityUrl: "",
+  communityLoginUrl: "",
 };
 
 const waMessages = {
@@ -36,6 +40,7 @@ export const nav = [
   { href: "/program", label: "Sales Academy" },
   { href: "/benefit", label: "Become Associate" },
   { href: "/lead-portal", label: "Lead Portal" },
+  { href: "/community", label: "Community" },
   { href: "/daftar", label: "Daftar" },
 ];
 
