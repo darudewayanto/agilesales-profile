@@ -13,7 +13,6 @@ import { site, wa } from "../data/site";
 import shotFeed from "../assets/community/feed.jpg";
 import shotKelas1 from "../assets/community/kelas-1.jpg";
 import shotKelas2 from "../assets/community/kelas-2.jpg";
-import shotAcara from "../assets/community/acara.jpg";
 
 const join = site.communityUrl || wa("community");
 const login = site.communityLoginUrl;
@@ -54,12 +53,6 @@ const features = [
   { icon: "certificate", title: "Sertifikat terverifikasi", text: "Sertifikat saat kelas selesai, dengan tautan verifikasi online." },
   { icon: "users", title: "Direktori anggota & pesan", text: "Cari anggota lewat profilnya dan hubungi lewat pesan langsung." },
   { icon: "award", title: "Poin, level & hadiah", text: "Kontribusi Anda dihitung jadi poin, naik level, dan berpeluang dapat hadiah." },
-];
-
-const tiers = [
-  { title: "Gratis bergabung", text: "Diskusi, event, direktori anggota, dan kelas gratis." },
-  { title: "Membership Premium", text: "Akses kelas dan konten Premium, ditagih bulanan." },
-  { title: "Bagian dari Hijrah Coach Group", text: "Satu platform dengan komunitas Hijrah Coach, HADE, Center of Agility, dan MyBrain." },
 ];
 
 const steps = [
@@ -144,23 +137,14 @@ const steps = [
       <div class="shots">
         <figure class="frame" data-reveal>
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kelas</span></div>
-          <Image src={shotKelas1} alt="Daftar kelas di platform belajaragile.com: WELCOME, Agile & Agile Mindset, Business Agility, Being & Doing in Agile (gratis), lalu Building Container, Servant Leaders, Agile Value & Principle, Agile Coaching Fundamental (Premium Bulanan)" widths={[580, 1160]} sizes="(min-width: 960px) 580px, 94vw" />
+          <Image src={shotKelas1} alt="Daftar kelas di platform belajaragile.com: WELCOME, Agile & Agile Mindset, Business Agility, Being & Doing in Agile (gratis), lalu Building Container, Servant Leaders, Agile Value & Principle, Agile Coaching Fundamental (Premium Bulanan)" widths={[420, 840]} sizes="(min-width: 900px) 420px, 94vw" />
           <figcaption>Kelas gratis dan Premium Bulanan, lengkap dengan progres per sesi.</figcaption>
         </figure>
         <figure class="frame" data-reveal style="--d:.08s">
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kelas</span></div>
-          <Image src={shotKelas2} alt="Lanjutan daftar kelas: Self-Awareness & Self-Management in Agile, program kompetensi Premium Product (Agile Coaching, Mentoring, Training, Team Coaching, Advanced Coaching Competency), serta seri Agile Mindset" widths={[571, 1142]} sizes="(min-width: 960px) 580px, 94vw" />
+          <Image src={shotKelas2} alt="Lanjutan daftar kelas: Self-Awareness & Self-Management in Agile, program kompetensi Premium Product (Agile Coaching, Mentoring, Training, Team Coaching, Advanced Coaching Competency), serta seri Agile Mindset" widths={[420, 840]} sizes="(min-width: 900px) 420px, 94vw" />
           <figcaption>Program kompetensi (Premium Product) dan seri Agile Mindset.</figcaption>
         </figure>
-        <figure class="frame shot-wide" data-reveal>
-          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Acara</span></div>
-          <Image src={shotAcara} alt="Daftar acara komunitas: Pembinaan Associate setiap Jumat, Kelas Gratis Agile Sales Mindset setiap Selasa, dan Clinic Closing, dengan tombol RSVP" widths={[640, 960, 1760]} sizes="(min-width: 960px) 880px, 94vw" />
-          <figcaption>Event live seperti pembinaan Associate dan clinic closing, dengan RSVP.</figcaption>
-        </figure>
-      </div>
-
-      <div class="tiers" data-reveal>
-        {tiers.map((t) => <div><strong>{t.title}</strong><span class="muted">{t.text}</span></div>)}
       </div>
     </div>
   </section>
@@ -225,19 +209,15 @@ const steps = [
   .frame figcaption { padding: 0.7rem 1rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); }
   .shot-main { max-width: 880px; margin-inline: auto; }
   .note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
-  .shots { margin-top: 1rem; display: grid; gap: 1rem; align-items: start; }
-  /* class screens are ~580px wide originals: never show them larger than that */
-  @media (min-width: 960px) { .shots { grid-template-columns: repeat(2, minmax(0, 580px)); justify-content: center; } .shot-wide { grid-column: 1 / -1; } }
-  .shot-wide { max-width: 880px; width: 100%; justify-self: center; }
+  .shots { margin-top: 1.5rem; display: grid; gap: 1rem; align-items: start; }
+  /* class screens: kept small, side by side and centred */
+  .shots { grid-template-columns: minmax(0, 420px); justify-content: center; }
+  @media (min-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 420px)); } }
 
   /* ---------- platform ---------- */
   .feat { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
   .feat li { display: grid; gap: 0.7rem; align-content: start; }
   .f-ic { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; }
-  .tiers { margin-top: 1rem; display: grid; gap: 1px; background: var(--line-strong); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
-  @media (min-width: 860px) { .tiers { grid-template-columns: repeat(3, 1fr); } }
-  .tiers > div { background: var(--paper); padding: 1.3rem 1.5rem; display: grid; gap: 0.3rem; }
-  .tiers strong { font-weight: 600; }
 
   /* ---------- how ---------- */
   .how { display: grid; gap: 2.5rem; align-items: start; }
