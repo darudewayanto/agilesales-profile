@@ -11,7 +11,8 @@ import { photo } from "../lib/assets";
 import { u } from "../lib/url";
 import { site, wa } from "../data/site";
 import shotFeed from "../assets/community/feed.jpg";
-import shotKelas from "../assets/community/kelas.jpg";
+import shotKelas1 from "../assets/community/kelas-1.jpg";
+import shotKelas2 from "../assets/community/kelas-2.jpg";
 import shotAcara from "../assets/community/acara.jpg";
 
 const join = site.communityUrl || wa("community");
@@ -143,12 +144,17 @@ const steps = [
       <div class="shots">
         <figure class="frame" data-reveal>
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kelas</span></div>
-          <Image src={shotKelas} alt="Daftar kelas Agile Sales Academy: WELCOME, Agile Sales Mindset, Prospek Bronze Silver Gold, Lead Portal Lidku AI, Sales Presentation & Discovery, Pipeline & Follow-up, Bootcamp, dan Coaching Certification, dengan progres per sesi" widths={[640, 960, 1300]} sizes="(min-width: 960px) 600px, 94vw" />
-          <figcaption>Kelas gratis, Premium, dan program academy, lengkap dengan progres per sesi.</figcaption>
+          <Image src={shotKelas1} alt="Daftar kelas di platform belajaragile.com: WELCOME, Agile & Agile Mindset, Business Agility, Being & Doing in Agile (gratis), lalu Building Container, Servant Leaders, Agile Value & Principle, Agile Coaching Fundamental (Premium Bulanan)" widths={[580, 1160]} sizes="(min-width: 960px) 580px, 94vw" />
+          <figcaption>Kelas gratis dan Premium Bulanan, lengkap dengan progres per sesi.</figcaption>
         </figure>
         <figure class="frame" data-reveal style="--d:.08s">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kelas</span></div>
+          <Image src={shotKelas2} alt="Lanjutan daftar kelas: Self-Awareness & Self-Management in Agile, program kompetensi Premium Product (Agile Coaching, Mentoring, Training, Team Coaching, Advanced Coaching Competency), serta seri Agile Mindset" widths={[571, 1142]} sizes="(min-width: 960px) 580px, 94vw" />
+          <figcaption>Program kompetensi (Premium Product) dan seri Agile Mindset.</figcaption>
+        </figure>
+        <figure class="frame shot-wide" data-reveal>
           <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Acara</span></div>
-          <Image src={shotAcara} alt="Daftar acara komunitas: Pembinaan Associate setiap Jumat, Kelas Gratis Agile Sales Mindset setiap Selasa, dan Clinic Closing, dengan tombol RSVP" widths={[640, 960, 1300]} sizes="(min-width: 960px) 600px, 94vw" />
+          <Image src={shotAcara} alt="Daftar acara komunitas: Pembinaan Associate setiap Jumat, Kelas Gratis Agile Sales Mindset setiap Selasa, dan Clinic Closing, dengan tombol RSVP" widths={[640, 960, 1760]} sizes="(min-width: 960px) 880px, 94vw" />
           <figcaption>Event live seperti pembinaan Associate dan clinic closing, dengan RSVP.</figcaption>
         </figure>
       </div>
@@ -220,7 +226,9 @@ const steps = [
   .shot-main { max-width: 880px; margin-inline: auto; }
   .note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
   .shots { margin-top: 1rem; display: grid; gap: 1rem; align-items: start; }
-  @media (min-width: 960px) { .shots { grid-template-columns: 1fr 1fr; } }
+  /* class screens are ~580px wide originals: never show them larger than that */
+  @media (min-width: 960px) { .shots { grid-template-columns: repeat(2, minmax(0, 580px)); justify-content: center; } .shot-wide { grid-column: 1 / -1; } }
+  .shot-wide { max-width: 880px; width: 100%; justify-self: center; }
 
   /* ---------- platform ---------- */
   .feat { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
