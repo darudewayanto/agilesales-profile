@@ -2,6 +2,7 @@
 // Community: the Agile Sales community on the belajaragile.com online community platform
 // (same platform as the HADE, Hijrah Coach and COA communities). Join/log-in links come from
 // site.communityUrl / site.communityLoginUrl; until they exist, joining goes through WhatsApp.
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
@@ -9,6 +10,9 @@ import Icon from "../components/Icon.astro";
 import { photo } from "../lib/assets";
 import { u } from "../lib/url";
 import { site, wa } from "../data/site";
+import shotFeed from "../assets/community/feed.jpg";
+import shotKelas from "../assets/community/kelas.jpg";
+import shotAcara from "../assets/community/acara.jpg";
 
 const join = site.communityUrl || wa("community");
 const login = site.communityLoginUrl;
@@ -76,6 +80,17 @@ const steps = [
     {!login && <a class="btn" href="#platform">Lihat isi platform</a>}
   </PageHero>
 
+  <!-- ================= PLATFORM PREVIEW (feed) ================= -->
+  <section class="section shot-sec">
+    <div class="wrap">
+      <figure class="frame shot-main" data-reveal>
+        <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>belajaragile.com · Agile Sales Academy</span></div>
+        <Image src={shotFeed} alt="Feed komunitas Agile Sales Academy di belajaragile.com: kategori diskusi, kolom posting, pengumuman pembinaan Associate, level anggota, dan peringkat 30 hari" widths={[800, 1200, 1760]} sizes="(min-width: 960px) 880px, 94vw" loading="eager" />
+      </figure>
+      <p class="note">Tampilan platform komunitas belajaragile.com untuk Agile Sales Academy, dengan contoh isi. Nama anggota lain disamarkan.</p>
+    </div>
+  </section>
+
   <!-- ================= WHY ================= -->
   <section class="section" id="kenapa">
     <div class="wrap">
@@ -125,6 +140,19 @@ const steps = [
           </li>
         ))}
       </ul>
+      <div class="shots">
+        <figure class="frame" data-reveal>
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Kelas</span></div>
+          <Image src={shotKelas} alt="Daftar kelas Agile Sales Academy: WELCOME, Agile Sales Mindset, Prospek Bronze Silver Gold, Lead Portal Lidku AI, Sales Presentation & Discovery, Pipeline & Follow-up, Bootcamp, dan Coaching Certification, dengan progres per sesi" widths={[640, 960, 1300]} sizes="(min-width: 960px) 600px, 94vw" />
+          <figcaption>Kelas gratis, Premium, dan program academy, lengkap dengan progres per sesi.</figcaption>
+        </figure>
+        <figure class="frame" data-reveal style="--d:.08s">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Acara</span></div>
+          <Image src={shotAcara} alt="Daftar acara komunitas: Pembinaan Associate setiap Jumat, Kelas Gratis Agile Sales Mindset setiap Selasa, dan Clinic Closing, dengan tombol RSVP" widths={[640, 960, 1300]} sizes="(min-width: 960px) 600px, 94vw" />
+          <figcaption>Event live seperti pembinaan Associate dan clinic closing, dengan RSVP.</figcaption>
+        </figure>
+      </div>
+
       <div class="tiers" data-reveal>
         {tiers.map((t) => <div><strong>{t.title}</strong><span class="muted">{t.text}</span></div>)}
       </div>
@@ -181,6 +209,18 @@ const steps = [
   .aud-card.main .check-list { color: #d6d1cc; }
   .aud-tag { padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
   .aud-card.main .aud-tag { background: var(--st-orange); border-color: var(--st-orange); color: #fff; }
+
+  /* ---------- real-looking platform screens in a browser frame ---------- */
+  .frame { margin: 0; border-radius: var(--radius); overflow: hidden; background: #fff; border: 1px solid var(--line-strong); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.45); }
+  .frame-bar { display: flex; align-items: center; gap: 6px; padding: 0.6rem 0.9rem; background: #ecebe6; border-bottom: 1px solid var(--line); }
+  .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #c9c6bf; }
+  .frame-bar span { margin-left: 0.6rem; font-size: 0.72rem; color: var(--muted); }
+  .frame :global(img) { display: block; width: 100%; height: auto; }
+  .frame figcaption { padding: 0.7rem 1rem; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); }
+  .shot-main { max-width: 880px; margin-inline: auto; }
+  .note { margin-top: 0.75rem; font-size: 0.8rem; color: var(--muted); text-align: center; }
+  .shots { margin-top: 1rem; display: grid; gap: 1rem; align-items: start; }
+  @media (min-width: 960px) { .shots { grid-template-columns: 1fr 1fr; } }
 
   /* ---------- platform ---------- */
   .feat { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }

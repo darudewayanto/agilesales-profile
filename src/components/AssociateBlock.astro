@@ -1,5 +1,5 @@
 ---
-// "Associate Program" block: heading row, then the five Associate Package & Benefit cards
+// "Associate Program" block: heading row, then the six Associate Package & Benefit cards
 // (each links to its detail). Shared by the home, Sales Academy and Become Associate pages;
 // `compact` drops the heading row (Become Associate already says it in its hero).
 import { Image } from "astro:assets";
@@ -7,6 +7,7 @@ import Icon from "./Icon.astro";
 import { u } from "../lib/url";
 import { photo } from "../lib/assets";
 import portalShot from "../assets/lidku/beranda.jpg";
+import communityShot from "../assets/community/feed.jpg";
 import { associatePackage } from "../data/site";
 
 interface Props { class?: string; compact?: boolean }
@@ -18,10 +19,11 @@ const benefitPhotos = [
   { img: photo["workshop-wall"], pos: "45% 40%" },
   { img: photo["grads-event"], pos: "50% 55%" },
   { img: portalShot, pos: "30% 30%" },
+  { img: communityShot, pos: "20% 30%" },
 ];
 const benefitLinks: Record<string, string> = {
   scholarship: "/benefit#beasiswa", allowance: "/benefit#mingguan", performance: "/benefit#mingguan",
-  closing: "/benefit#closing", portal: "/lead-portal",
+  closing: "/benefit#closing", portal: "/lead-portal", community: "/community",
 };
 const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b.label, v: b.value, s: b.unit, href: u(benefitLinks[b.key]) }));
 ---
@@ -74,10 +76,8 @@ const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b
   .b-head .h-sec { max-width: 720px; }
   @media (min-width: 900px) { .b-head { grid-template-columns: 1fr auto; align-items: end; } }
   .b-cards { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
-  /* two columns on phones: the fifth card (Lead Portal) runs full width instead of sitting alone */
-  @media (max-width: 759px) { .b-cards li:last-child { grid-column: 1 / -1; } .b-cards li:last-child .bc { aspect-ratio: 1.7; } }
   @media (min-width: 760px) { .b-cards { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1100px) { .b-cards { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 1200px) { .b-cards { grid-template-columns: repeat(6, 1fr); gap: 0.85rem; } }
   .bc { transition: transform 0.25s; height: 100%; }
   .bc:hover { transform: translateY(-3px); }
   .bc { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 0.82; color: #fff; isolation: isolate; display: grid; align-items: end; background: #111; }
@@ -88,6 +88,8 @@ const benefitCards = associatePackage.map((b, i) => ({ ...benefitPhotos[i], k: b
   .b-cap { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--st-ink); }
   .bc-k { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffb48a; }
   .bc-v { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+  /* six across: labels may take two lines, so reserve two for every card to keep values aligned */
+  @media (min-width: 1200px) { .bc-k { min-height: 2.5em; display: flex; align-items: flex-end; } }
   .bc-s { font-size: 0.72rem; line-height: 1.45; min-height: 2.9em; color: #d8d3cf; } /* two lines on every card so labels and values line up */
   .bc-go { position: absolute; right: 0.8rem; top: 0.8rem; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); display: grid; place-items: center; }
 </style>

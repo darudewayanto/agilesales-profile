@@ -146,6 +146,7 @@ export const associatePackage = [
   { key: "performance", label: "Weekly Performance", value: "Up to Rp1 jt", unit: "per pekan · tercapai jumlah prospek" },
   { key: "closing", label: "Closing Bonus", value: "Up to 50%", unit: "sharing · tercapai closing" },
   { key: "portal", label: "Lead Portal", value: "Gratis", unit: "Lidku AI · langganan + kredit AI" },
+  { key: "community", label: "Community & Learning Platform", value: "Gratis", unit: "kelas, event & diskusi di belajaragile.com" },
 ] as const;
 
 export const prospectLevels = [
