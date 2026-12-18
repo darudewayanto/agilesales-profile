@@ -16,9 +16,11 @@ export const site = {
   coaUrl: "https://coa.belajaragile.com",
   mybrainUrl: "https://darudewayanto.github.io/mybrain-profile/",
   masterCoachUrl: "https://coachdaru.belajaragile.com",
-  // Agile Sales community on the belajaragile.com platform. Links are still being set up:
-  // while empty, the join buttons fall back to WhatsApp and the Log in button is hidden.
-  communityUrl: "",
+  // Agile Sales community on the belajaragile.com platform. The short link opens that
+  // community's sign-in page, which also carries the sign-up link for newcomers — so one
+  // address serves both and no separate Log in button is needed (leaving communityLoginUrl
+  // empty keeps "Lihat isi platform" beside it in the hero).
+  communityUrl: "https://belajaragile.com/salesacademy",
   communityLoginUrl: "",
 };
 

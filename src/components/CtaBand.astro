@@ -4,13 +4,18 @@
 import Icon from "./Icon.astro";
 import { wa, type WaTopic } from "../data/site";
 
-interface Props { title?: string; text?: string; topic?: WaTopic; label?: string }
+interface Props { title?: string; text?: string; topic?: WaTopic; label?: string; href?: string }
 const {
   title = 'Mari tumbuh bersama <em class="brush">Agile Sales Academy.</em>',
   text = "Mulai dari Agile Sales Workshop 2 hari. Kenali cara kerja agile sales, lalu lanjutkan langkah Anda berikutnya.",
   topic = "workshop",
   label = "Tanya jadwal workshop",
+  href,
 } = Astro.props;
+
+// Tujuan selain WhatsApp (mis. tautan komunitas di belajaragile.com) dikirim lewat
+// `href`; ikon WhatsApp ikut dilepas agar tombolnya tidak menjanjikan hal yang keliru.
+const tujuan = href || wa(topic);
 ---
 <section class="cta-wrap">
   <div class="wrap">
@@ -20,7 +25,9 @@ const {
         <p>{text}</p>
       </div>
       <div class="btns">
-        <a class="btn btn-amber" href={wa(topic)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {label}</a>
+        <a class="btn btn-amber" href={tujuan} target="_blank" rel="noopener">
+          {href ? <>{label} <Icon name="arrow-up-right" /></> : <><Icon name="whatsapp" /> {label}</>}
+        </a>
         <slot />
       </div>
     </div>

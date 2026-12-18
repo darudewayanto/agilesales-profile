@@ -4,12 +4,12 @@ import Icon from "../components/Icon.astro";
 import Trails from "../components/Trails.astro";
 import { site, wa, type WaTopic } from "../data/site";
 
-const options: { no: string; topic: WaTopic; title: string; text: string; label: string; icon: string; main?: boolean }[] = [
+const options: { no: string; topic: WaTopic; title: string; text: string; label: string; icon: string; main?: boolean; url?: string }[] = [
   { no: "01", topic: "workshop", icon: "calendar", title: "Agile Sales Workshop", text: "2 hari active learning. Tanyakan jadwal batch, investasi, dan syarat diskon 50% / beasiswa.", label: "Tanya workshop", main: true },
   { no: "02", topic: "bootcamp", icon: "target", title: "Professional Bootcamp", text: "1 bulan pembinaan intensif setelah workshop. Tanyakan jadwal dan syaratnya.", label: "Tanya bootcamp" },
   { no: "03", topic: "certification", icon: "award", title: "Coaching Certification", text: "3 bulan menuju Agile Sales Coaching Certification. Tanyakan jadwal dan syaratnya.", label: "Tanya sertifikasi" },
   { no: "04", topic: "affiliate", icon: "handshake", title: "Jadi Associate", text: "Siap bergabung sebagai Associate? Raih beasiswa academy plus dapat income.", label: "Gabung Associate" },
-  { no: "05", topic: "community", icon: "users", title: "Komunitas", text: "Ingin terhubung dengan sesama sales profesional di komunitas Agile Sales Academy.", label: "Gabung komunitas" },
+  { no: "05", topic: "community", icon: "users", title: "Komunitas", text: "Ingin terhubung dengan sesama sales profesional di komunitas Agile Sales Academy.", label: "Gabung komunitas", url: site.communityUrl || undefined },
 ];
 ---
 <Base title="Daftar" description="Daftar program Agile Sales Academy: Agile Sales Workshop 2 hari, Professional Bootcamp 1 bulan, Coaching Certification 3 bulan, bergabung sebagai Associate, atau komunitas. Hubungi kami via WhatsApp.">
@@ -25,11 +25,11 @@ const options: { no: string; topic: WaTopic; title: string; text: string; label:
       <ul class="opts" role="list">
         {options.map((o) => (
           <li>
-            <a class:list={["opt", { main: o.main }]} href={wa(o.topic)} target="_blank" rel="noopener">
+            <a class:list={["opt", { main: o.main }]} href={o.url || wa(o.topic)} target="_blank" rel="noopener">
               <span class="opt-top"><Icon name={o.icon} size={24} /></span>
               <h2 class="h3">{o.title}</h2>
               <p class="small">{o.text}</p>
-              <span class="opt-cta"><Icon name="whatsapp" size={18} /> {o.label} <Icon name="arrow-up-right" size={16} /></span>
+              <span class="opt-cta">{!o.url && <Icon name="whatsapp" size={18} />} {o.label} <Icon name="arrow-up-right" size={16} /></span>
             </a>
           </li>
         ))}
