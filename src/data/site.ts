@@ -80,10 +80,9 @@ export const academy = [
     points: [
       "2 hari active learning workshop",
       "Pola pikir dan teknik dasar agile sales, langsung dipraktikkan",
-      "Investasi sekitar Rp1–2 juta, dengan peluang diskon 50% atau beasiswa (syarat tertentu)",
       "Setelah workshop, peserta dapat lanjut ke Agile Sales Professional Bootcamp",
     ],
-    facts: [["Durasi", "2 hari"], ["Format", "Active learning"], ["Investasi", "± Rp1–2 juta"], ["Keringanan", "Diskon 50% / beasiswa*"]],
+    facts: [["Durasi", "2 hari"], ["Format", "Active learning"]],
     cta: "workshop" as WaTopic,
     ctaLabel: "Tanya jadwal workshop",
   },

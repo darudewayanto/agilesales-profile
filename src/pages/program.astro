@@ -74,7 +74,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
               {s.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
             <a class="btn btn-dark" href={wa(s.cta)} target="_blank" rel="noopener"><Icon name="whatsapp" /> {s.ctaLabel}</a>
-            {s.key === "workshop" && <p class="small muted">*Dengan syarat tertentu. Tanyakan ketentuannya saat mendaftar.</p>}
           </div>
         </article>
       ))}
@@ -167,7 +166,6 @@ const stagePhoto = [photo["workshop-sticky"], photo["class-bootcamp"], photo["gr
   .facts dt { font-size: var(--fs-micro); letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
   .facts dd { margin: 0.2rem 0 0; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
   @media (min-width: 620px) {
-    .facts { grid-template-columns: repeat(4, 1fr); }
     .facts.n3 { grid-template-columns: repeat(3, 1fr); }
     .facts div { border-bottom: 0; border-right: 1px solid var(--line) !important; }
     .facts div:last-child { border-right: 0 !important; }
