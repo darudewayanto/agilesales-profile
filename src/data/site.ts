@@ -28,7 +28,7 @@ export const site = {
 
 const waMessages = {
   general: "Assalamu'alaikum, saya ingin tahu lebih lanjut tentang program Agile Sales Professional (Agile Sales Academy).",
-  workshop: "Assalamu'alaikum, saya tertarik ikut Agile Sales Workshop (2 hari). Mohon info jadwal, investasi, dan syarat diskon/beasiswa.",
+  workshop: "Assalamu'alaikum, saya tertarik ikut Agile Sales Workshop (2 hari). Mohon info jadwal dan investasinya.",
   affiliate: "Assalamu'alaikum, saya ingin bergabung sebagai Associate Agile Sales Academy (Hijrah Coach Group). Mohon info langkah selanjutnya.",
   community: "Assalamu'alaikum, saya ingin bergabung di komunitas Agile Sales Academy.",
   bootcamp: "Assalamu'alaikum, saya tertarik ikut Agile Sales Professional Bootcamp (1 bulan). Mohon info jadwal dan syaratnya.",
@@ -250,10 +250,6 @@ export const faqs = [
   {
     q: "Apakah saya harus berpengalaman di bidang sales?",
     a: "Tidak harus. Agile Sales Workshop terbuka untuk semua. Besaran allowance untuk Associate ditentukan dari pengalaman, database, dan hasil interview.",
-  },
-  {
-    q: "Berapa investasi Agile Sales Workshop?",
-    a: "Sekitar Rp1–2 juta untuk 2 hari active learning. Tersedia peluang diskon 50% atau beasiswa dengan syarat tertentu. Hubungi kami untuk info batch terdekat.",
   },
   {
     q: "Apakah wajib menjadi Associate setelah workshop?",
