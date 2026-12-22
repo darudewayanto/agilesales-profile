@@ -55,6 +55,7 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === "true";
       url: new URL(u("/"), siteUrl).href,
       email: site.email,
       telephone: site.phoneDisplay,
+      sameAs: [site.instagramUrl],
       parentOrganization: { "@type": "Organization", name: site.group, url: site.hijrahUrl },
     })} />
   </head>

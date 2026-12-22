@@ -11,6 +11,8 @@ export const site = {
   email: "salam@hijrahcoach.co.id",
   phoneDisplay: "+62 811 1881 877",
   whatsapp: "628111881877",
+  instagram: "@agilesalesacademy",
+  instagramUrl: "https://www.instagram.com/agilesalesacademy/",
   hijrahUrl: "https://hijrahcoach.belajaragile.com",
   hadeUrl: "https://hade.belajaragile.com",
   coaUrl: "https://coa.belajaragile.com",
